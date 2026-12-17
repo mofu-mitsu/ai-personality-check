@@ -208,7 +208,8 @@ if (typeof document !== "undefined") {
     "Fish Audio": "images/fish-audio.jpg",
     "Grok": "images/grok.jpg",
     "Gemini": "images/gemini.jpg",
-    "Suno": "images/suno.jpg"
+    "Suno": "images/suno.jpg",
+    "Sauna": "images/sauna.jpg"
   };
 
   function displayName(c) {
