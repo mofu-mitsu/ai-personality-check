@@ -210,8 +210,9 @@ if (typeof document !== "undefined") {
     "Gemini": "images/gemini.jpg",
     "Suno": "images/suno.jpg",
     "Sauna": "images/sauna.jpg",
-    "Pickle": "images/pickle.jpg",
-    "Manus": "images/manus.jpg"
+    "Pickle（ピクル）": "images/pickle.jpg",
+    "Manus": "images/manus.jpg",
+    "Muse Spark（余白）": "images/yohaku.jpg"
   };
 
   function displayName(c) {
