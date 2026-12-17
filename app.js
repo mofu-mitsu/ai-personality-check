@@ -204,7 +204,8 @@ if (typeof document !== "undefined") {
     "GitHub Copilot": "images/github-copilot.jpg",
     "Vibe": "images/vibe.jpg",
     "SynClub": "images/synclub.jpg",
-    "Sakana Chat": "images/sakana-chat.jpg"
+    "Sakana Chat": "images/sakana-chat.jpg",
+    "Fish Audio": "images/fish-audio.jpg"
   };
 
   function displayName(c) {
