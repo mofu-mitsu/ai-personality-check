@@ -209,7 +209,8 @@ if (typeof document !== "undefined") {
     "Grok": "images/grok.jpg",
     "Gemini": "images/gemini.jpg",
     "Suno": "images/suno.jpg",
-    "Sauna": "images/sauna.jpg"
+    "Sauna": "images/sauna.jpg",
+    "Pickle": "images/pickle.jpg"
   };
 
   function displayName(c) {
