@@ -222,7 +222,8 @@ if (typeof document !== "undefined") {
     "Aurora": "images/aurora.png",
     "Perplexity": "images/perplexity.jpg",
     "Udio": "images/udio.png",
-    "SkyWork": "images/skywork.png"
+    "SkyWork": "images/skywork.png",
+    "FLUX": "images/flux.jpg"
   };
 
   function displayName(c) {
