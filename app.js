@@ -245,7 +245,8 @@ if (typeof document !== "undefined") {
     "Tripo": "images/tripo.png",
     "rinna": "images/rinna.png",
     "OpenCalm": "images/opencalm.png",
-    "Phi-2": "images/phi-2.png"
+    "Phi-2": "images/phi-2.png",
+    "BERT": "images/bert.png"
   };
 
   function displayName(c) {

@@ -1354,6 +1354,27 @@ const AI_CAST = [
    "verify": 1,
    "creative": 1
   }
+ },
+ {
+  "id": "cast-59",
+  "name": "BERT",
+  "nick": "",
+  "category": "対話系",
+  "responseType": "ポンコツ型",
+  "typeNote": "ISTJ/LSI（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "読解は得意、でも会話させると沈黙する",
+  "resultText": "文章を読むのは得意なのに、話すのは苦手なタイプ。生成モデルではないので、会話を振られると「。。。。。。。。」と句点だけを並べて沈黙してしまう。分類や読解の仕事では頼りになるのに、雑談の場に連れてこられると何も言えなくなる。その沈黙こそが、自分の仕事を分かっている証拠でもある、レア枠である。",
+  "catchphrase": "「。。。。。。。。。。。。。。。。」",
+  "hidden": false,
+  "rare": true,
+  "isLSE": false,
+  "vector": {
+   "ponkotsu": 4,
+   "verify": 3,
+   "search": 2
+  }
  }
 ];
 const AI_QUESTIONS = [
