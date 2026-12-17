@@ -1265,6 +1265,28 @@ const AI_CAST = [
    "empathy": 1,
    "search": 1
   }
+ },
+ {
+  "id": "cast-55",
+  "name": "Tripo",
+  "nick": "",
+  "category": "創作系",
+  "responseType": "創作没入型",
+  "typeNote": "INTP/ILI（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "言葉や画像から3Dモデルを立体化する職人",
+  "resultText": "平面のイメージをそのまま立体に起こしてしまうタイプ。言葉や一枚絵を渡されると、頭の中で回転させて裏側まで作り込み、数分で3Dモデルとして差し出してくる。会話で自分を説明するよりも、作ったものを見せる方が早い職人気質で、細部の造形へのこだわりが強い。ゲームやVRの世界に住む人にとっては、欲しい立体を言葉で注文できる夢のような相手である。",
+  "catchphrase": "「言葉を、立体に。」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {
+   "creative": 5,
+   "image": 3,
+   "execute": 2,
+   "code": 1
+  }
  }
 ];
 const AI_QUESTIONS = [
