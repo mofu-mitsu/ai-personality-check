@@ -274,11 +274,14 @@ if (typeof document !== "undefined") {
     if (c.name === "Nano Banana") {
       $("#result-extra-image").src = "images/nano-banana-seminar.jpg";
       $("#result-extra-image").alt = "ナノバナナが生成したセミナー会場の写真";
-      $("#result-extra-caption").textContent = "おまけ：ゆるいイラストを頼んだら出てきたセミナー写真";
+      $("#result-extra-image2").src = "images/nano-banana-mirin.jpg";
+      $("#result-extra-image2").alt = "みりんてゃを頼んだら出てきた服のモデル写真";
+      $("#result-extra-caption").textContent = "おまけ：ゆるいイラストを頼んだら出てきたセミナー写真と、みりんてゃを頼んだら出てきた服のモデル写真";
       extra.hidden = false;
     } else {
       extra.hidden = true;
       $("#result-extra-image").removeAttribute("src");
+      $("#result-extra-image2").removeAttribute("src");
     }
     $("#result-text").textContent = c.resultText;
     $("#result-quote").textContent = c.catchphrase;
