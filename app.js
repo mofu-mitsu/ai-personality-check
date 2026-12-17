@@ -215,7 +215,8 @@ if (typeof document !== "undefined") {
     "Muse Spark（余白）": "images/yohaku.jpg",
     "GPT nano（LINE）": "images/gpt-nano.jpg",
     "DeepSeek": "images/deepseek.jpg",
-    "Yahoo! AIアシスタント": "images/yahoo.jpg"
+    "Yahoo! AIアシスタント": "images/yahoo.jpg",
+    "DALL·E": "images/dalle.jpg"
   };
 
   function displayName(c) {
