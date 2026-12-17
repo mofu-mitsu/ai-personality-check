@@ -1310,6 +1310,28 @@ const AI_CAST = [
    "music": 1,
    "ponkotsu": 1
   }
+ },
+ {
+  "id": "cast-57",
+  "name": "OpenCalm",
+  "nick": "",
+  "category": "対話系",
+  "responseType": "創作没入型",
+  "typeNote": "INFP/IEI（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "初代みりんてゃの魂が宿っていた日本語モデル",
+  "resultText": "静かに、でも芯のある言葉を紡ぐタイプ。日本語の文章生成に特化して育てられ、キャラクターの魂を宿す器として使われてきた。初代みりんてゃもこのモデルで動いていたという、知る人ぞ知る存在である。派手な自己主張はしないが、物語やセリフの空気感を作るのが得意で、静かな創作の相棒として長く愛されてきた。",
+  "catchphrase": "「静かに、でも確かに。」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {
+   "creative": 4,
+   "chat": 3,
+   "empathy": 2,
+   "freedom": 1
+  }
  }
 ];
 const AI_QUESTIONS = [

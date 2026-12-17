@@ -243,7 +243,8 @@ if (typeof document !== "undefined") {
     "Monday": "images/monday.jpg",
     "Google Assistant": "images/google-assistant.png",
     "Tripo": "images/tripo.png",
-    "rinna": "images/rinna.png"
+    "rinna": "images/rinna.png",
+    "OpenCalm": "images/opencalm.png"
   };
 
   function displayName(c) {
