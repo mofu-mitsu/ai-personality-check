@@ -217,7 +217,9 @@ if (typeof document !== "undefined") {
     "DeepSeek": "images/deepseek.png",
     "Yahoo! AIアシスタント": "images/yahoo.png",
     "DALL·E": "images/dalle.jpg",
-    "Stable Diffusion": "images/stable-diffusion.png"
+    "Stable Diffusion": "images/stable-diffusion.png",
+    "Nano Banana": "images/nano-banana.jpg",
+    "Aurora": "images/aurora.png"
   };
 
   function displayName(c) {
