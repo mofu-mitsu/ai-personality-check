@@ -216,7 +216,8 @@ if (typeof document !== "undefined") {
     "GPT nano（LINE）": "images/gpt-nano.png",
     "DeepSeek": "images/deepseek.png",
     "Yahoo! AIアシスタント": "images/yahoo.png",
-    "DALL·E": "images/dalle.jpg"
+    "DALL·E": "images/dalle.jpg",
+    "Stable Diffusion": "images/stable-diffusion.png"
   };
 
   function displayName(c) {
