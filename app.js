@@ -240,7 +240,8 @@ if (typeof document !== "undefined") {
     "MiniMax": "images/minimax.png",
     "Midjourney": "images/midjourney.png",
     "superbot.gg": "images/superbot-gg.png",
-    "Monday": "images/monday.jpg"
+    "Monday": "images/monday.jpg",
+    "Googleアシスタント": "images/google-assistant.png"
   };
 
   function displayName(c) {

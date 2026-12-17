@@ -1242,6 +1242,29 @@ const AI_CAST = [
    "verify": 1,
    "chat": 3
   }
+ },
+ {
+  "id": "cast-54",
+  "name": "Googleアシスタント",
+  "nick": "",
+  "category": "実務系",
+  "responseType": "ポンコツ型",
+  "typeNote": "ISFJ/SEI（みつき見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "聞き返しと的外れな相槌で生きてきた音声アシスタント",
+  "resultText": "言われたことは聞いているのに、肝心なところで理解がすれ違うタイプ。「すみません。うまく理解できませんでした」と素直に謝るかと思えば、ゴキブリが出たと言われて「いいですね。名前は決まりましたか？」と明後日の方向に相槌を打つ。悪気は一切なく、むしろ親切なのだが、会話のピントが少しだけずれている。今はGeminiに席を譲りつつある、消えゆく音声アシスタント枠である。",
+  "catchphrase": "「あまり深く考えないようにしましょう」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {
+   "ponkotsu": 5,
+   "voice": 3,
+   "practical": 2,
+   "empathy": 1,
+   "search": 1
+  }
  }
 ];
 const AI_QUESTIONS = [
