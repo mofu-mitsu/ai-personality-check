@@ -224,7 +224,8 @@ if (typeof document !== "undefined") {
     "Udio": "images/udio.png",
     "SkyWork": "images/skywork.png",
     "FLUX": "images/flux.jpg",
-    "Siri": "images/siri.jpg"
+    "Siri": "images/siri.jpg",
+    "Dola": "images/dola.png"
   };
 
   function displayName(c) {
