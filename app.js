@@ -239,7 +239,8 @@ if (typeof document !== "undefined") {
     "Simeji AI": "images/simeji-ai.png",
     "MiniMax": "images/minimax.png",
     "Midjourney": "images/midjourney.png",
-    "superbot.gg": "images/superbot-gg.png"
+    "superbot.gg": "images/superbot-gg.png",
+    "Monday": "images/monday.jpg"
   };
 
   function displayName(c) {
