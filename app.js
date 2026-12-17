@@ -270,6 +270,16 @@ if (typeof document !== "undefined") {
       img.hidden = true;
     }
     $("#result-oneline").textContent = c.oneLine;
+    const extra = $("#result-extra");
+    if (c.name === "Nano Banana") {
+      $("#result-extra-image").src = "images/nano-banana-seminar.jpg";
+      $("#result-extra-image").alt = "ナノバナナが生成したセミナー会場の写真";
+      $("#result-extra-caption").textContent = "おまけ：ゆるいイラストを頼んだら出てきたセミナー写真";
+      extra.hidden = false;
+    } else {
+      extra.hidden = true;
+      $("#result-extra-image").removeAttribute("src");
+    }
     $("#result-text").textContent = c.resultText;
     $("#result-quote").textContent = c.catchphrase;
     $("#result-type").textContent = c.typeNote ? `類型見立て：${c.typeNote}` : "";
