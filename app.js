@@ -238,7 +238,8 @@ if (typeof document !== "undefined") {
     "Amazon Rufus": "images/amazon-rufus.png",
     "Simeji AI": "images/simeji-ai.png",
     "MiniMax": "images/minimax.png",
-    "Midjourney": "images/midjourney.png"
+    "Midjourney": "images/midjourney.png",
+    "superbot.gg": "images/superbot-gg.png"
   };
 
   function displayName(c) {
