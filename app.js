@@ -213,7 +213,8 @@ if (typeof document !== "undefined") {
     "Pickle（ピクル）": "images/pickle.jpg",
     "Manus": "images/manus.jpg",
     "Muse Spark（余白）": "images/yohaku.jpg",
-    "GPT nano（LINE）": "images/gpt-nano.jpg"
+    "GPT nano（LINE）": "images/gpt-nano.jpg",
+    "DeepSeek": "images/deepseek.jpg"
   };
 
   function displayName(c) {
