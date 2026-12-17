@@ -230,7 +230,11 @@ if (typeof document !== "undefined") {
     "Qwen": "images/qwen.png",
     "Notion AI": "images/notion-ai.png",
     "CHARLIE": "images/charlie.png",
-    "Eney": "images/eney.png"
+    "Eney": "images/eney.png",
+    "Cursor": "images/cursor.png",
+    "Devin": "images/devin.png",
+    "Qoder": "images/qoder.png",
+    "Replit AI": "images/replit-ai.png"
   };
 
   function displayName(c) {
