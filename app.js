@@ -220,7 +220,8 @@ if (typeof document !== "undefined") {
     "Stable Diffusion": "images/stable-diffusion.png",
     "Nano Banana": "images/nano-banana.jpg",
     "Aurora": "images/aurora.png",
-    "Perplexity": "images/perplexity.jpg"
+    "Perplexity": "images/perplexity.jpg",
+    "Udio": "images/udio.png"
   };
 
   function displayName(c) {
