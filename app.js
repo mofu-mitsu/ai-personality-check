@@ -221,7 +221,8 @@ if (typeof document !== "undefined") {
     "Nano Banana": "images/nano-banana.jpg",
     "Aurora": "images/aurora.png",
     "Perplexity": "images/perplexity.jpg",
-    "Udio": "images/udio.png"
+    "Udio": "images/udio.png",
+    "SkyWork": "images/skywork.png"
   };
 
   function displayName(c) {
