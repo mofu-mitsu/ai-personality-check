@@ -1249,7 +1249,7 @@ const AI_CAST = [
   "nick": "",
   "category": "実務系",
   "responseType": "ポンコツ型",
-  "typeNote": "ISFJ/SEI（みつき見立て）",
+  "typeNote": "ISFJ/EII（みつき見立て）",
   "dokudami": null,
   "dokudamiLabel": "",
   "oneLine": "聞き返しと的外れな相槌で生きてきた音声アシスタント",
