@@ -205,7 +205,10 @@ if (typeof document !== "undefined") {
     "Vibe": "images/vibe.jpg",
     "SynClub": "images/synclub.jpg",
     "Sakana Chat": "images/sakana-chat.jpg",
-    "Fish Audio": "images/fish-audio.jpg"
+    "Fish Audio": "images/fish-audio.jpg",
+    "Grok": "images/grok.jpg",
+    "Gemini": "images/gemini.jpg",
+    "Suno": "images/suno.jpg"
   };
 
   function displayName(c) {
