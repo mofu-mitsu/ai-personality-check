@@ -214,7 +214,8 @@ if (typeof document !== "undefined") {
     "Manus": "images/manus.jpg",
     "Muse Spark（余白）": "images/yohaku.jpg",
     "GPT nano（LINE）": "images/gpt-nano.jpg",
-    "DeepSeek": "images/deepseek.jpg"
+    "DeepSeek": "images/deepseek.jpg",
+    "Yahoo! AIアシスタント": "images/yahoo.jpg"
   };
 
   function displayName(c) {
