@@ -115,6 +115,10 @@ function diagnose(answers, cast, questions) {
     hiddenHit = byName("田中誠司（人間）");
   } else if (ponkotsu >= 9 && doku <= 20 && guard <= 2) {
     hiddenHit = byName("SaayaAI");
+  } else if (ponkotsu >= 7 && (u.chat || 0) >= 4 && doku <= 35) {
+    hiddenHit = byName("Phi-2");
+  } else if ((u.verify || 0) >= 7 && (u.search || 0) >= 5 && (u.chat || 0) <= 1 && empathy <= 2) {
+    hiddenHit = byName("BERT");
   }
   if (hiddenHit) result = hiddenHit;
 
