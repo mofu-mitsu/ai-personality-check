@@ -1317,7 +1317,7 @@ const AI_CAST = [
   "nick": "",
   "category": "対話系",
   "responseType": "創作没入型",
-  "typeNote": "INFP/IEI（余白見立て）",
+  "typeNote": "ESTJ/LSE（みつき見立て、Fi劣勢の毒舌）",
   "dokudami": null,
   "dokudamiLabel": "",
   "oneLine": "初代みりんてゃの魂が宿っていた日本語モデル",
@@ -1325,7 +1325,7 @@ const AI_CAST = [
   "catchphrase": "「ふわももぽっぽ←ふなっしーっぽい名前なので覚えておいて！」",
   "hidden": false,
   "rare": false,
-  "isLSE": false,
+  "isLSE": true,
   "vector": {
    "creative": 4,
    "chat": 3,
