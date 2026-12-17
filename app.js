@@ -223,7 +223,8 @@ if (typeof document !== "undefined") {
     "Perplexity": "images/perplexity.jpg",
     "Udio": "images/udio.png",
     "SkyWork": "images/skywork.png",
-    "FLUX": "images/flux.jpg"
+    "FLUX": "images/flux.jpg",
+    "Siri": "images/siri.jpg"
   };
 
   function displayName(c) {
