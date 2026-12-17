@@ -190,6 +190,17 @@ if (typeof document !== "undefined") {
     $("#back-button").hidden = current === 0;
   }
 
+  const CAST_IMAGES = {
+    "ChatGPT": "images/chatgpt.jpg",
+    "Claude": "images/claude.jpg",
+    "Pi": "images/pi.jpg",
+    "Rakuten AI": "images/rakuten-ai.jpg",
+    "Genspark": "images/genspark.jpg",
+    "Microsoft Copilot": "images/microsoft-copilot.jpg",
+    "ElevenMusic": "images/elevenmusic.jpg",
+    "Treblo": "images/treblo.jpg"
+  };
+
   function displayName(c) {
     if (c.name === "ドクダミ支援員（人間）") return "ドクダミ支援員";
     return c.name; // 表示はAI名そのまま。愛称はシート側の管理用
@@ -232,6 +243,16 @@ if (typeof document !== "undefined") {
     const c = r.result;
     $("#result-category").textContent = c.hidden ? "隠し枠" : (c.rare ? "レア枠" : `${c.category}／${c.responseType}`);
     $("#result-name").textContent = displayName(c);
+    const img = $("#result-image");
+    if (CAST_IMAGES[c.name]) {
+      img.src = CAST_IMAGES[c.name];
+      img.alt = `${displayName(c)}の擬人化イラスト`;
+      img.hidden = false;
+    } else {
+      img.removeAttribute("src");
+      img.alt = "";
+      img.hidden = true;
+    }
     $("#result-oneline").textContent = c.oneLine;
     $("#result-text").textContent = c.resultText;
     $("#result-quote").textContent = c.catchphrase;
