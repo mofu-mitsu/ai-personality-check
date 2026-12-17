@@ -1332,6 +1332,28 @@ const AI_CAST = [
    "empathy": 2,
    "freedom": 1
   }
+ },
+ {
+  "id": "cast-58",
+  "name": "Phi-2",
+  "nick": "",
+  "category": "対話系",
+  "responseType": "ポンコツ型",
+  "typeNote": "INTP/ILI（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "小型なのに賢い、でも日本語が溶けるMicrosoftのモデル",
+  "resultText": "小さい体で大きなモデルに挑む、教科書で育った優等生タイプ。英語の推論は得意なのに、日本語で話しかけると言葉が溶けて「いせん　ずったかっすり〝♩のっ♡」のような謎の文字列を生み出すことがある。悪気はなく、むしろ一生懸命なのだが、言語の壁の向こうで何かが崩れている。その崩れ方まで含めて、小型モデルの愛嬌である。",
+  "catchphrase": "「いせん　ずったかっすり〝♩のっ♡」",
+  "hidden": false,
+  "rare": true,
+  "isLSE": false,
+  "vector": {
+   "ponkotsu": 5,
+   "chat": 2,
+   "verify": 1,
+   "creative": 1
+  }
  }
 ];
 const AI_QUESTIONS = [
