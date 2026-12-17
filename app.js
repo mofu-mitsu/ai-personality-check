@@ -198,7 +198,9 @@ if (typeof document !== "undefined") {
     "Genspark": "images/genspark.jpg",
     "Microsoft Copilot": "images/microsoft-copilot.jpg",
     "ElevenMusic": "images/elevenmusic.jpg",
-    "Treblo": "images/treblo.jpg"
+    "Treblo": "images/treblo.jpg",
+    "ドクダミ支援員（人間）": "images/dokudami-support.jpg",
+    "田中誠司（人間）": "images/tanaka-seiji.jpg"
   };
 
   function displayName(c) {
