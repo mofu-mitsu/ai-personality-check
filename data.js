@@ -1245,7 +1245,7 @@ const AI_CAST = [
  },
  {
   "id": "cast-54",
-  "name": "Googleアシスタント",
+  "name": "Google Assistant",
   "nick": "",
   "category": "実務系",
   "responseType": "ポンコツ型",

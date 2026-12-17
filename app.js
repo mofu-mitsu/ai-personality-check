@@ -241,7 +241,7 @@ if (typeof document !== "undefined") {
     "Midjourney": "images/midjourney.png",
     "superbot.gg": "images/superbot-gg.png",
     "Monday": "images/monday.jpg",
-    "Googleアシスタント": "images/google-assistant.png"
+    "Google Assistant": "images/google-assistant.png"
   };
 
   function displayName(c) {
