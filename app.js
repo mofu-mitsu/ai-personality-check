@@ -202,7 +202,8 @@ if (typeof document !== "undefined") {
     "ドクダミ支援員（人間）": "images/dokudami-support.jpg",
     "田中誠司（人間）": "images/tanaka-seiji.jpg",
     "GitHub Copilot": "images/github-copilot.jpg",
-    "Vibe": "images/vibe.jpg"
+    "Vibe": "images/vibe.jpg",
+    "SynClub": "images/synclub.jpg"
   };
 
   function displayName(c) {
