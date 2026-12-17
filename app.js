@@ -200,7 +200,9 @@ if (typeof document !== "undefined") {
     "ElevenMusic": "images/elevenmusic.jpg",
     "Treblo": "images/treblo.jpg",
     "ドクダミ支援員（人間）": "images/dokudami-support.jpg",
-    "田中誠司（人間）": "images/tanaka-seiji.jpg"
+    "田中誠司（人間）": "images/tanaka-seiji.jpg",
+    "GitHub Copilot": "images/github-copilot.jpg",
+    "Vibe": "images/vibe.jpg"
   };
 
   function displayName(c) {
