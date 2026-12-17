@@ -225,7 +225,8 @@ if (typeof document !== "undefined") {
     "SkyWork": "images/skywork.png",
     "FLUX": "images/flux.jpg",
     "Siri": "images/siri.jpg",
-    "Dola": "images/dola.png"
+    "Dola": "images/dola.png",
+    "Llama": "images/llama.png"
   };
 
   function displayName(c) {
