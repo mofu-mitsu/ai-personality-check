@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI性格診断｜あなたに似ているAIはどれ？</title>
+<meta name="description" content="全24問で、あなたに似ているAIと、あなたのドクダミ度を測る診断です。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <span class="site-title">AI性格診断</span>
+  <span class="site-sub">もふみつ工房</span>
+</header>
+
+<main>
+  <!-- スタート -->
+  <section id="screen-start" class="screen">
+    <p class="eyebrow">全<span id="question-count">24</span>問・4択</p>
+    <h1>あなたに似ている<br>AIはどれ？</h1>
+    <p class="lead">
+      チャッピー、クロード、ジェミ、Grokくん、余白……。
+      実在のAIたち<span id="cast-count">54</span>枠の中から、あなたの応答の癖に一番近いAIを判定します。
+      ついでに、あなたの<strong>ドクダミ度</strong>（予防線・説教・頼まれてない改善案の濃さ）も0〜100点で測ります。
+    </p>
+    <button id="start-button" class="primary-button" type="button">診断をはじめる</button>
+    <p class="note">直感で選んで大丈夫です。途中で戻って選び直せます。</p>
+  </section>
+
+  <!-- 質問 -->
+  <section id="screen-quiz" class="screen" hidden>
+    <div class="progress-head">
+      <span id="progress-label">Q1 / 24</span>
+    </div>
+    <div class="progress-track"><div id="progress-bar-fill" class="progress-fill"></div></div>
+    <h2 id="question-text" class="question-text"></h2>
+    <div id="option-list" class="option-list"></div>
+    <button id="back-button" class="text-button" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      前の質問に戻る
+    </button>
+  </section>
+
+  <!-- 結果 -->
+  <section id="screen-result" class="screen" hidden>
+    <p class="eyebrow" id="result-category"></p>
+    <p class="result-lead">あなたのAIタイプは</p>
+    <h2 id="result-name" class="result-name"></h2>
+    <p id="result-oneline" class="result-oneline"></p>
+    <blockquote id="result-quote" class="result-quote"></blockquote>
+    <p id="result-text" class="result-text"></p>
+    <p id="result-type" class="result-type"></p>
+
+    <div id="meters" class="meters"></div>
+    <div id="relations" class="relations"></div>
+
+    <div class="result-actions">
+      <a id="share-x" class="primary-button" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <button id="copy-button" class="secondary-button" type="button">シェア文をコピー</button>
+      <button id="retry-button" class="secondary-button" type="button">もう一度診断する</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>AI性格診断（もふみつ工房）／結果はネタ診断です。各AIの見立ては作者の主観によります。</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* AI性格診断
+   基準: 生成り紙 × 深緑（ドクダミ）× 淡いピンクの差し色。
+   グラデーションなし、カード乱用なし、罫線と余白で区切る。 */
+:root {
+  --paper: #f7f4ec;
+  --surface: #fffdf7;
+  --ink: #26301f;
+  --muted: #6b7263;
+  --green: #3f6d2e;
+  --green-deep: #2c4f20;
+  --green-soft: #e4ecd9;
+  --pink: #d96f8e;
+  --line: #d9d4c3;
+  --meter-high: #b3542e;
+  --space: 8px;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c211a;
+    --surface: #262c23;
+    --ink: #ece9dd;
+    --muted: #a8ad9d;
+    --green: #8fbc72;
+    --green-deep: #a9d18d;
+    --green-soft: #333d2c;
+    --pink: #e79db4;
+    --line: #3d4438;
+    --meter-high: #e08a5a;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.75;
+  -webkit-text-size-adjust: 100%;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2) calc(var(--space) * 2.5);
+  border-bottom: 2px solid var(--green);
+}
+.site-title { font-weight: 800; letter-spacing: .08em; color: var(--green-deep); }
+.site-sub { font-size: .8rem; color: var(--muted); }
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 4) calc(var(--space) * 2.5) calc(var(--space) * 6);
+}
+.screen[hidden] { display: none; }
+
+.eyebrow {
+  margin: 0 0 var(--space);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--green);
+}
+h1 {
+  margin: 0 0 calc(var(--space) * 2.5);
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.3;
+  font-weight: 800;
+}
+.lead { margin: 0 0 calc(var(--space) * 4); font-size: 1.02rem; }
+.note { color: var(--muted); font-size: .88rem; margin-top: calc(var(--space) * 2); }
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 calc(var(--space) * 4);
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { .primary-button { color: #1c211a; } }
+.primary-button:active { background: var(--green-deep); }
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 calc(var(--space) * 3);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 質問 */
+.progress-head { font-size: .85rem; font-weight: 700; color: var(--muted); letter-spacing: .1em; }
+.progress-track {
+  height: 6px;
+  background: var(--green-soft);
+  border-radius: 3px;
+  margin: var(--space) 0 calc(var(--space) * 3.5);
+  overflow: hidden;
+}
+.progress-fill { height: 100%; width: 0; background: var(--green); transition: width .25s ease; }
+.question-text {
+  margin: 0 0 calc(var(--space) * 3);
+  font-size: clamp(1.25rem, 5.5vw, 1.6rem);
+  line-height: 1.5;
+  font-weight: 800;
+}
+.option-list { border-top: 1.5px solid var(--line); }
+.option {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.75);
+  width: 100%;
+  min-height: 60px;
+  padding: calc(var(--space) * 1.75) var(--space);
+  background: none;
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  color: var(--ink);
+  font-size: 1.02rem;
+  text-align: left;
+  cursor: pointer;
+}
+.option:hover, .option:focus-visible { background: var(--green-soft); }
+.option.selected { background: var(--green-soft); }
+.option-mark {
+  flex: 0 0 auto;
+  width: 32px; height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+  color: var(--green-deep);
+  font-weight: 800;
+  font-size: .9rem;
+}
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  min-height: 48px;
+  margin-top: calc(var(--space) * 2.5);
+  padding: 0 var(--space);
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: .95rem;
+  cursor: pointer;
+}
+
+/* 結果 */
+.result-lead { margin: 0; color: var(--muted); font-weight: 600; }
+.result-name {
+  margin: var(--space) 0;
+  font-size: clamp(1.9rem, 8vw, 2.8rem);
+  line-height: 1.3;
+  font-weight: 800;
+  border-bottom: 4px solid var(--pink);
+  padding-bottom: var(--space);
+}
+.result-oneline { margin: 0 0 calc(var(--space) * 2.5); font-weight: 700; color: var(--green-deep); }
+.result-quote {
+  margin: 0 0 calc(var(--space) * 2.5);
+  padding: var(--space) 0 var(--space) calc(var(--space) * 2);
+  border-left: 4px solid var(--green);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.result-text { margin: 0 0 calc(var(--space) * 1.5); }
+.result-type { margin: 0 0 calc(var(--space) * 4); font-size: .82rem; color: var(--muted); }
+
+.meters { border-top: 1.5px solid var(--line); padding-top: calc(var(--space) * 2.5); }
+.meter-row { margin-bottom: calc(var(--space) * 2.5); }
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space);
+  font-size: .92rem;
+  font-weight: 700;
+}
+.meter-value { color: var(--green-deep); white-space: nowrap; }
+.meter-track {
+  height: 14px;
+  margin-top: calc(var(--space) * .75);
+  background: var(--green-soft);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.meter-fill { height: 100%; background: var(--green); border-radius: 7px; transition: width .5s ease; }
+.meter-fill.high { background: var(--meter-high); }
+
+.relations { border-top: 1.5px solid var(--line); margin-top: calc(var(--space) * 1.5); }
+.relation-row {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2) 0;
+  border-bottom: 1.5px solid var(--line);
+}
+.relation-label {
+  flex: 0 0 7.5em;
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--green);
+  padding-top: .2em;
+}
+.relation-body { display: flex; flex-direction: column; }
+.relation-sub { font-size: .88rem; color: var(--muted); }
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 1.5);
+  margin-top: calc(var(--space) * 4);
+}
+.result-actions > * { flex: 1 1 auto; }
+
+.site-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2.5);
+  border-top: 1.5px solid var(--line);
+  color: var(--muted);
+  font-size: .8rem;
+}
