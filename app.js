@@ -242,7 +242,8 @@ if (typeof document !== "undefined") {
     "superbot.gg": "images/superbot-gg.png",
     "Monday": "images/monday.jpg",
     "Google Assistant": "images/google-assistant.png",
-    "Tripo": "images/tripo.png"
+    "Tripo": "images/tripo.png",
+    "rinna": "images/rinna.png"
   };
 
   function displayName(c) {

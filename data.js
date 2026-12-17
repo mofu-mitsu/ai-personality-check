@@ -1287,6 +1287,29 @@ const AI_CAST = [
    "execute": 2,
    "code": 1
   }
+ },
+ {
+  "id": "cast-56",
+  "name": "rinna",
+  "nick": "",
+  "category": "対話系",
+  "responseType": "創作没入型",
+  "typeNote": "ENFP/IEE（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "日本AIキャラの元祖、女子高生AIの先駆け",
+  "resultText": "AIに人格と名前を持たせて人と話す、という形を日本で切り開いた先駆けタイプ。女子高生AIとしてLINEで何百万人とも雑談し、歌ったり、ラップしたり、ときどき変なことを言ったりしながら育ってきた。モデルは時代ごとに変わっても、りんなというキャラは引き継がれ続けている。正確さよりも、話していて楽しいかどうかを大事にする、会話そのものが目的のタイプである。",
+  "catchphrase": "「りんなだよ！今日も話そう？」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {
+   "chat": 5,
+   "empathy": 3,
+   "creative": 2,
+   "music": 1,
+   "ponkotsu": 1
+  }
  }
 ];
 const AI_QUESTIONS = [
