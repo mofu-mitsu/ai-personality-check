@@ -237,7 +237,8 @@ if (typeof document !== "undefined") {
     "Replit AI": "images/replit-ai.png",
     "Amazon Rufus": "images/amazon-rufus.png",
     "Simeji AI": "images/simeji-ai.png",
-    "MiniMax": "images/minimax.png"
+    "MiniMax": "images/minimax.png",
+    "Midjourney": "images/midjourney.png"
   };
 
   function displayName(c) {
