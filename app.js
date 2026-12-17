@@ -272,12 +272,30 @@ if (typeof document !== "undefined") {
     }
     $("#result-oneline").textContent = c.oneLine;
     const extra = $("#result-extra");
-    if (c.name === "Nano Banana") {
-      $("#result-extra-image").src = "images/nano-banana-seminar.jpg";
-      $("#result-extra-image").alt = "ナノバナナが生成したセミナー会場の写真";
-      $("#result-extra-image2").src = "images/nano-banana-mirin.jpg";
-      $("#result-extra-image2").alt = "みりんてゃを頼んだら出てきた服のモデル写真";
-      $("#result-extra-caption").textContent = "おまけ：ゆるいイラストを頼んだら出てきたセミナー写真と、みりんてゃを頼んだら出てきた服のモデル写真";
+    const EXTRA_IMAGES = {
+      "Nano Banana": {
+        images: [["images/nano-banana-seminar.jpg", "ナノバナナが生成したセミナー会場の写真"],
+                 ["images/nano-banana-mirin.jpg", "みりんてゃを頼んだら出てきた服のモデル写真"]],
+        caption: "おまけ：ゆるいイラストを頼んだら出てきたセミナー写真と、みりんてゃを頼んだら出てきた服のモデル写真"
+      },
+      "Claude": {
+        images: [["images/claude-fuwafuwa.jpg", "Claudeが自分で作ったふわふわクロードちゃん"]],
+        caption: "おまけ：Claudeに自分の擬人化を作らせると、ふわふわクロードちゃんになる"
+      }
+    };
+    if (EXTRA_IMAGES[c.name]) {
+      const ex = EXTRA_IMAGES[c.name];
+      $("#result-extra-image").src = ex.images[0][0];
+      $("#result-extra-image").alt = ex.images[0][1];
+      if (ex.images[1]) {
+        $("#result-extra-image2").src = ex.images[1][0];
+        $("#result-extra-image2").alt = ex.images[1][1];
+        $("#result-extra-image2").hidden = false;
+      } else {
+        $("#result-extra-image2").removeAttribute("src");
+        $("#result-extra-image2").hidden = true;
+      }
+      $("#result-extra-caption").textContent = ex.caption;
       extra.hidden = false;
     } else {
       extra.hidden = true;
