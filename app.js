@@ -219,7 +219,8 @@ if (typeof document !== "undefined") {
     "DALL·E": "images/dalle.jpg",
     "Stable Diffusion": "images/stable-diffusion.png",
     "Nano Banana": "images/nano-banana.jpg",
-    "Aurora": "images/aurora.png"
+    "Aurora": "images/aurora.png",
+    "Perplexity": "images/perplexity.jpg"
   };
 
   function displayName(c) {
