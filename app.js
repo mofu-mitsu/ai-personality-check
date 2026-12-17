@@ -203,7 +203,8 @@ if (typeof document !== "undefined") {
     "田中誠司（人間）": "images/tanaka-seiji.jpg",
     "GitHub Copilot": "images/github-copilot.jpg",
     "Vibe": "images/vibe.jpg",
-    "SynClub": "images/synclub.jpg"
+    "SynClub": "images/synclub.jpg",
+    "Sakana Chat": "images/sakana-chat.jpg"
   };
 
   function displayName(c) {
