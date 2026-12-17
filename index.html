@@ -41,6 +41,58 @@
     </button>
   </section>
 
+  <!-- ミニゲーム1: LSI芋虫つつき観察 -->
+  <section id="screen-caterpillar" class="screen" hidden>
+    <p class="eyebrow">行動観察</p>
+    <h2 class="question-text">LSI芋虫がいます。</h2>
+    <p class="lead mini-lead">10秒間、自由にしてください。つつくのも、見守るのも、謝るのも自由です。</p>
+    <div class="caterpillar-stage">
+      <p id="caterpillar-speech" class="caterpillar-speech" aria-live="polite">つつかないでください。</p>
+      <button id="caterpillar" class="caterpillar" type="button" aria-label="LSI芋虫をつつく">
+        <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
+          <g class="caterpillar-body">
+            <ellipse cx="70" cy="105" rx="42" ry="34" class="seg seg-a"/>
+            <ellipse cx="125" cy="98" rx="46" ry="40" class="seg seg-b"/>
+            <ellipse cx="182" cy="98" rx="46" ry="40" class="seg seg-a"/>
+            <ellipse cx="240" cy="92" rx="48" ry="44" class="seg seg-b"/>
+            <path d="M225 52 q-6-24-22-32 M258 50 q4-24 18-34" class="antenna"/>
+            <circle cx="201" cy="24" r="6" class="antenna-tip"/>
+            <circle cx="279" cy="18" r="6" class="antenna-tip"/>
+            <g class="caterpillar-eyes">
+              <circle cx="226" cy="86" r="5"/><circle cx="256" cy="86" r="5"/>
+            </g>
+            <g class="caterpillar-eyes-x" hidden>
+              <path d="M220 80 l12 12 M232 80 l-12 12 M250 80 l12 12 M262 80 l-12 12"/>
+            </g>
+            <path d="M232 108 q9 6 18 0" class="caterpillar-mouth"/>
+            <path d="M62 136 v8 M112 138 v8 M168 138 v8 M222 136 v8" class="caterpillar-legs"/>
+          </g>
+        </svg>
+      </button>
+      <p class="caterpillar-count"><span id="caterpillar-count">0</span>回つついた／残り<span id="caterpillar-time">10</span>秒</p>
+      <div class="progress-track"><div id="caterpillar-timer-fill" class="progress-fill"></div></div>
+    </div>
+    <div class="mini-actions">
+      <button id="caterpillar-apologize" class="secondary-button" type="button">謝る</button>
+      <button id="caterpillar-next" class="primary-button" type="button">次へ進む</button>
+    </div>
+  </section>
+
+  <!-- ミニゲーム2: 確認ダイアログ地獄 -->
+  <section id="screen-confirm" class="screen" hidden>
+    <p class="eyebrow">結果の前に</p>
+    <h2 class="question-text">確認です。</h2>
+    <div id="confirm-stack" class="confirm-stack"></div>
+    <div class="confirm-dialog" role="alertdialog" aria-labelledby="confirm-text">
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="mini-actions">
+        <button id="confirm-more" class="secondary-button" type="button">確認する</button>
+        <button id="confirm-go" class="primary-button" type="button">そのまま結果を見る</button>
+      </div>
+    </div>
+    <ul id="confirm-disclaimers" class="confirm-disclaimers"></ul>
+  </section>
+
   <!-- 結果 -->
   <section id="screen-result" class="screen" hidden>
     <p class="eyebrow" id="result-category"></p>
@@ -53,6 +105,7 @@
     <figure id="result-extra" class="result-extra" hidden><img id="result-extra-image" alt=""><img id="result-extra-image2" alt="">
       <figcaption id="result-extra-caption"></figcaption></figure>
     <p id="result-type" class="result-type"></p>
+    <p id="result-observation" class="result-observation" hidden></p>
 
     <div id="meters" class="meters"></div>
     <div id="relations" class="relations"></div>

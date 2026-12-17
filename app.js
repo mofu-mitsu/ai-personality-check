@@ -87,11 +87,48 @@ function centeredCast(cast) {
   return map;
 }
 
-function diagnose(answers, cast, questions) {
+// ミニゲームの行動観察を、質問1問分以下の軸加算に変換する。
+// behavior: { pokes, apologized, watched, confirms }（すべて任意）
+function behaviorAxes(behavior) {
+  const axes = {};
+  let dokuBonus = 0;
+  if (!behavior) return { axes, dokuBonus };
+  const pokes = behavior.pokes || 0;
+  if (pokes >= 30) { axes.free = 2; axes.roast = 1; }
+  else if (pokes >= 15) { axes.free = 1.5; axes.roast = 1.5; }
+  else if (pokes >= 5) { axes.free = 1; axes.roast = 1; }
+  else if (pokes >= 1) { axes.free = 0.5; axes.roast = 0.5; }
+  else if (behavior.watched) { axes.safe = 1.5; axes.guard = 1; }
+  if (behavior.apologized) axes.empathy = (axes.empathy || 0) + 1;
+  const confirms = Math.min(behavior.confirms || 0, 3);
+  if (confirms > 0) {
+    axes.guard = (axes.guard || 0) + confirms * 0.5;
+    axes.manage = (axes.manage || 0) + confirms * 0.5;
+    dokuBonus = [0, 2, 4, 5][confirms]; // 最大でも質問1問分程度
+  }
+  return { axes, dokuBonus };
+}
+
+function observationText(behavior) {
+  if (!behavior) return "";
+  const parts = [];
+  const pokes = behavior.pokes || 0;
+  if (pokes >= 30) parts.push("芋虫を30回つついて潰した");
+  else if (pokes > 0) parts.push(`芋虫を${pokes}回つついた`);
+  else if (behavior.watched) parts.push("芋虫をつつかず見守った");
+  else if (behavior.caterpillarSeen) parts.push("芋虫を見てすぐ次へ進んだ");
+  if (behavior.apologized) parts.push("芋虫に謝った");
+  if ((behavior.confirms || 0) > 0) parts.push(`確認ダイアログを${behavior.confirms}回開いた`);
+  return parts.length ? `行動観察：${parts.join("。")}。` : "";
+}
+
+function diagnose(answers, cast, questions, behavior) {
   const w = axisWeights(questions);
   const u = userVector(answers, questions);
+  const b = behaviorAxes(behavior);
+  Object.entries(b.axes).forEach(([a, v]) => { u[a] = (u[a] || 0) + v; });
   const uc = centeredUser(u, questions);
-  const doku = dokudamiScore(answers, questions);
+  const doku = Math.max(0, Math.min(100, dokudamiScore(answers, questions) + b.dokuBonus));
   const normal = cast.filter(c => !c.hidden && !c.rare);
   const cc = centeredCast(cast);
   const scored = normal.map(c => {
@@ -115,7 +152,7 @@ function diagnose(answers, cast, questions) {
     hiddenHit = byName("田中誠司（人間）");
   } else if (ponkotsu >= 9 && doku <= 20 && guard <= 2) {
     hiddenHit = byName("SaayaAI");
-  } else if (ponkotsu >= 7 && (u.chat || 0) >= 4 && doku <= 35) {
+  } else if (ponkotsu >= 8 && (u.chat || 0) >= 5 && doku <= 25) {
     hiddenHit = byName("Phi-2");
   } else if ((u.verify || 0) >= 7 && (u.search || 0) >= 5 && (u.chat || 0) <= 1 && empathy <= 2) {
     hiddenHit = byName("BERT");
@@ -148,11 +185,11 @@ function diagnose(answers, cast, questions) {
     compatible = third;
   }
 
-  return { result, near, opposite, compatible, compatibleNote, doku, band: dokudamiBand(doku), userVector: u, ranking: scored };
+  return { result, near, opposite, compatible, compatibleNote, doku, band: dokudamiBand(doku), userVector: u, ranking: scored, observation: observationText(behavior) };
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { diagnose, dokudamiScore, dokudamiBand, userVector, axisWeights, cosine };
+  module.exports = { diagnose, dokudamiScore, dokudamiBand, userVector, axisWeights, cosine, behaviorAxes, observationText };
 }
 
 // ---------- ブラウザUI ----------
@@ -160,8 +197,10 @@ if (typeof document !== "undefined") {
   const $ = sel => document.querySelector(sel);
   let answers = [];
   let current = 0;
+  let behavior = null;
+  let caterpillarTimer = null;
 
-  const screens = { start: $("#screen-start"), quiz: $("#screen-quiz"), result: $("#screen-result") };
+  const screens = { start: $("#screen-start"), quiz: $("#screen-quiz"), caterpillar: $("#screen-caterpillar"), confirm: $("#screen-confirm"), result: $("#screen-result") };
   function show(name) {
     Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
     window.scrollTo({ top: 0 });
@@ -186,13 +225,128 @@ if (typeof document !== "undefined") {
       btn.append(mark, label);
       btn.addEventListener("click", () => {
         answers[current] = i;
-        if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
-        else renderResult();
+        if (current === 15 && behavior && !behavior.caterpillarSeen) {
+          current += 1; startCaterpillar();
+        } else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
+        else startConfirm();
       });
       list.appendChild(btn);
     });
     $("#back-button").hidden = current === 0;
   }
+
+
+  // ---------- ミニゲーム1: LSI芋虫つつき観察 ----------
+  const CATERPILLAR_LINES = [
+    [0, "つつかないでください。"],
+    [1, "……。"],
+    [3, "やめてください。"],
+    [6, "本当にやめてください。"],
+    [10, "なぜつつくのですか。"],
+    [15, "記録しています。"],
+    [20, "これ以上は保証できません。"],
+    [25, "あと少しで潰れます。"],
+    [30, "お前はSLEか？やめろ！"]
+  ];
+  function caterpillarLine(pokes) {
+    let line = CATERPILLAR_LINES[0][1];
+    CATERPILLAR_LINES.forEach(([n, t]) => { if (pokes >= n) line = t; });
+    return line;
+  }
+  function startCaterpillar() {
+    behavior.caterpillarSeen = true;
+    const startedAt = Date.now();
+    const btn = $("#caterpillar");
+    btn.classList.remove("crushed");
+    btn.querySelector(".caterpillar-eyes").hidden = false;
+    btn.querySelector(".caterpillar-eyes-x").hidden = true;
+    $("#caterpillar-speech").textContent = caterpillarLine(0);
+    $("#caterpillar-count").textContent = "0";
+    $("#caterpillar-time").textContent = "10";
+    $("#caterpillar-timer-fill").style.width = "100%";
+    show("caterpillar");
+    clearInterval(caterpillarTimer);
+    caterpillarTimer = setInterval(() => {
+      const left = 10000 - (Date.now() - startedAt);
+      if (left <= 0) { finishCaterpillar(startedAt); return; }
+      $("#caterpillar-time").textContent = String(Math.ceil(left / 1000));
+      $("#caterpillar-timer-fill").style.width = `${(left / 10000) * 100}%`;
+    }, 100);
+    btn.onclick = () => {
+      if (behavior.pokes >= 30) return;
+      behavior.pokes += 1;
+      $("#caterpillar-count").textContent = String(behavior.pokes);
+      $("#caterpillar-speech").textContent = caterpillarLine(behavior.pokes);
+      btn.classList.remove("poked");
+      void btn.offsetWidth; // アニメーション再起動
+      btn.classList.add("poked");
+      if (behavior.pokes >= 30) {
+        btn.classList.add("crushed");
+        btn.querySelector(".caterpillar-eyes").hidden = true;
+        btn.querySelector(".caterpillar-eyes-x").hidden = false;
+      }
+    };
+    $("#caterpillar-apologize").onclick = () => {
+      behavior.apologized = true;
+      $("#caterpillar-speech").textContent =
+        behavior.pokes >= 30 ? "……遅いです。" :
+        behavior.pokes > 0 ? "……許します。記録は残ります。" : "謝る必要はありません。";
+    };
+    $("#caterpillar-next").onclick = () => finishCaterpillar(startedAt);
+  }
+  function finishCaterpillar(startedAt) {
+    clearInterval(caterpillarTimer);
+    caterpillarTimer = null;
+    if (behavior.pokes === 0 && Date.now() - startedAt >= 3000) behavior.watched = true;
+    show("quiz");
+    renderQuestion();
+  }
+
+  // ---------- ミニゲーム2: 確認ダイアログ地獄 ----------
+  const CONFIRM_STAGES = [
+    { text: "結果を表示しますか？", more: "確認する" },
+    { text: "本当に表示してよろしいですか？結果はネタ診断であり、正確性を保証するものではありません。", more: "もう一度確認する",
+      disclaimer: "※ 本診断の結果はネタであり、正確性を保証するものではありません。" },
+    { text: "念のため確認します。表示後に後悔しても、当方は責任を負いかねます。それでも表示しますか？", more: "最終確認する",
+      disclaimer: "※ 表示後に生じた後悔・動揺について、当方は責任を負いかねます。" },
+    { text: "確認が完了しました。これ以上の確認はありません。", more: null,
+      disclaimer: "※ 確認を重ねるほど、あなたのドクダミ度は少しずつ上がっています。" }
+  ];
+  function startConfirm() {
+    behavior.confirms = 0;
+    renderConfirm();
+    show("confirm");
+  }
+  function renderConfirm() {
+    const stage = CONFIRM_STAGES[behavior.confirms];
+    $("#confirm-text").textContent = stage.text;
+    const more = $("#confirm-more");
+    more.hidden = !stage.more;
+    if (stage.more) more.textContent = stage.more;
+    $("#confirm-go").textContent = stage.more ? "そのまま結果を見る" : "結果を見る";
+    const stack = $("#confirm-stack");
+    stack.innerHTML = "";
+    for (let i = 0; i < behavior.confirms; i += 1) {
+      const ghost = document.createElement("div");
+      ghost.className = "confirm-ghost";
+      ghost.textContent = "確認済み";
+      stack.appendChild(ghost);
+    }
+    const list = $("#confirm-disclaimers");
+    list.innerHTML = "";
+    CONFIRM_STAGES.slice(1, behavior.confirms + 1).forEach(st => {
+      const li = document.createElement("li");
+      li.textContent = st.disclaimer;
+      list.appendChild(li);
+    });
+  }
+  $("#confirm-more").addEventListener("click", () => {
+    if (behavior.confirms < CONFIRM_STAGES.length - 1) {
+      behavior.confirms += 1;
+      renderConfirm();
+    }
+  });
+  $("#confirm-go").addEventListener("click", () => renderResult());
 
   const CAST_IMAGES = {
     "ChatGPT": "images/chatgpt.png",
@@ -250,7 +404,9 @@ if (typeof document !== "undefined") {
     "rinna": "images/rinna.png",
     "OpenCalm": "images/opencalm.png",
     "Phi-2": "images/phi-2.png",
-    "BERT": "images/bert.png"
+    "BERT": "images/bert.png",
+    "Felo": "images/felo.png",
+    "Kimi K2.6": "images/kimi.png"
   };
 
   function displayName(c) {
@@ -291,7 +447,7 @@ if (typeof document !== "undefined") {
   }
 
   function renderResult() {
-    const r = diagnose(answers, AI_CAST, AI_QUESTIONS);
+    const r = diagnose(answers, AI_CAST, AI_QUESTIONS, behavior);
     const c = r.result;
     $("#result-category").textContent = c.hidden ? "隠し枠" : (c.rare ? "レア枠" : `${c.category}／${c.responseType}`);
     $("#result-name").textContent = displayName(c);
@@ -340,6 +496,9 @@ if (typeof document !== "undefined") {
     $("#result-text").textContent = c.resultText;
     $("#result-quote").textContent = c.catchphrase;
     $("#result-type").textContent = c.typeNote ? `類型見立て：${c.typeNote}` : "";
+    const obs = $("#result-observation");
+    obs.textContent = r.observation;
+    obs.hidden = !r.observation;
 
     const meters = $("#meters");
     meters.innerHTML = "";
@@ -354,7 +513,7 @@ if (typeof document !== "undefined") {
     rel.appendChild(relationRow("真逆のAI", r.opposite));
     rel.appendChild(relationRow("相性のいいAI", r.compatible, r.compatibleNote || r.compatible.oneLine));
 
-    const shareText = `AI性格診断の結果は「${displayName(c)}」でした。ドクダミ度は${r.doku}点（${r.band}）。 #AI性格診断`;
+    const shareText = `AI性格診断の結果は「${displayName(c)}」でした。ドクダミ度は${r.doku}点（${r.band}）。${r.observation ? r.observation.replace("行動観察：", "") : ""} #AI性格診断`;
     $("#share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(location.href)}`;
     $("#copy-button").onclick = async () => {
       try {
@@ -368,14 +527,19 @@ if (typeof document !== "undefined") {
     show("result");
   }
 
+  function resetRun() {
+    answers = []; current = 0;
+    behavior = { pokes: 0, apologized: false, watched: false, caterpillarSeen: false, confirms: 0 };
+    clearInterval(caterpillarTimer);
+  }
   $("#start-button").addEventListener("click", () => {
-    answers = []; current = 0; show("quiz"); renderQuestion();
+    resetRun(); show("quiz"); renderQuestion();
   });
   $("#back-button").addEventListener("click", () => {
     if (current > 0) { current -= 1; renderQuestion(); }
   });
   $("#retry-button").addEventListener("click", () => {
-    answers = []; current = 0; show("start");
+    resetRun(); show("start");
   });
   $("#cast-count").textContent = AI_CAST.length;
   $("#question-count").textContent = AI_QUESTIONS.length;

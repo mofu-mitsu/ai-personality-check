@@ -258,3 +258,89 @@ h1 {
 .result-extra img { max-width: 100%; border-radius: 12px; }
 .result-extra figcaption { margin-top: calc(var(--space) * 0.75); font-size: 0.85em; color: var(--muted, #666); }
 .result-extra[hidden] { display: none; }
+
+/* ミニゲーム共通 */
+.mini-lead { margin-bottom: calc(var(--space) * 2.5); }
+.mini-actions { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 1.5); margin-top: calc(var(--space) * 3); }
+.mini-actions > * { flex: 1 1 auto; }
+
+/* LSI芋虫 */
+.caterpillar-stage { text-align: center; }
+.caterpillar-speech {
+  display: inline-block;
+  margin: 0 0 calc(var(--space) * 1.5);
+  padding: var(--space) calc(var(--space) * 2);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font-weight: 700;
+}
+.caterpillar {
+  display: block;
+  width: min(340px, 86vw);
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.caterpillar svg { width: 100%; height: auto; display: block; }
+.caterpillar .seg-a { fill: #a9c98b; }
+.caterpillar .seg-b { fill: #8fbc72; }
+@media (prefers-color-scheme: dark) {
+  .caterpillar .seg-a { fill: #6d8f57; }
+  .caterpillar .seg-b { fill: #59754a; }
+}
+.caterpillar .antenna { fill: none; stroke: var(--green-deep); stroke-width: 4; stroke-linecap: round; }
+.caterpillar .antenna-tip { fill: var(--pink); }
+.caterpillar .caterpillar-eyes circle { fill: var(--ink); }
+.caterpillar .caterpillar-eyes-x path { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.caterpillar .caterpillar-mouth { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
+.caterpillar .caterpillar-legs { stroke: var(--green-deep); stroke-width: 5; stroke-linecap: round; }
+.caterpillar .caterpillar-body { transform-origin: 50% 92%; }
+.caterpillar.poked .caterpillar-body { animation: caterpillar-squash .18s ease; }
+@keyframes caterpillar-squash {
+  0% { transform: scale(1, 1); }
+  40% { transform: scale(1.06, .82); }
+  100% { transform: scale(1, 1); }
+}
+.caterpillar.crushed .caterpillar-body { transform: scale(1.18, .38); transition: transform .25s ease; }
+.caterpillar.crushed { cursor: default; }
+.caterpillar-count { margin: var(--space) 0; color: var(--muted); font-size: .9rem; font-weight: 700; }
+
+/* 確認ダイアログ地獄 */
+.confirm-stack { display: flex; flex-direction: column; gap: var(--space); margin-bottom: var(--space); }
+.confirm-ghost {
+  padding: calc(var(--space) * 1.25) calc(var(--space) * 2);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 700;
+}
+.confirm-dialog {
+  padding: calc(var(--space) * 2.5);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+.confirm-text { margin: 0; font-weight: 700; line-height: 1.65; }
+.confirm-disclaimers {
+  margin: calc(var(--space) * 2.5) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.confirm-disclaimers li { margin-bottom: calc(var(--space) * .5); }
+
+/* 行動観察 */
+.result-observation {
+  margin: 0 0 calc(var(--space) * 4);
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border-left: 4px solid var(--pink);
+  background: var(--surface);
+  font-weight: 700;
+}
+.result-observation[hidden] { display: none; }
