@@ -234,7 +234,8 @@ if (typeof document !== "undefined") {
     "Cursor": "images/cursor.png",
     "Devin": "images/devin.png",
     "Qoder": "images/qoder.png",
-    "Replit AI": "images/replit-ai.png"
+    "Replit AI": "images/replit-ai.png",
+    "Amazon Rufus": "images/amazon-rufus.png"
   };
 
   function displayName(c) {
