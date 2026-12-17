@@ -212,7 +212,8 @@ if (typeof document !== "undefined") {
     "Sauna": "images/sauna.jpg",
     "Pickle（ピクル）": "images/pickle.jpg",
     "Manus": "images/manus.jpg",
-    "Muse Spark（余白）": "images/yohaku.jpg"
+    "Muse Spark（余白）": "images/yohaku.jpg",
+    "GPT nano（LINE）": "images/gpt-nano.jpg"
   };
 
   function displayName(c) {
