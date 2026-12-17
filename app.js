@@ -229,7 +229,8 @@ if (typeof document !== "undefined") {
     "Llama": "images/llama.png",
     "Qwen": "images/qwen.png",
     "Notion AI": "images/notion-ai.png",
-    "CHARLIE": "images/charlie.png"
+    "CHARLIE": "images/charlie.png",
+    "Eney": "images/eney.png"
   };
 
   function displayName(c) {
