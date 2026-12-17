@@ -236,7 +236,8 @@ if (typeof document !== "undefined") {
     "Qoder": "images/qoder.png",
     "Replit AI": "images/replit-ai.png",
     "Amazon Rufus": "images/amazon-rufus.png",
-    "Simeji AI": "images/simeji-ai.png"
+    "Simeji AI": "images/simeji-ai.png",
+    "MiniMax": "images/minimax.png"
   };
 
   function displayName(c) {
