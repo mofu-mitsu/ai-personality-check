@@ -247,7 +247,7 @@ h1 {
 
 .result-image {
   display: block;
-  max-width: min(280px, 72vw);
+  max-width: min(420px, 88vw);
   max-height: 520px;
   width: auto;
   height: auto;
