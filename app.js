@@ -226,7 +226,8 @@ if (typeof document !== "undefined") {
     "FLUX": "images/flux.jpg",
     "Siri": "images/siri.jpg",
     "Dola": "images/dola.png",
-    "Llama": "images/llama.png"
+    "Llama": "images/llama.png",
+    "Qwen": "images/qwen.png"
   };
 
   function displayName(c) {
