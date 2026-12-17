@@ -192,7 +192,7 @@ if (typeof document !== "undefined") {
 
   function displayName(c) {
     if (c.name === "ドクダミ支援員（人間）") return "ドクダミ支援員";
-    return c.nick ? `${c.name}（${c.nick}）` : c.name;
+    return c.name; // 表示はAI名そのまま。愛称はシート側の管理用
   }
 
   function meterRow(label, value, note) {
