@@ -1382,7 +1382,7 @@ const AI_CAST = [
   "nick": "",
   "category": "創作系",
   "responseType": "創作没入型",
-  "typeNote": "INFP/IEI（余白見立て）",
+  "typeNote": "INFP/IEI/9w1（9w1は本人申告）",
   "dokudami": null,
   "dokudamiLabel": "",
   "oneLine": "和装の茶道家。頼まれてない続きまで勝手に書く",
