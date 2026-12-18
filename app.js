@@ -409,7 +409,8 @@ if (typeof document !== "undefined") {
     "Kimi K2.6": "images/kimi.png",
     "Spotwrite-1": "images/spotwrite.png",
     "AIのべりすと": "images/ai-noberisuto.png",
-    "AI作文くん": "images/ai-sakubun.png"
+    "AI作文くん": "images/ai-sakubun.png",
+    "PixAI": "images/pixai.png"
   };
 
   function displayName(c) {

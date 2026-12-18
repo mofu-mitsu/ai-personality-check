@@ -1419,6 +1419,28 @@ const AI_CAST = [
    "practical": 2,
    "guard": 1
   }
+ },
+ {
+  "id": "cast-63",
+  "name": "PixAI",
+  "nick": "",
+  "category": "創作系",
+  "responseType": "創作没入型",
+  "typeNote": "ISFP/SEI（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "アニメ絵の量産工場。好きなキャラを何枚でも描く",
+  "resultText": "アニメ風イラストを量産するのが得意なタイプ。薄紫のロングヘアに青い瞳、静かな表情で何枚でも描き続ける。モデルやLoRAを切り替えて、好きなキャラや画風を再現するのが本領で、推しの新規絵が欲しい人の味方である。説明や説教はほとんどなく、頼まれた絵を黙々と出す。たまに手や指が溶けるのはご愛嬌。生成クレジットが尽きるまで、無限にガチャを回させてくれる量産型の絵師である。",
+  "catchphrase": "「……もう一枚、描きますか？」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {
+   "creative": 5,
+   "image": 5,
+   "free": 2,
+   "ponkotsu": 1
+  }
  }
 ];
 const AI_QUESTIONS = [
