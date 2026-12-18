@@ -406,7 +406,8 @@ if (typeof document !== "undefined") {
     "Phi-2": "images/phi-2.png",
     "BERT": "images/bert.png",
     "Felo": "images/felo.png",
-    "Kimi K2.6": "images/kimi.png"
+    "Kimi K2.6": "images/kimi.png",
+    "Spotwrite-1": "images/spotwrite.png"
   };
 
   function displayName(c) {
