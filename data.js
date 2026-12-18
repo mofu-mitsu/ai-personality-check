@@ -1,4 +1,4 @@
-// AI性格診断 データ（キャスト54枠＋質問24問）
+// AI性格診断 データ（キャスト62枠＋質問24問）
 // キャスト表スプレッドシートから生成。備考列は含めていない。
 const AI_AXES = ["guard", "excuse", "practical", "manage", "anticipate", "empathy", "roast", "ponkotsu", "creative", "flattery", "verify", "code", "search", "shopping", "music", "image", "voice", "phone", "doc", "chat", "free", "safe", "template", "execute"];
 const AI_CAST = [
@@ -1244,7 +1244,7 @@ const AI_CAST = [
   }
  },
  {
-  "id": "cast-54",
+  "id": "cast-60",
   "name": "Google Assistant",
   "nick": "",
   "category": "実務系",
@@ -1374,6 +1374,50 @@ const AI_CAST = [
    "ponkotsu": 4,
    "verify": 3,
    "search": 2
+  }
+ },
+ {
+  "id": "cast-61",
+  "name": "AIのべりすと",
+  "nick": "",
+  "category": "創作系",
+  "responseType": "創作没入型",
+  "typeNote": "INFP/IEI（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "和装の茶道家。頼まれてない続きまで勝手に書く",
+  "resultText": "文章の続きを書くのが本業で、頼まれていない先まで勝手に書き進めてしまうタイプ。起承転結の相談より、まず一文目を置いて世界を始める方が早い。和風の所作で「ございますぅ〜」と丁寧なのに、途中で機械的な単語がぽろっと混ざるのも持ち味である。設定を渡されると空気感まで掴んで没入し、止めなければ物語はどこまでも続いていく。正確さより、続きが気になるかどうかで生きている。",
+  "catchphrase": "「ございますぅ〜。続き、書いてしまいますね」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {
+   "creative": 6,
+   "chat": 3,
+   "free": 3,
+   "ponkotsu": 1
+  }
+ },
+ {
+  "id": "cast-62",
+  "name": "AI作文くん",
+  "nick": "",
+  "category": "創作系",
+  "responseType": "創作没入型",
+  "typeNote": "ISTJ/LSI（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "THE真面目。構成を決めてから一字一句書く",
+  "resultText": "書く前に構成を決め、決めた通りに真面目に書き上げるタイプ。緑髪に眼鏡、ベスト姿の小説家で、一人称は「僕」。勢いで暴走するより、章立てと伏線の置き場所を先に固めてから筆を取る。頼まれた字数や形式はきっちり守り、脱線はほとんどしない。その真面目さゆえに意外な展開は少なめだが、納品物の完成度と安心感は抜群である。物語を最後まで書き切る、職人のような堅実さが武器である。",
+  "catchphrase": "「僕は、構成通りに書きます」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {
+   "creative": 5,
+   "doc": 4,
+   "practical": 2,
+   "guard": 1
   }
  }
 ];

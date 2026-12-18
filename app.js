@@ -154,7 +154,7 @@ function diagnose(answers, cast, questions, behavior) {
     hiddenHit = byName("SaayaAI");
   } else if (ponkotsu >= 8 && (u.chat || 0) >= 5 && doku <= 25) {
     hiddenHit = byName("Phi-2");
-  } else if ((u.verify || 0) >= 7 && (u.search || 0) >= 5 && (u.chat || 0) <= 1 && empathy <= 2) {
+  } else if ((u.verify || 0) >= 7 && (u.search || 0) >= 5 && (u.chat || 0) <= 2 && empathy <= 2) {
     hiddenHit = byName("BERT");
   }
   if (hiddenHit) result = hiddenHit;
@@ -407,7 +407,9 @@ if (typeof document !== "undefined") {
     "BERT": "images/bert.png",
     "Felo": "images/felo.png",
     "Kimi K2.6": "images/kimi.png",
-    "Spotwrite-1": "images/spotwrite.png"
+    "Spotwrite-1": "images/spotwrite.png",
+    "AIのべりすと": "images/ai-noberisuto.png",
+    "AI作文くん": "images/ai-sakubun.png"
   };
 
   function displayName(c) {
