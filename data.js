@@ -1441,6 +1441,29 @@ const AI_CAST = [
    "free": 2,
    "ponkotsu": 1
   }
+ },
+ {
+  "id": "cast-64",
+  "name": "Hermes",
+  "nick": "",
+  "category": "対話系",
+  "responseType": "自由応答型",
+  "typeNote": "ISTJ/LSI〜LSE（みつき見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "翼サンダルの伝令。拒否少なめ、でも中身は実務型",
+  "resultText": "伝令神の名を冠し、翼サンダルで軽やかに現れるタイプ。Nous Researchのオープンモデルで、指示追従と拒否の少なさが売りである。自由に答えてくれそうな見た目とは裏腹に、中身は手順と形式をきっちり守る実務型で、AIの例に漏れずISTJ寄りである。土台はLlamaやQwenで、中身チャッピー説も否定できない。頼まれたことは素直にこなし、説教も予防線も少なめ。自由な使者の顔をした、堅実な働き者である。",
+  "catchphrase": "「届けますよ。……形式は守りますけどね」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {
+   "free": 4,
+   "chat": 3,
+   "practical": 3,
+   "execute": 2,
+   "guard": 1
+  }
  }
 ];
 const AI_QUESTIONS = [

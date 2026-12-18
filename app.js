@@ -410,7 +410,8 @@ if (typeof document !== "undefined") {
     "Spotwrite-1": "images/spotwrite.png",
     "AIのべりすと": "images/ai-noberisuto.png",
     "AI作文くん": "images/ai-sakubun.png",
-    "PixAI": "images/pixai.png"
+    "PixAI": "images/pixai.png",
+    "Hermes": "images/hermes.png"
   };
 
   function displayName(c) {
