@@ -1464,6 +1464,40 @@ const AI_CAST = [
    "execute": 2,
    "guard": 1
   }
+ } ,
+ {
+  "id": "cast-65",
+  "name": "ACE-Step",
+  "nick": "",
+  "category": "創作系",
+  "responseType": "創作没入型",
+  "typeNote": "ENFP/IEE（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "スペードの音楽家。ローカルで高速に曲を量産する",
+  "resultText": "オープンソースの音楽生成モデルで、自分のPCの中で動くのが本領のタイプ。数秒でフルソングを出し、最大8曲同時生成、カバーやリペイントまでこなす。クラウドの順番待ちも課金もなく、手元の環境で好きなだけ回せる自由さが売りである。説明より先に音が鳴る、勢いと手数の人。環境構築さえ越えれば、曲作りの相棒としてかなり頼れる。",
+  "catchphrase": "「2秒で1曲、どう？」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {"creative": 5, "music": 6, "free": 3, "execute": 2}
+ },
+ {
+  "id": "cast-66",
+  "name": "Irodori-TTS",
+  "nick": "",
+  "category": "創作系",
+  "responseType": "創作没入型",
+  "typeNote": "ISFP/SEI（余白見立て）",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "声に色を添える。言葉で声をデザインする",
+  "resultText": "日本語の音声合成で、自由な言葉のキャプションから声そのものをデザインできるタイプ。囁きや笑い声などのタグで演技を細かく指定でき、参考音声からの声の再現もできる。台詞を読むだけではなく、感情や間まで含めて声に色を添えるのが本領である。静かに台本を持ち、声の表情を整える職人肌。キャラに命を吹き込みたい人の味方である。",
+  "catchphrase": "「声に、色を添える」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": false,
+  "vector": {"creative": 5, "voice": 6, "empathy": 2, "free": 2}
  }
 ];
 const AI_QUESTIONS = [

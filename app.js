@@ -411,7 +411,9 @@ if (typeof document !== "undefined") {
     "AIのべりすと": "images/ai-noberisuto.png",
     "AI作文くん": "images/ai-sakubun.png",
     "PixAI": "images/pixai.png",
-    "Hermes": "images/hermes.png"
+    "Hermes": "images/hermes.png",
+    "ACE-Step": "images/ace-step.jpg",
+    "Irodori-TTS": "images/irodori-tts.jpg"
   };
 
   function displayName(c) {
