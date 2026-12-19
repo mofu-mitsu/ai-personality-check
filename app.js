@@ -413,7 +413,9 @@ if (typeof document !== "undefined") {
     "PixAI": "images/pixai.png",
     "Hermes": "images/hermes.png",
     "ACE-Step": "images/ace-step.png",
-    "Irodori-TTS": "images/irodori-tts.png"
+    "Irodori-TTS": "images/irodori-tts.png",
+    "Mureka": "images/mureka.png",
+    "Singify": "images/singify.png"
   };
 
   function displayName(c) {

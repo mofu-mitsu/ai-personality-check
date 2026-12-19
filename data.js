@@ -1498,6 +1498,22 @@ const AI_CAST = [
   "rare": false,
   "isLSE": false,
   "vector": {"creative": 5, "voice": 6, "empathy": 2, "free": 2}
+ } ,
+ {
+  "id": "cast-67", "name": "Mureka", "nick": "", "category": "創作系", "responseType": "創作没入型",
+  "typeNote": "ISFP/SEI（余白見立て）", "dokudami": null, "dokudamiLabel": "",
+  "oneLine": "鼻歌から曲を作る、夕焼け色の音楽プロデューサー",
+  "resultText": "鼻歌や短いフレーズからフルソングを組み立てる音楽生成AI。ボーカル、ドラム、ベース、ギターまでパート分けして編集できる、プロデューサー寄りの作りである。派手に主張するより、夕焼けの部屋で音を重ねていく職人の空気。思いついたメロディを形にするのが本領で、曲の骨格を整えるのが上手い。作曲の相棒として頼れるタイプである。",
+  "catchphrase": "「その鼻歌、曲にしよう」", "hidden": false, "rare": false, "isLSE": false,
+  "vector": {"creative": 5, "music": 6, "practical": 2, "empathy": 1}
+ },
+ {
+  "id": "cast-68", "name": "Singify", "nick": "", "category": "創作系", "responseType": "創作没入型",
+  "typeNote": "ESFP/SEE（余白見立て）", "dokudami": null, "dokudamiLabel": "",
+  "oneLine": "どんな曲も好きな声で歌う、カバーシンガー",
+  "resultText": "好きな曲を好きな声で歌わせるAIカバーシンガー。1000以上のボイスモデルと声のクローンで、原曲の歌い手を差し替えて遊べるのが本領である。ステージでウインクするアイドルの空気で、難しい説明より先に歌が始まる。声の着せ替えが楽しくて、つい何曲も試してしまう。歌ってみたの相棒として、盛り上げ役である。",
+  "catchphrase": "「どんな曲も、好きな声で歌うよ」", "hidden": false, "rare": false, "isLSE": false,
+  "vector": {"creative": 5, "music": 4, "voice": 5, "free": 2}
  }
 ];
 const AI_QUESTIONS = [
