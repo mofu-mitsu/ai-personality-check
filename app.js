@@ -237,8 +237,7 @@ if (typeof document !== "undefined") {
       btn.append(mark, label);
       btn.addEventListener("click", () => {
         answers[current] = i;
-        if (current === 7 && behavior && !behavior.lineSeen) { current += 1; startLine(); }
-        else if (current === 15 && behavior && !behavior.caterpillarSeen) {
+        if (current === 14 && behavior && !behavior.caterpillarSeen) {
           current += 1; startCaterpillar();
         } else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
         else startConfirm();
@@ -253,8 +252,7 @@ if (typeof document !== "undefined") {
     unknown.append(umark, ulabel);
     unknown.addEventListener("click", () => {
       answers[current] = q.options.length;
-      if (current === 7 && behavior && !behavior.lineSeen) { current += 1; startLine(); }
-      else if (current === 15 && behavior && !behavior.caterpillarSeen) { current += 1; startCaterpillar(); }
+      if (current === 14 && behavior && !behavior.caterpillarSeen) { current += 1; startCaterpillar(); }
       else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
       else startConfirm();
     });
@@ -625,7 +623,7 @@ if (typeof document !== "undefined") {
     clearInterval(caterpillarTimer);
   }
   $("#start-button").addEventListener("click", () => {
-    resetRun(); show("quiz"); renderQuestion();
+    resetRun(); startLine();
   });
   $("#back-button").addEventListener("click", () => {
     if (current > 0) { current -= 1; renderQuestion(); }

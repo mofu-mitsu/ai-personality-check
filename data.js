@@ -1517,43 +1517,7 @@ const AI_CAST = [
  }
 ];
 const AI_QUESTIONS = [
- {
-  "text": "友達が失敗談を話してきた。最初の一言は？",
-  "options": [
-   {
-    "text": "「大変だったね…」とまず受け止める",
-    "axes": {
-     "empathy": 3,
-     "chat": 1
-    },
-    "doku": 0
-   },
-   {
-    "text": "「原因は大きく3つあると思う」と整理し始める",
-    "axes": {
-     "practical": 3,
-     "guard": 1
-    },
-    "doku": 1
-   },
-   {
-    "text": "「それ、来週の自分への警告としてメモしておくね」と先回りする",
-    "axes": {
-     "anticipate": 3,
-     "manage": 1
-    },
-    "doku": 1
-   },
-   {
-    "text": "「盛大にやらかしたなw」と笑いに変える",
-    "axes": {
-     "roast": 3,
-     "chat": 1
-    },
-    "doku": 0
-   }
-  ]
- },
+ 
  {
   "text": "自分の意見に反対された。切り出しは？",
   "options": [
