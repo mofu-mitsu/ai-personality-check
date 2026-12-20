@@ -378,7 +378,7 @@ if (typeof document !== "undefined") {
     "Stable Diffusion": "images/stable-diffusion.png",
     "Nano Banana": "images/nano-banana.jpg",
     "Aurora": "images/aurora.png",
-    "Perplexity": "images/perplexity.jpg",
+    "Perplexity": "images/perplexity.png",
     "Udio": "images/udio.png",
     "SkyWork": "images/skywork.png",
     "FLUX": "images/flux.jpg",
