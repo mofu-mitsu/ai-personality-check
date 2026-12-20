@@ -20,14 +20,15 @@ function userVector(answers, questions) {
   const u = {};
   answers.forEach((ai, qi) => {
     const opt = questions[qi].options[ai];
+    if (!opt) return; // わからない
     Object.entries(opt.axes).forEach(([a, v]) => { u[a] = (u[a] || 0) + v; });
   });
   return u;
 }
 
 function dokudamiScore(answers, questions) {
-  const raw = answers.reduce((s, ai, qi) => s + questions[qi].options[ai].doku, 0);
-  const max = questions.reduce((s, q) => s + Math.max(...q.options.map(o => o.doku)), 0);
+  const raw = answers.reduce((s, ai, qi) => s + (questions[qi].options[ai] ? questions[qi].options[ai].doku : 0), 0);
+  const max = answers.reduce((s, ai, qi) => s + (questions[qi].options[ai] ? Math.max(...questions[qi].options.map(o => o.doku)) : 0), 0) || 1;
   return Math.max(0, Math.min(100, Math.round(raw / max * 100)));
 }
 
@@ -232,6 +233,19 @@ if (typeof document !== "undefined") {
       });
       list.appendChild(btn);
     });
+    const unknown = document.createElement("button");
+    unknown.type = "button";
+    unknown.className = "option option-unknown" + (answers[current] === q.options.length ? " selected" : "");
+    const umark = document.createElement("span"); umark.className = "option-mark"; umark.textContent = "?";
+    const ulabel = document.createElement("span"); ulabel.textContent = "わからない／どれも当てはまらない";
+    unknown.append(umark, ulabel);
+    unknown.addEventListener("click", () => {
+      answers[current] = q.options.length;
+      if (current === 15 && behavior && !behavior.caterpillarSeen) { current += 1; startCaterpillar(); }
+      else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
+      else startConfirm();
+    });
+    list.appendChild(unknown);
     $("#back-button").hidden = current === 0;
   }
 
