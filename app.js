@@ -28,7 +28,7 @@ function userVector(answers, questions) {
 
 function dokudamiScore(answers, questions) {
   const raw = answers.reduce((s, ai, qi) => s + (questions[qi].options[ai] ? questions[qi].options[ai].doku : 0), 0);
-  const max = answers.reduce((s, ai, qi) => s + (questions[qi].options[ai] ? Math.max(...questions[qi].options.map(o => o.doku)) : 0), 0) || 1;
+  const max = questions.reduce((s, q) => s + Math.max(...q.options.map(o => o.doku)), 0) || 1;
   return Math.max(0, Math.min(100, Math.round(raw / max * 100)));
 }
 
@@ -57,16 +57,16 @@ function cosine(u, c, w) {
 // 回答者ベクトルとキャストベクトルを、それぞれ平均からの偏差に変換する。
 // これをしないと「何にでも少し当てはまる」中心的な枠が常に勝ってしまう。
 const _meanCache = new WeakMap();
-function centeredUser(u, questions) {
-  let mean = _meanCache.get(questions);
+function centeredUser(u, questions, answers) {
+  let mean = null;
   if (!mean) {
     mean = {};
-    questions.forEach(q => {
+    questions.forEach((q, qi) => {
+      if (answers && !q.options[answers[qi]]) return;
       const per = {};
       q.options.forEach(o => Object.entries(o.axes).forEach(([a, v]) => { per[a] = (per[a] || 0) + v; }));
       Object.entries(per).forEach(([a, v]) => { mean[a] = (mean[a] || 0) + v / q.options.length; });
     });
-    _meanCache.set(questions, mean);
   }
   const out = {};
   new Set([...Object.keys(u), ...Object.keys(mean)]).forEach(a => { out[a] = (u[a] || 0) - (mean[a] || 0); });
@@ -115,7 +115,7 @@ function behaviorAxes(behavior) {
   if (confirms > 0) {
     axes.guard = (axes.guard || 0) + confirms * 0.5;
     axes.manage = (axes.manage || 0) + confirms * 0.5;
-    dokuBonus = [0, 2, 4, 5][confirms]; // 最大でも質問1問分程度
+    dokuBonus += [0, 2, 4, 5][confirms]; // 最大でも質問1問分程度
   }
   return { axes, dokuBonus };
 }
@@ -147,7 +147,7 @@ function diagnose(answers, cast, questions, behavior) {
   const u = userVector(answers, questions);
   const b = behaviorAxes(behavior);
   Object.entries(b.axes).forEach(([a, v]) => { u[a] = (u[a] || 0) + v; });
-  const uc = centeredUser(u, questions);
+  const uc = centeredUser(u, questions, answers);
   const doku = Math.max(0, Math.min(100, dokudamiScore(answers, questions) + b.dokuBonus));
   const normal = cast.filter(c => !c.hidden && !c.rare);
   const cc = centeredCast(cast);
@@ -673,7 +673,7 @@ if (typeof document !== "undefined") {
     "ストレスに感じていたことの発信ありがとうございます。",
     "逃げているように思えます。",
     "休むことは権利です。ただ、報連相等の義務は果たしてください。",
-    "細かく予定を確認して指摘してなど、誰もしたくありません。",
+    "細かく指摘など誰もしたくありません。",
     "今の努力が今後に繋がります。",
     "内定はゴールではなく、スタートです。",
     "苦労するのはご自身ですよ。",
@@ -1180,6 +1180,20 @@ if (typeof document !== "undefined") {
   function categoryLabel(c) {
     return [c.category, c.responseType].filter(Boolean).join(" ／ ");
   }
+  const AI_LINKS = {
+    "ChatGPT": "https://chatgpt.com/", "Claude": "https://claude.ai/", "Gemini": "https://gemini.google.com/",
+    "Grok": "https://grok.com/", "Perplexity": "https://www.perplexity.ai/", "Microsoft Copilot": "https://copilot.microsoft.com/",
+    "GitHub Copilot": "https://github.com/features/copilot", "DeepSeek": "https://chat.deepseek.com/", "Qwen": "https://chat.qwen.ai/",
+    "Kimi K2.6": "https://www.kimi.com/", "Suno": "https://suno.com/", "Udio": "https://www.udio.com/",
+    "Midjourney": "https://www.midjourney.com/", "Stable Diffusion": "https://stability.ai/", "FLUX": "https://bfl.ai/",
+    "Cursor": "https://cursor.com/", "Devin": "https://devin.ai/", "Replit AI": "https://replit.com/", "Notion AI": "https://www.notion.com/product/ai",
+    "Amazon Rufus": "https://www.amazon.co.jp/", "Rakuten AI": "https://ai.rakuten.co.jp/", "Yahoo! AIアシスタント": "https://ai.yahoo.co.jp/",
+    "Muse Spark（余白）": "https://muse.ai/", "superbot.gg": "https://superbot.gg/", "PixAI": "https://pixai.art/",
+    "AIのべりすと": "https://ai-novel.com/", "Sakana Chat": "https://chat.sakana.ai/", "Genspark": "https://www.genspark.ai/",
+    "Manus": "https://manus.im/", "SkyWork": "https://skywork.ai/", "Felo": "https://felo.ai/", "Tripo": "https://www.tripo3d.ai/",
+    "ACE-Step": "https://github.com/ace-step/ACE-Step", "Irodori-TTS": "https://github.com/Aratako/Irodori-TTS",
+    "Mureka": "https://www.mureka.ai/", "Singify": "https://singify.ai/", "SaayaAI": "https://mofu-mitsu.github.io/SaayaAI/"
+  };
   function cleanTypeNote(s) {
     return s.replace(/（作者見立て[、，]?/g, "（").replace(/（余白見立て[、，]?/g, "（")
       .replace(/作者見立て[、，]?/g, "").replace(/余白見立て[、，]?/g, "")
@@ -1627,6 +1641,10 @@ if (typeof document !== "undefined") {
       ctx.fillText(name, rx + 20, relY + 78, relW - 40);
     });
 
+    if (typeof behavior !== "undefined" && behavior && behavior.fileName) {
+      ctx.textAlign = "center"; ctx.fillStyle = "#5c7f94"; ctx.font = `600 22px ${fontFamily}`;
+      ctx.fillText(`最後に付けたファイル名：${behavior.fileName}.xlsx`, W / 2, H - 124);
+    }
     // Footer
     ctx.textAlign = "center";
     ctx.fillStyle = "#5c7f94";
@@ -1799,6 +1817,9 @@ if (typeof document !== "undefined") {
     $("#result-text").textContent = c.resultText;
     $("#result-quote").textContent = c.catchphrase;
     $("#result-type").textContent = c.typeNote ? `推定類型：${cleanTypeNote(c.typeNote)}` : "";
+    const linkEl = $("#result-link");
+    if (linkEl && AI_LINKS[c.name]) { linkEl.innerHTML = ""; const a = document.createElement("a"); a.href = AI_LINKS[c.name]; a.target = "_blank"; a.rel = "noopener"; a.textContent = `${displayName(c)} を開く`; linkEl.appendChild(a); linkEl.hidden = false; }
+    else if (linkEl) linkEl.hidden = true;
     const obs = $("#result-observation");
     obs.textContent = r.observation;
     obs.hidden = !r.observation;

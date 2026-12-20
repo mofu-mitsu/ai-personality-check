@@ -2217,3 +2217,5 @@ main {
     scroll-behavior: auto !important;
   }
 }
+
+.breadcrumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 20px;font-size:.9em;opacity:.85}.breadcrumb a{color:inherit}.result-link a{color:inherit;font-weight:700}
