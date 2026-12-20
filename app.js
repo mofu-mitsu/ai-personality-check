@@ -2062,7 +2062,7 @@ if (typeof document !== "undefined") {
     $("#catalog-count").textContent = AI_CAST.length;
     const grid = $("#catalog-grid");
     grid.innerHTML = "";
-    AI_CAST.forEach(c => {
+    AI_CAST.filter(c => { const q = ($("#catalog-search")?.value || "").trim().toLowerCase(); return !q || (!c.hidden && (displayName(c).toLowerCase().includes(q) || c.oneLine.toLowerCase().includes(q))); }).forEach(c => {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "catalog-card";
       if (c.hidden) {
@@ -2088,6 +2088,7 @@ if (typeof document !== "undefined") {
     renderCatalog();
     show("catalog");
   }
+  $("#catalog-search").addEventListener("input", renderCatalog);
   $("#catalog-button-start").addEventListener("click", () => { playSfx("click"); openCatalog("start"); });
   $("#catalog-button-result").addEventListener("click", () => { playSfx("click"); openCatalog("result"); });
   $("#catalog-back").addEventListener("click", () => { playSfx("click"); show(catalogReturn); });
