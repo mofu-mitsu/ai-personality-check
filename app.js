@@ -104,6 +104,7 @@ function behaviorAxes(behavior) {
   if (behavior.lineTone === "empathy") axes.empathy = (axes.empathy || 0) + 2;
   if (behavior.lineTone === "practical") { axes.practical = (axes.practical || 0) + 2; axes.execute = (axes.execute || 0) + 1; }
   if (behavior.lineTone === "roast") { axes.roast = (axes.roast || 0) + 2; axes.free = (axes.free || 0) + 1; }
+  if (behavior.lineTone === "se") { axes.execute = (axes.execute || 0) + 2; axes.manage = (axes.manage || 0) + 1; }
   if (behavior.lineTone === "hedge") { axes.guard = (axes.guard || 0) + 2; dokuBonus += 3; }
   if (behavior.lineTone === "none") axes.free = (axes.free || 0) + 1;
   if ((behavior.lineLength || 0) >= 80) dokuBonus += 2;
@@ -132,6 +133,7 @@ function observationText(behavior) {
   if (behavior.lineTone === "empathy") parts.push("落ち込んだ友達に共感で返した");
   else if (behavior.lineTone === "practical") parts.push("落ち込んだ友達に対策を返した");
   else if (behavior.lineTone === "roast") parts.push("落ち込んだ友達にツッコミで返した");
+  else if (behavior.lineTone === "se") parts.push("ダーリンちゃんに圧と断定で返した");
   else if (behavior.lineTone === "hedge") parts.push("落ち込んだ友達に予防線つきで返した");
   else if (behavior.lineTone === "none") parts.push("友達のLINEに返さなかった");
   if (behavior.searchStyle === "specific") parts.push("検索クエリを具体的に絞った");
@@ -837,15 +839,17 @@ if (typeof document !== "undefined") {
 
   // ---------- 行動観察: LINE返信 ----------
   const LINE_KEYWORDS = {
-    empathy: ["大丈夫", "つらい", "辛い", "しんど", "わかる", "分かる", "無理しない", "休ん", "お疲れ", "えらい", "頑張", "よしよし", "泣", "そば", "聞くよ", "話して", "何があった", "どうした", "話聞く", "聞かせて", "ドンマイ", "気にし", "ゆっくり"],
+    empathy: ["大丈夫", "つらい", "辛い", "しんど", "わかる", "分かる", "無理しない", "休ん", "お疲れ", "えらい", "頑張", "よしよし", "泣", "そば", "聞くよ", "話して", "何があった", "どうした", "どした", "何した", "どうかした", "話聞く", "聞かせて", "ドンマイ", "気にし", "ゆっくり"],
     practical: ["次", "対策", "直", "確認", "メモ", "謝", "報告", "こうすれば", "手順", "リスト", "忘れ", "チェック", "改善", "どうする", "何が起き", "整理", "原因"],
     roast: ["www", "ｗ", "笑", "やらかし", "さすが", "オワタ", "草", "まあいい", "飯", "寝ろ", "酒", "ドンマイw", "うけ"],
+    se: ["今すぐ", "言い訳", "黙れ", "やれ", "挽回できる", "お前が悪い", "あなたが悪い", "悪いのは", "謝れ", "逃げるな", "甘えるな", "気合い", "根性", "決めろ", "はっきりしろ"],
     hedge: ["場合による", "人による", "一概に", "一般的", "念のため", "注意", "べき", "したほうがいい", "した方がいい", "責任", "保証", "ただし", "とはいえ"]
   };
   const LINE_TONE_LABELS = {
     empathy: "観測：共感・いたわり系で返信しました。",
     practical: "観測：対策・解決志向で返信しました。",
     roast: "観測：笑い・ツッコミで流しました。",
+    se: "観測：圧と断定で返信しました。Seワードを検出。",
     hedge: "観測：予防線つき・慎重に返信しました。",
     none: "観測：既読スルー・返さない選択をしました。"
   };
@@ -1913,7 +1917,7 @@ if (typeof document !== "undefined") {
         empathy: "共感・いたわり",
         practical: "対策・解決志向",
         roast: "笑い・ツッコミ",
-        hedge: "予防線つき",
+        se: "圧・断定（Seワード）", hedge: "予防線つき",
         none: "既読スルー"
       };
       if (behavior.lineSeen) {
