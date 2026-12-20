@@ -419,6 +419,9 @@ if (typeof document !== "undefined") {
     "SaayaAI": "images/saayaai.png"
   };
 
+  function categoryLabel(c) {
+    return [c.category, c.responseType].filter(Boolean).join("／");
+  }
   function displayName(c) {
     if (c.name === "ドクダミ支援員（人間）") return "ドクダミ支援員";
     return c.name; // 表示はAI名そのまま。愛称はシート側の管理用
@@ -447,7 +450,7 @@ if (typeof document !== "undefined") {
     row.className = "relation-row";
     const l = document.createElement("span"); l.className = "relation-label"; l.textContent = label;
     const body = document.createElement("span"); body.className = "relation-body";
-    const name = document.createElement("strong"); name.textContent = displayName(c);
+    const name = document.createElement("strong"); name.textContent = c.hidden ? "？？？" : displayName(c);
     body.appendChild(name);
     const sub = document.createElement("span"); sub.className = "relation-sub";
     sub.textContent = note || c.oneLine;
@@ -459,7 +462,7 @@ if (typeof document !== "undefined") {
   function renderResult() {
     const r = diagnose(answers, AI_CAST, AI_QUESTIONS, behavior);
     const c = r.result;
-    $("#result-category").textContent = c.hidden ? "隠し枠" : (c.rare ? "レア枠" : `${c.category}／${c.responseType}`);
+    $("#result-category").textContent = c.hidden ? "隠し枠" : (c.rare ? "レア枠" : categoryLabel(c));
     $("#result-name").textContent = displayName(c);
     const img = $("#result-image");
     if (CAST_IMAGES[c.name]) {
@@ -556,16 +559,16 @@ if (typeof document !== "undefined") {
   let catalogReturn = "start";
   function renderCatalogDetail(c) {
     const detail = $("#catalog-detail");
-    $("#catalog-detail-category").textContent = c.hidden ? "隠し枠" : (c.rare ? "レア枠" : `${c.category}／${c.responseType}`);
-    $("#catalog-detail-name").textContent = displayName(c);
+    $("#catalog-detail-category").textContent = c.hidden ? "隠し枠" : (c.rare ? "レア枠" : categoryLabel(c));
+    $("#catalog-detail-name").textContent = c.hidden ? "？？？" : displayName(c);
     const img = $("#catalog-detail-image");
-    if (CAST_IMAGES[c.name]) { img.src = CAST_IMAGES[c.name]; img.alt = `${displayName(c)}の擬人化イラスト`; img.hidden = false; }
+    if (!c.hidden && CAST_IMAGES[c.name]) { img.src = CAST_IMAGES[c.name]; img.alt = `${displayName(c)}の擬人化イラスト`; img.hidden = false; }
     else { img.removeAttribute("src"); img.alt = ""; img.hidden = true; }
-    $("#catalog-detail-oneline").textContent = c.oneLine;
-    $("#catalog-detail-quote").textContent = c.catchphrase;
-    $("#catalog-detail-text").textContent = c.resultText;
-    $("#catalog-detail-type").textContent = c.typeNote ? `類型見立て：${c.typeNote}` : "";
-    $("#catalog-detail-doku").textContent = (c.dokudami === null || c.dokudami === undefined) ? "ドクダミ度：未測定" : `ドクダミ度：${c.dokudami}点（${dokudamiBand(c.dokudami)}）`;
+    $("#catalog-detail-oneline").textContent = c.hidden ? "診断で出会えたら分かる、秘密の枠。" : c.oneLine;
+    $("#catalog-detail-quote").textContent = c.hidden ? "？？？" : c.catchphrase;
+    $("#catalog-detail-text").textContent = c.hidden ? "正体は診断結果で確かめてください。" : c.resultText;
+    $("#catalog-detail-type").textContent = c.hidden ? "" : (c.typeNote ? `類型見立て：${c.typeNote}` : "");
+    $("#catalog-detail-doku").textContent = c.hidden ? "ドクダミ度：？？？" : ((c.dokudami === null || c.dokudami === undefined) ? "ドクダミ度：未測定" : `ドクダミ度：${c.dokudami}点（${dokudamiBand(c.dokudami)}）`);
     detail.hidden = false;
     detail.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -576,13 +579,15 @@ if (typeof document !== "undefined") {
     AI_CAST.forEach(c => {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "catalog-card";
-      if (CAST_IMAGES[c.name]) {
+      if (c.hidden) {
+        const q = document.createElement("span"); q.className = "catalog-question"; q.textContent = "？"; btn.appendChild(q);
+      } else if (CAST_IMAGES[c.name]) {
         const img = document.createElement("img");
         img.src = CAST_IMAGES[c.name]; img.alt = ""; img.loading = "lazy";
         btn.appendChild(img);
       }
-      const name = document.createElement("span"); name.className = "catalog-name"; name.textContent = displayName(c);
-      const sub = document.createElement("span"); sub.className = "catalog-sub"; sub.textContent = c.oneLine;
+      const name = document.createElement("span"); name.className = "catalog-name"; name.textContent = c.hidden ? "？？？" : displayName(c);
+      const sub = document.createElement("span"); sub.className = "catalog-sub"; sub.textContent = c.hidden ? "隠し枠" : c.oneLine;
       btn.append(name, sub);
       btn.addEventListener("click", () => renderCatalogDetail(c));
       grid.appendChild(btn);
