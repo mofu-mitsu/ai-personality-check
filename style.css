@@ -362,3 +362,8 @@ h1 {
 
 .bgm-toggle { min-height:36px; padding:0 calc(var(--space)*1.5); background:var(--surface); color:var(--ink); border:1.5px solid var(--line); border-radius:999px; font-weight:700; cursor:pointer; }
 .bgm-toggle[aria-pressed="true"] { background:var(--green-soft); border-color:var(--green); color:var(--green-deep); }
+
+.bgm-toggle { display:inline-flex; align-items:center; gap:6px; }
+.bgm-toggle .bgm-wave { display:none; }
+.bgm-toggle[aria-pressed="true"] .bgm-wave { display:block; }
+.bgm-toggle[aria-pressed="true"] .bgm-mute { display:none; }

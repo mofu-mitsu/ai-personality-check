@@ -604,10 +604,10 @@ if (typeof document !== "undefined") {
   bgm.volume = 0.35;
   bgmToggle.addEventListener("click", async () => {
     if (bgm.paused) {
-      try { await bgm.play(); bgmToggle.textContent = "BGM ON"; bgmToggle.setAttribute("aria-pressed", "true"); }
-      catch (e) { bgmToggle.textContent = "BGM OFF"; }
+      try { await bgm.play(); $("#bgm-label").textContent = "BGM ON"; bgmToggle.setAttribute("aria-label", "BGMを止める"); bgmToggle.setAttribute("aria-pressed", "true"); }
+      catch (e) { $("#bgm-label").textContent = "BGM OFF"; bgmToggle.setAttribute("aria-label", "BGMを再生"); }
     } else {
-      bgm.pause(); bgmToggle.textContent = "BGM OFF"; bgmToggle.setAttribute("aria-pressed", "false");
+      bgm.pause(); $("#bgm-label").textContent = "BGM OFF"; bgmToggle.setAttribute("aria-label", "BGMを再生"); bgmToggle.setAttribute("aria-pressed", "false");
     }
   });
   $("#cast-count").textContent = AI_CAST.length;

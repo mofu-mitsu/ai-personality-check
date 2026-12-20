@@ -11,7 +11,10 @@
 <header class="site-header">
   <span class="site-title">AI性格診断</span>
   <span class="site-sub">もふみつ工房</span>
-  <button id="bgm-toggle" class="bgm-toggle" type="button" aria-pressed="false">BGM OFF</button>
+  <button id="bgm-toggle" class="bgm-toggle" type="button" aria-pressed="false" aria-label="BGMを再生">
+    <svg class="bgm-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="bgm-wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="bgm-wave" d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/><path class="bgm-mute" d="m16 9 6 6M22 9l-6 6"/></svg>
+    <span id="bgm-label">BGM OFF</span>
+  </button>
 </header>
 
 <main>
