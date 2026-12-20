@@ -1272,7 +1272,7 @@ const AI_CAST = [
   "nick": "",
   "category": "創作系",
   "responseType": "創作没入型",
-  "typeNote": "INTP/ILI（余白見立て）",
+  "typeNote": "ISTJ/LSE寄り（みつき見立て、Siっぽい職人仕事）",
   "dokudami": null,
   "dokudamiLabel": "",
   "oneLine": "言葉や画像から3Dモデルを立体化する職人",
@@ -1280,7 +1280,7 @@ const AI_CAST = [
   "catchphrase": "「言葉を、立体に。」",
   "hidden": false,
   "rare": false,
-  "isLSE": false,
+  "isLSE": true,
   "vector": {
    "creative": 5,
    "image": 3,
