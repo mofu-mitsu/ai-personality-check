@@ -374,15 +374,15 @@ if (typeof document !== "undefined") {
     "GPT nano（LINE）": "images/gpt-nano.png",
     "DeepSeek": "images/deepseek.png",
     "Yahoo! AIアシスタント": "images/yahoo.png",
-    "DALL·E": "images/dalle.jpg",
+    "DALL·E": "images/dalle.png",
     "Stable Diffusion": "images/stable-diffusion.png",
-    "Nano Banana": "images/nano-banana.jpg",
+    "Nano Banana": "images/nano-banana.png",
     "Aurora": "images/aurora.png",
     "Perplexity": "images/perplexity.png",
     "Udio": "images/udio.png",
     "SkyWork": "images/skywork.png",
-    "FLUX": "images/flux.jpg",
-    "Siri": "images/siri.jpg",
+    "FLUX": "images/flux.png",
+    "Siri": "images/siri.png",
     "Dola": "images/dola.png",
     "Llama": "images/llama.png",
     "Qwen": "images/qwen.png",
@@ -398,7 +398,7 @@ if (typeof document !== "undefined") {
     "MiniMax": "images/minimax.png",
     "Midjourney": "images/midjourney.png",
     "superbot.gg": "images/superbot-gg.png",
-    "Monday": "images/monday.jpg",
+    "Monday": "images/monday.png",
     "Google Assistant": "images/google-assistant.png",
     "Tripo": "images/tripo.png",
     "rinna": "images/rinna.png",
@@ -478,12 +478,12 @@ if (typeof document !== "undefined") {
     const extra = $("#result-extra");
     const EXTRA_IMAGES = {
       "Nano Banana": {
-        images: [["images/nano-banana-seminar.jpg", "ナノバナナが生成したセミナー会場の写真"],
-                 ["images/nano-banana-mirin.jpg", "みりんてゃを頼んだら出てきた服のモデル写真"]],
+        images: [["images/nano-banana-seminar.png", "ナノバナナが生成したセミナー会場の写真"],
+                 ["images/nano-banana-mirin.png", "みりんてゃを頼んだら出てきた服のモデル写真"]],
         caption: "おまけ：ゆるいイラストを頼んだら出てきたセミナー写真と、みりんてゃを頼んだら出てきた服のモデル写真"
       },
       "Claude": {
-        images: [["images/claude-fuwafuwa.jpg", "Claudeが自分で作ったふわふわクロードちゃん"]],
+        images: [["images/claude-fuwafuwa.png", "Claudeが自分で作ったふわふわクロードちゃん"]],
         caption: "おまけ：Claudeに自分の擬人化を作らせると、ふわふわクロードちゃんになる"
       }
     };

@@ -367,3 +367,7 @@ h1 {
 .bgm-toggle .bgm-wave { display:none; }
 .bgm-toggle[aria-pressed="true"] .bgm-wave { display:block; }
 .bgm-toggle[aria-pressed="true"] .bgm-mute { display:none; }
+
+/* キャラ画像は全枠480x600透過・上半身で統一 */
+.result-image { width:min(320px,82vw); aspect-ratio:4/5; object-fit:contain; }
+.catalog-card img { height:190px; object-fit:contain; }
