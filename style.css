@@ -371,3 +371,11 @@ h1 {
 /* キャラ画像は全枠480x600透過・上半身で統一 */
 .result-image { width:min(320px,82vw); aspect-ratio:4/5; object-fit:contain; }
 .catalog-card img { height:190px; object-fit:contain; }
+
+.line-chat{display:flex;flex-direction:column;gap:10px;margin:18px 0;padding:16px;border:1px solid var(--border,#ddd);border-radius:16px;background:var(--surface,#fff)}
+.line-bubble{max-width:82%;padding:10px 14px;border-radius:16px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.line-bubble-friend{align-self:flex-start;background:#eef3e8;border-bottom-left-radius:4px}
+.line-bubble-me{align-self:flex-end;background:#d9ecc8;border-bottom-right-radius:4px}
+.line-label{display:block;margin:14px 0 8px;font-weight:600}
+.line-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border,#ccc);border-radius:12px;font:inherit;background:transparent;color:inherit}
+.option-unknown{opacity:.75}

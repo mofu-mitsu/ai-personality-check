@@ -20,7 +20,7 @@
 <main>
   <!-- スタート -->
   <section id="screen-start" class="screen">
-    <p class="eyebrow">全<span id="question-count">24</span>問・4択</p>
+    <p class="eyebrow">全<span id="question-count">24</span>問＋行動観察</p>
     <h1>あなたに似ている<br>AIはどれ？</h1>
     <p class="lead">
       チャッピー、クロード、ジェミ、Grokくん、余白……。
@@ -44,6 +44,26 @@
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
       前の質問に戻る
     </button>
+  </section>
+
+  <!-- 行動観察: LINE返信 -->
+  <section id="screen-line" class="screen" hidden>
+    <p class="eyebrow">行動観察</p>
+    <h2 class="question-text">友達からLINEが来ました。</h2>
+    <div class="line-chat">
+      <div class="line-bubble line-bubble-friend">今日、仕事でミスしちゃって落ち込んでる…</div>
+      <div id="line-bubble-me" class="line-bubble line-bubble-me" hidden></div>
+    </div>
+    <label class="line-label" for="line-input">あなたなら何て返しますか？（一言でも長文でもOK）</label>
+    <textarea id="line-input" class="line-input" rows="3" placeholder="返信を入力"></textarea>
+    <div id="line-fallback" hidden>
+      <p class="lead mini-lead">うまく拾えませんでした。近いのはどれですか？</p>
+      <div class="option-list" id="line-fallback-list"></div>
+    </div>
+    <div class="mini-actions">
+      <button id="line-skip" class="secondary-button" type="button">返さない</button>
+      <button id="line-send" class="primary-button" type="button">送信する</button>
+    </div>
   </section>
 
   <!-- ミニゲーム1: LSI芋虫つつき観察 -->

@@ -101,6 +101,12 @@ function behaviorAxes(behavior) {
   else if (pokes >= 1) { axes.free = 0.5; axes.roast = 0.5; }
   else if (behavior.watched) { axes.safe = 1.5; axes.guard = 1; }
   if (behavior.apologized) axes.empathy = (axes.empathy || 0) + 1;
+  if (behavior.lineTone === "empathy") axes.empathy = (axes.empathy || 0) + 2;
+  if (behavior.lineTone === "practical") { axes.practical = (axes.practical || 0) + 2; axes.execute = (axes.execute || 0) + 1; }
+  if (behavior.lineTone === "roast") { axes.roast = (axes.roast || 0) + 2; axes.free = (axes.free || 0) + 1; }
+  if (behavior.lineTone === "hedge") { axes.guard = (axes.guard || 0) + 2; dokuBonus += 3; }
+  if (behavior.lineTone === "none") axes.free = (axes.free || 0) + 1;
+  if ((behavior.lineLength || 0) >= 80) dokuBonus += 2;
   const confirms = Math.min(behavior.confirms || 0, 3);
   if (confirms > 0) {
     axes.guard = (axes.guard || 0) + confirms * 0.5;
@@ -119,6 +125,11 @@ function observationText(behavior) {
   else if (behavior.watched) parts.push("芋虫をつつかず見守った");
   else if (behavior.caterpillarSeen) parts.push("芋虫を見てすぐ次へ進んだ");
   if (behavior.apologized) parts.push("芋虫に謝った");
+  if (behavior.lineTone === "empathy") parts.push("落ち込んだ友達に共感で返した");
+  else if (behavior.lineTone === "practical") parts.push("落ち込んだ友達に対策を返した");
+  else if (behavior.lineTone === "roast") parts.push("落ち込んだ友達にツッコミで返した");
+  else if (behavior.lineTone === "hedge") parts.push("落ち込んだ友達に予防線つきで返した");
+  else if (behavior.lineTone === "none") parts.push("友達のLINEに返さなかった");
   if ((behavior.confirms || 0) > 0) parts.push(`確認ダイアログを${behavior.confirms}回開いた`);
   return parts.length ? `行動観察：${parts.join("。")}。` : "";
 }
@@ -201,7 +212,7 @@ if (typeof document !== "undefined") {
   let behavior = null;
   let caterpillarTimer = null;
 
-  const screens = { start: $("#screen-start"), quiz: $("#screen-quiz"), caterpillar: $("#screen-caterpillar"), confirm: $("#screen-confirm"), result: $("#screen-result"), catalog: $("#screen-catalog") };
+  const screens = { start: $("#screen-start"), quiz: $("#screen-quiz"), caterpillar: $("#screen-caterpillar"), confirm: $("#screen-confirm"), result: $("#screen-result"), catalog: $("#screen-catalog"), line: $("#screen-line") };
   function show(name) {
     Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
     window.scrollTo({ top: 0 });
@@ -226,7 +237,8 @@ if (typeof document !== "undefined") {
       btn.append(mark, label);
       btn.addEventListener("click", () => {
         answers[current] = i;
-        if (current === 15 && behavior && !behavior.caterpillarSeen) {
+        if (current === 7 && behavior && !behavior.lineSeen) { current += 1; startLine(); }
+        else if (current === 15 && behavior && !behavior.caterpillarSeen) {
           current += 1; startCaterpillar();
         } else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
         else startConfirm();
@@ -241,7 +253,8 @@ if (typeof document !== "undefined") {
     unknown.append(umark, ulabel);
     unknown.addEventListener("click", () => {
       answers[current] = q.options.length;
-      if (current === 15 && behavior && !behavior.caterpillarSeen) { current += 1; startCaterpillar(); }
+      if (current === 7 && behavior && !behavior.lineSeen) { current += 1; startLine(); }
+      else if (current === 15 && behavior && !behavior.caterpillarSeen) { current += 1; startCaterpillar(); }
       else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
       else startConfirm();
     });
@@ -249,6 +262,53 @@ if (typeof document !== "undefined") {
     $("#back-button").hidden = current === 0;
   }
 
+
+
+  // ---------- 行動観察: LINE返信 ----------
+  const LINE_KEYWORDS = {
+    empathy: ["大丈夫", "つらい", "辛い", "しんど", "わかる", "分かる", "無理しない", "休ん", "お疲れ", "えらい", "頑張", "よしよし", "泣", "そば", "聞くよ", "話して"],
+    practical: ["次", "対策", "直", "確認", "メモ", "謝", "報告", "こうすれば", "手順", "リスト", "忘れ", "チェック", "改善", "どうする", "何が起き"],
+    roast: ["www", "ｗ", "笑", "ドンマイ", "やらかし", "さすが", "オワタ", "草", "まあいい", "飯", "寝ろ", "酒"],
+    hedge: ["場合による", "人による", "一概に", "一般的", "念のため", "注意", "べき", "したほうがいい", "した方がいい", "責任", "保証", "ただし", "とはいえ"]
+  };
+  function classifyLine(text) {
+    let best = null, bestScore = 0;
+    Object.entries(LINE_KEYWORDS).forEach(([tone, words]) => {
+      const score = words.filter(w => text.includes(w)).length;
+      if (score > bestScore) { bestScore = score; best = tone; }
+    });
+    return bestScore > 0 ? best : null;
+  }
+  function finishLine(tone, text) {
+    behavior.lineTone = tone;
+    behavior.lineLength = text ? text.length : 0;
+    renderQuestion(); show("quiz");
+  }
+  function startLine() {
+    behavior.lineSeen = true;
+    $("#line-input").value = "";
+    $("#line-bubble-me").hidden = true;
+    $("#line-fallback").hidden = true;
+    $("#line-send").hidden = false;
+    $("#line-skip").hidden = false;
+    show("line");
+  }
+  $("#line-skip").addEventListener("click", () => finishLine("none", ""));
+  $("#line-send").addEventListener("click", () => {
+    const text = $("#line-input").value.trim();
+    if (!text) { finishLine("none", ""); return; }
+    const me = $("#line-bubble-me"); me.textContent = text; me.hidden = false;
+    const tone = classifyLine(text);
+    if (tone) { setTimeout(() => finishLine(tone, text), 600); return; }
+    $("#line-send").hidden = true; $("#line-skip").hidden = true;
+    const list = $("#line-fallback-list"); list.innerHTML = "";
+    [["empathy", "共感・慰める感じ"], ["practical", "対策・次どうするか"], ["roast", "笑い・ツッコミで流す"], ["hedge", "様子見・断定しない"]].forEach(([toneKey, label]) => {
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "option"; btn.textContent = label;
+      btn.addEventListener("click", () => finishLine(toneKey, text));
+      list.appendChild(btn);
+    });
+    $("#line-fallback").hidden = false;
+  });
 
   // ---------- ミニゲーム1: LSI芋虫つつき観察 ----------
   const CATERPILLAR_LINES = [
