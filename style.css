@@ -359,3 +359,6 @@ h1 {
 .catalog-back { margin-top: calc(var(--space) * 4); }
 
 .catalog-question { display:flex; align-items:center; justify-content:center; width:100%; height:150px; font-size:4rem; font-weight:800; color:var(--green); }
+
+.bgm-toggle { min-height:36px; padding:0 calc(var(--space)*1.5); background:var(--surface); color:var(--ink); border:1.5px solid var(--line); border-radius:999px; font-weight:700; cursor:pointer; }
+.bgm-toggle[aria-pressed="true"] { background:var(--green-soft); border-color:var(--green); color:var(--green-deep); }

@@ -597,6 +597,19 @@ if (typeof document !== "undefined") {
   $("#catalog-button-start").addEventListener("click", () => openCatalog("start"));
   $("#catalog-button-result").addEventListener("click", () => openCatalog("result"));
   $("#catalog-back").addEventListener("click", () => show(catalogReturn));
+
+  // BGM（SEIさん作）。自動再生はせず、ボタンでON/OFF。
+  const bgm = $("#bgm");
+  const bgmToggle = $("#bgm-toggle");
+  bgm.volume = 0.35;
+  bgmToggle.addEventListener("click", async () => {
+    if (bgm.paused) {
+      try { await bgm.play(); bgmToggle.textContent = "BGM ON"; bgmToggle.setAttribute("aria-pressed", "true"); }
+      catch (e) { bgmToggle.textContent = "BGM OFF"; }
+    } else {
+      bgm.pause(); bgmToggle.textContent = "BGM OFF"; bgmToggle.setAttribute("aria-pressed", "false");
+    }
+  });
   $("#cast-count").textContent = AI_CAST.length;
   $("#question-count").textContent = AI_QUESTIONS.length;
 }
