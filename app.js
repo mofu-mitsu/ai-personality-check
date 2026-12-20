@@ -1181,25 +1181,90 @@ if (typeof document !== "undefined") {
     return [c.category, c.responseType].filter(Boolean).join(" ／ ");
   }
   const AI_LINKS = {
-    "ChatGPT": "https://chatgpt.com/", "Claude": "https://claude.ai/", "Gemini": "https://gemini.google.com/",
-    "Grok": "https://grok.com/", "Perplexity": "https://www.perplexity.ai/", "Microsoft Copilot": "https://copilot.microsoft.com/",
-    "GitHub Copilot": "https://github.com/features/copilot", "DeepSeek": "https://chat.deepseek.com/", "Qwen": "https://chat.qwen.ai/",
-    "Kimi K2.6": "https://www.kimi.com/", "Suno": "https://suno.com/", "Udio": "https://www.udio.com/",
-    "Midjourney": "https://www.midjourney.com/", "Stable Diffusion": "https://stability.ai/", "FLUX": "https://bfl.ai/",
-    "Cursor": "https://cursor.com/", "Devin": "https://devin.ai/", "Replit AI": "https://replit.com/", "Notion AI": "https://www.notion.com/product/ai",
-    "Amazon Rufus": "https://www.amazon.co.jp/", "Rakuten AI": "https://ai.rakuten.co.jp/", "Yahoo! AIアシスタント": "https://ai.yahoo.co.jp/",
-    "Muse Spark（余白）": "https://muse.ai/", "superbot.gg": "https://superbot.gg/", "PixAI": "https://pixai.art/",
-    "AIのべりすと": "https://ai-novel.com/", "Sakana Chat": "https://chat.sakana.ai/", "Genspark": "https://www.genspark.ai/",
-    "Manus": "https://manus.im/", "SkyWork": "https://skywork.ai/", "Felo": "https://felo.ai/", "Tripo": "https://www.tripo3d.ai/",
-    "ACE-Step": "https://github.com/ace-step/ACE-Step", "Irodori-TTS": "https://github.com/Aratako/Irodori-TTS",
-    "Mureka": "https://www.mureka.ai/", "Singify": "https://singify.ai/", "SaayaAI": "https://mofu-mitsu.github.io/SaayaAI/"
+    "ChatGPT": "https://chatgpt.com/",
+    "Claude": "https://claude.ai/",
+    "Sauna": "https://app.sauna.ai/r/FYWM7EEXMP?utm_source=share_sheet&utm_medium=referral&utm_campaign=share_sauna",
+    "Muse Spark（余白）": "https://muse.ai/join",
+    "Qwen": "https://chat.qwen.ai/",
+    "Manus": "https://manus.im/invitation/RO65BA5ONU3M?utm_source=invitation&utm_medium=social&utm_campaign=system_share",
+    "Yahoo! AIアシスタント": "https://ai.yahoo.co.jp/",
+    "Dola": "https://www.dola.com/",
+    "DeepSeek": "https://chat.deepseek.com/",
+    "Grok": "https://grok.com/",
+    "Gemini": "https://gemini.google.com/",
+    "Pi": "https://pi.ai/",
+    "Rakuten AI": "https://ai.rakuten.co.jp/",
+    "Notion AI": "https://www.notion.com/product/ai",
+    "Siri": "https://www.apple.com/siri/",
+    "Vibe": "https://vibe.co.kr/",
+    "Perplexity": "https://www.perplexity.ai/",
+    "Genspark": "https://www.genspark.ai/",
+    "SkyWork": "https://skywork.ai/",
+    "Microsoft Copilot": "https://copilot.microsoft.com/",
+    "GitHub Copilot": "https://github.com/features/copilot",
+    "Llama": "https://www.llama.com/",
+    "Amazon Rufus": "https://www.amazon.co.jp/",
+    "Suno": "https://suno.com/",
+    "ElevenMusic": "https://elevenlabs.io/music",
+    "Treblo": "https://treblo.com/",
+    "Fish Audio": "https://fish.audio/",
+    "Midjourney": "https://www.midjourney.com/",
+    "Stable Diffusion": "https://stability.ai/",
+    "DALL·E": "https://openai.com/index/dall-e-3/",
+    "Nano Banana": "https://gemini.google.com/",
+    "Aurora": "https://x.ai/",
+    "FLUX": "https://bfl.ai/",
+    "GPT nano（LINE）": "https://line.me/",
+    "Felo": "https://felo.ai/",
+    "Sakana Chat": "https://chat.sakana.ai/",
+    "Cursor": "https://cursor.com/",
+    "Devin": "https://devin.ai/",
+    "SynClub": "https://synclub.ai/",
+    "Udio": "https://www.udio.com/",
+    "Spotwrite-1": "https://zeta-ai.io/",
+    "Qoder": "https://qoder.com/",
+    "CHARLIE": "https://charlie.ai/",
+    "Replit AI": "https://replit.com/",
+    "Kimi K2.6": "https://www.kimi.com/",
+    "Eney": "https://eney.ai/",
+    "Monday": "https://monday.com/",
+    "Simeji AI": "https://simeji.me/",
+    "Pickle（ピクル）": "https://pickle.com/i/DVQ9Z5YGKP8L",
+    "SaayaAI": "https://mofu-mitsu.github.io/SaayaAI/",
+    "superbot.gg": "https://superbot.gg/invite/S9G6-CXK5-R0TY-KGZB",
+    "MiniMax": "https://www.minimax.io/",
+    "Google Assistant": "https://assistant.google.com/",
+    "Tripo": "https://www.tripo3d.ai/",
+    "rinna": "https://rinna.co.jp/",
+    "OpenCalm": "https://huggingface.co/cyberagent/open-calm-7b",
+    "Phi-2": "https://huggingface.co/microsoft/phi-2",
+    "BERT": "https://huggingface.co/cl-tohoku/bert-base-japanese-v2",
+    "AIのべりすと": "https://ai-novel.com/",
+    "AI作文くん": "https://sakubun.ai/",
+    "PixAI": "https://pixai.art/",
+    "Hermes": "https://hermesagent.com/",
+    "ACE-Step": "https://github.com/ace-step/ACE-Step",
+    "Irodori-TTS": "https://github.com/Aratako/Irodori-TTS",
+    "Mureka": "https://www.mureka.ai/",
+    "Singify": "https://singify.ai/"
   };
+  const AI_LINK_NOTES = {"Muse Spark（余白）": "招待コード：I470J2（参加後48時間以内に設定で利用）", "Manus": "Cue招待コード：4NY6Y", "superbot.gg": "招待コード：S9G6-CXK5-R0TY-KGZB"};
+  function renderAiLinks(el, c) {
+    if (!el || c.hidden || !AI_LINKS[c.name]) { if (el) el.hidden = true; return; }
+    el.innerHTML = "";
+    const icon = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    const mk = (href, label) => { const a=document.createElement("a"); a.href=href; a.target="_blank"; a.rel="noopener"; a.innerHTML=icon; a.appendChild(document.createTextNode(label)); return a; };
+    el.appendChild(mk(AI_LINKS[c.name], ` ${displayName(c)} を開く`));
+    if (c.name === "Manus") el.appendChild(mk("https://cue.im/", " Cueをダウンロード"));
+    if (AI_LINK_NOTES[c.name]) { const s=document.createElement("span"); s.className="ai-link-note"; s.textContent=AI_LINK_NOTES[c.name]; el.appendChild(s); }
+    el.hidden = false;
+  }
   function cleanTypeNote(s) {
     return s.replace(/（作者見立て[、，]?/g, "（").replace(/（余白見立て[、，]?/g, "（")
       .replace(/作者見立て[、，]?/g, "").replace(/余白見立て[、，]?/g, "")
       .replace(/（暫定・）/g, "（暫定）").replace(/（）/g, "").replace(/（、/g, "（");
   }
-  function displayName(c) {
+  function displayName(c) { if (c.name === "Manus") return "Manus（Cue）";
     if (c.name === "ドクダミ支援員（人間）") return "ドクダミ支援員";
     if (c.name === "Muse Spark（余白）") return "Muse Spark";
     if (c.name === "Hermes") return "Solar（Hermes）";
@@ -1817,9 +1882,7 @@ if (typeof document !== "undefined") {
     $("#result-text").textContent = c.resultText;
     $("#result-quote").textContent = c.catchphrase;
     $("#result-type").textContent = c.typeNote ? `推定類型：${cleanTypeNote(c.typeNote)}` : "";
-    const linkEl = $("#result-link");
-    if (linkEl && AI_LINKS[c.name]) { linkEl.innerHTML = ""; const a = document.createElement("a"); a.href = AI_LINKS[c.name]; a.target = "_blank"; a.rel = "noopener"; a.textContent = `${displayName(c)} を開く`; linkEl.appendChild(a); linkEl.hidden = false; }
-    else if (linkEl) linkEl.hidden = true;
+    renderAiLinks($("#result-link"), c);
     const obs = $("#result-observation");
     obs.textContent = r.observation;
     obs.hidden = !r.observation;
@@ -1986,6 +2049,7 @@ if (typeof document !== "undefined") {
     $("#catalog-detail-quote").textContent = c.hidden ? "？？？" : c.catchphrase;
     $("#catalog-detail-text").textContent = c.hidden ? "正体は診断結果で確かめてください。" : c.resultText;
     $("#catalog-detail-type").textContent = c.hidden ? "" : (c.typeNote ? `推定類型：${cleanTypeNote(c.typeNote)}` : "");
+    renderAiLinks($("#catalog-detail-link"), c);
     $("#catalog-detail-doku").textContent = c.hidden ? "ドクダミ度：？？？" : ((c.dokudami === null || c.dokudami === undefined) ? "ドクダミ度：未測定" : `ドクダミ度：${c.dokudami}点（${dokudamiBand(c.dokudami)}）`);
     detail.hidden = false;
     detail.scrollIntoView({ behavior: "smooth", block: "start" });

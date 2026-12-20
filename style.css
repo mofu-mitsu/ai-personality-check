@@ -2219,3 +2219,5 @@ main {
 }
 
 .breadcrumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 20px;font-size:.9em;opacity:.85}.breadcrumb a{color:inherit}.result-link a{color:inherit;font-weight:700}
+
+.result-link{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.result-link a{display:inline-flex;gap:5px;align-items:center}.ai-link-note{font-size:.85em;opacity:.8}
