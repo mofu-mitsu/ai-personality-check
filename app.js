@@ -107,6 +107,10 @@ function behaviorAxes(behavior) {
   if (behavior.lineTone === "hedge") { axes.guard = (axes.guard || 0) + 2; dokuBonus += 3; }
   if (behavior.lineTone === "none") axes.free = (axes.free || 0) + 1;
   if ((behavior.lineLength || 0) >= 80) dokuBonus += 2;
+  if (behavior.searchStyle === "specific") { axes.verify = (axes.verify || 0) + 2; axes.search = (axes.search || 0) + 2; }
+  if (behavior.searchStyle === "short") axes.free = (axes.free || 0) + 1;
+  if (behavior.fileStyle === "template") { axes.template = (axes.template || 0) + 2; axes.doc = (axes.doc || 0) + 1; }
+  if (behavior.fileStyle === "free") { axes.free = (axes.free || 0) + 1; axes.ponkotsu = (axes.ponkotsu || 0) + 1; }
   const confirms = Math.min(behavior.confirms || 0, 3);
   if (confirms > 0) {
     axes.guard = (axes.guard || 0) + confirms * 0.5;
@@ -130,6 +134,8 @@ function observationText(behavior) {
   else if (behavior.lineTone === "roast") parts.push("落ち込んだ友達にツッコミで返した");
   else if (behavior.lineTone === "hedge") parts.push("落ち込んだ友達に予防線つきで返した");
   else if (behavior.lineTone === "none") parts.push("友達のLINEに返さなかった");
+  if (behavior.searchStyle === "specific") parts.push("検索クエリを具体的に絞った");
+  if (behavior.fileStyle === "template") parts.push("ファイル名に日付や版を入れた");
   if ((behavior.confirms || 0) > 0) parts.push(`確認ダイアログを${behavior.confirms}回開いた`);
   return parts.length ? `行動観察：${parts.join("。")}。` : "";
 }
@@ -212,7 +218,7 @@ if (typeof document !== "undefined") {
   let behavior = null;
   let caterpillarTimer = null;
 
-  const screens = { start: $("#screen-start"), quiz: $("#screen-quiz"), caterpillar: $("#screen-caterpillar"), confirm: $("#screen-confirm"), result: $("#screen-result"), catalog: $("#screen-catalog"), line: $("#screen-line") };
+  const screens = { start: $("#screen-start"), quiz: $("#screen-quiz"), caterpillar: $("#screen-caterpillar"), confirm: $("#screen-confirm"), result: $("#screen-result"), catalog: $("#screen-catalog"), line: $("#screen-line"), practical: $("#screen-practical") };
   function show(name) {
     Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
     window.scrollTo({ top: 0 });
@@ -241,10 +247,14 @@ if (typeof document !== "undefined") {
       btn.append(mark, label);
       btn.addEventListener("click", () => {
         answers[current] = i;
-        if (current === 14 && behavior && !behavior.caterpillarSeen) {
-          current += 1; startCaterpillar();
-        } else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
-        else startConfirm();
+        const advance = () => {
+          if (current === 5 && behavior && !behavior.searchSeen) { current += 1; startPractical("search"); }
+          else if (current === 14 && behavior && !behavior.caterpillarSeen) { current += 1; startCaterpillar(); }
+          else if (current === AI_QUESTIONS.length - 1 && behavior && !behavior.fileSeen) { startPractical("file"); }
+          else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
+          else startConfirm();
+        };
+        if (opt.doku >= 3) showDokudamiToast(advance); else advance();
       });
       list.appendChild(btn);
     });
@@ -256,7 +266,9 @@ if (typeof document !== "undefined") {
     unknown.append(umark, ulabel);
     unknown.addEventListener("click", () => {
       answers[current] = q.options.length;
-      if (current === 14 && behavior && !behavior.caterpillarSeen) { current += 1; startCaterpillar(); }
+      if (current === 5 && behavior && !behavior.searchSeen) { current += 1; startPractical("search"); }
+      else if (current === 14 && behavior && !behavior.caterpillarSeen) { current += 1; startCaterpillar(); }
+      else if (current === AI_QUESTIONS.length - 1 && behavior && !behavior.fileSeen) { startPractical("file"); }
       else if (current < AI_QUESTIONS.length - 1) { current += 1; renderQuestion(); }
       else startConfirm();
     });
@@ -265,6 +277,44 @@ if (typeof document !== "undefined") {
   }
 
 
+
+
+  const DOKUDAMI_LINES = ["逃げているように思えます。", "社会人であれば、報連相等の義務は果たしてください。", "細かく確認など、誰もしたくありません。", "今の努力が今後に繋がります。", "内定はゴールではなく、スタートです。", "しんどくなるのは自分ですよ。"];
+  function showDokudamiToast(done) {
+    const toast = $("#dokudami-toast");
+    toast.textContent = DOKUDAMI_LINES[Math.floor(Math.random() * DOKUDAMI_LINES.length)];
+    toast.hidden = false;
+    setTimeout(() => { toast.hidden = true; done(); }, 1100);
+  }
+  let practicalKind = null;
+  function startPractical(kind) {
+    practicalKind = kind;
+    if (kind === "search") {
+      behavior.searchSeen = true;
+      $("#practical-title").textContent = "分からない言葉に出会いました。";
+      $("#practical-lead").textContent = "検索するなら、何と入力しますか？";
+      $("#practical-input").placeholder = "検索クエリを入力";
+    } else {
+      behavior.fileSeen = true;
+      $("#practical-title").textContent = "完成したファイルに名前を付けてください。";
+      $("#practical-lead").textContent = "中身は「来週の予定表」です。";
+      $("#practical-input").placeholder = "ファイル名を入力";
+    }
+    $("#practical-input").value = "";
+    show("practical");
+  }
+  function finishPractical(skipped) {
+    const text = $("#practical-input").value.trim();
+    if (practicalKind === "search") {
+      behavior.searchStyle = skipped || !text ? "none" : (text.length >= 12 || /とは|方法|原因|違い|公式/.test(text) ? "specific" : "short");
+      renderQuestion(); show("quiz");
+    } else {
+      behavior.fileStyle = skipped || !text ? "none" : (/\d{4}|\d{1,2}[-_\/]\d{1,2}|v\d|版|最終|final/i.test(text) ? "template" : "free");
+      startConfirm();
+    }
+  }
+  $("#practical-send").addEventListener("click", () => finishPractical(false));
+  $("#practical-skip").addEventListener("click", () => finishPractical(true));
 
   // ---------- 行動観察: LINE返信 ----------
   const LINE_KEYWORDS = {

@@ -2195,10 +2195,10 @@ const AI_QUESTIONS = [
   ]
  },
  {
-  "text": "あなたにとって「いい応答」とは？",
+  "text": "相手が「今日は休みたい」と言ってきた。返しは？",
   "options": [
    {
-    "text": "役に立つ手順と答えが返ってくること",
+    "text": "「休むのは権利です。ただ、周りへの影響と報連相は考えてください」",
     "axes": {
      "practical": 2,
      "doc": 1,
@@ -2207,7 +2207,7 @@ const AI_QUESTIONS = [
     "doku": 1
    },
    {
-    "text": "気持ちを分かってもらえること",
+    "text": "「いいよ、休みな。あとはこっちでやっとく」",
     "axes": {
      "empathy": 2,
      "chat": 2
@@ -2215,7 +2215,7 @@ const AI_QUESTIONS = [
     "doku": 0
    },
    {
-    "text": "先回りして必要なものを出してくれること",
+    "text": "「分かった。代わりの手配と引き継ぎはしておくね」",
     "axes": {
      "anticipate": 2,
      "execute": 2
@@ -2223,7 +2223,7 @@ const AI_QUESTIONS = [
     "doku": 1
    },
    {
-    "text": "笑えること、毒があっても本音なこと",
+    "text": "「サボりじゃんw まあ休め休め」",
     "axes": {
      "roast": 3,
      "chat": 1

@@ -381,3 +381,5 @@ h1 {
 .option-unknown{opacity:.75}
 
 .scene-note{margin:4px 0 0;text-align:center;opacity:.65;font-size:.9em}
+
+.dokudami-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;max-width:88vw;padding:14px 18px;border-radius:14px;background:#2f4630;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.25);line-height:1.6}
