@@ -24,6 +24,7 @@
       ついでに、あなたの<strong>ドクダミ度</strong>（予防線・説教・頼まれてない改善案の濃さ）も0〜100点で測ります。
     </p>
     <button id="start-button" class="primary-button" type="button">診断をはじめる</button>
+    <button id="catalog-button-start" class="secondary-button catalog-open" type="button">AIキャラ図鑑を見る</button>
     <p class="note">直感で選んで大丈夫です。途中で戻って選び直せます。</p>
   </section>
 
@@ -114,8 +115,28 @@
       <a id="share-x" class="primary-button" href="#" target="_blank" rel="noopener">Xでシェア</a>
       <button id="copy-button" class="secondary-button" type="button">シェア文をコピー</button>
       <button id="retry-button" class="secondary-button" type="button">もう一度診断する</button>
+      <button id="catalog-button-result" class="secondary-button" type="button">AIキャラ図鑑を見る</button>
     </div>
   </section>
+  <!-- AIキャラ図鑑 -->
+  <section id="screen-catalog" class="screen" hidden>
+    <p class="eyebrow">AIキャラ図鑑</p>
+    <h2 class="question-text">登場するAIたち</h2>
+    <p class="lead mini-lead">全<span id="catalog-count">68</span>枠。気になる子をタップすると詳しく見られます。</p>
+    <div id="catalog-detail" class="catalog-detail" hidden>
+      <p id="catalog-detail-category" class="eyebrow"></p>
+      <h3 id="catalog-detail-name" class="result-name"></h3>
+      <img id="catalog-detail-image" class="result-image" alt="" hidden>
+      <p id="catalog-detail-oneline" class="result-oneline"></p>
+      <blockquote id="catalog-detail-quote" class="result-quote"></blockquote>
+      <p id="catalog-detail-text" class="result-text"></p>
+      <p id="catalog-detail-type" class="result-type"></p>
+      <p id="catalog-detail-doku" class="catalog-doku"></p>
+    </div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+    <button id="catalog-back" class="secondary-button catalog-back" type="button">戻る</button>
+  </section>
+
 </main>
 
 <footer class="site-footer">

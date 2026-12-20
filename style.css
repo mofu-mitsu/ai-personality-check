@@ -344,3 +344,16 @@ h1 {
   font-weight: 700;
 }
 .result-observation[hidden] { display: none; }
+
+/* AIキャラ図鑑 */
+.catalog-open { margin-left: calc(var(--space) * 1.5); }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--space) * 2); margin-top: calc(var(--space) * 3); }
+@media (min-width: 640px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); } }
+.catalog-card { display: flex; flex-direction: column; align-items: center; gap: var(--space); padding: calc(var(--space) * 2) var(--space); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); color: var(--ink); cursor: pointer; text-align: center; }
+.catalog-card:hover, .catalog-card:focus-visible { border-color: var(--green); background: var(--green-soft); }
+.catalog-card img { width: 100%; height: 150px; object-fit: contain; }
+.catalog-name { font-weight: 800; line-height: 1.4; }
+.catalog-sub { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.catalog-detail { border-top: 2px solid var(--pink); border-bottom: 1.5px solid var(--line); padding: calc(var(--space) * 3) 0; margin-bottom: calc(var(--space) * 2); }
+.catalog-doku { font-weight: 700; color: var(--green-deep); }
+.catalog-back { margin-top: calc(var(--space) * 4); }

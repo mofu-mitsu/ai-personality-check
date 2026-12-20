@@ -200,7 +200,7 @@ if (typeof document !== "undefined") {
   let behavior = null;
   let caterpillarTimer = null;
 
-  const screens = { start: $("#screen-start"), quiz: $("#screen-quiz"), caterpillar: $("#screen-caterpillar"), confirm: $("#screen-confirm"), result: $("#screen-result") };
+  const screens = { start: $("#screen-start"), quiz: $("#screen-quiz"), caterpillar: $("#screen-caterpillar"), confirm: $("#screen-confirm"), result: $("#screen-result"), catalog: $("#screen-catalog") };
   function show(name) {
     Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
     window.scrollTo({ top: 0 });
@@ -415,7 +415,8 @@ if (typeof document !== "undefined") {
     "ACE-Step": "images/ace-step.png",
     "Irodori-TTS": "images/irodori-tts.png",
     "Mureka": "images/mureka.png",
-    "Singify": "images/singify.png"
+    "Singify": "images/singify.png",
+    "SaayaAI": "images/saayaai.png"
   };
 
   function displayName(c) {
@@ -550,6 +551,47 @@ if (typeof document !== "undefined") {
   $("#retry-button").addEventListener("click", () => {
     resetRun(); show("start");
   });
+
+  // ---------- AIキャラ図鑑 ----------
+  let catalogReturn = "start";
+  function renderCatalogDetail(c) {
+    const detail = $("#catalog-detail");
+    $("#catalog-detail-category").textContent = c.hidden ? "隠し枠" : (c.rare ? "レア枠" : `${c.category}／${c.responseType}`);
+    $("#catalog-detail-name").textContent = displayName(c);
+    const img = $("#catalog-detail-image");
+    if (CAST_IMAGES[c.name]) { img.src = CAST_IMAGES[c.name]; img.alt = `${displayName(c)}の擬人化イラスト`; img.hidden = false; }
+    else { img.removeAttribute("src"); img.alt = ""; img.hidden = true; }
+    $("#catalog-detail-oneline").textContent = c.oneLine;
+    $("#catalog-detail-quote").textContent = c.catchphrase;
+    $("#catalog-detail-text").textContent = c.resultText;
+    $("#catalog-detail-type").textContent = c.typeNote ? `類型見立て：${c.typeNote}` : "";
+    $("#catalog-detail-doku").textContent = (c.dokudami === null || c.dokudami === undefined) ? "ドクダミ度：未測定" : `ドクダミ度：${c.dokudami}点（${dokudamiBand(c.dokudami)}）`;
+    detail.hidden = false;
+    detail.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function renderCatalog() {
+    $("#catalog-count").textContent = AI_CAST.length;
+    const grid = $("#catalog-grid");
+    grid.innerHTML = "";
+    AI_CAST.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "catalog-card";
+      if (CAST_IMAGES[c.name]) {
+        const img = document.createElement("img");
+        img.src = CAST_IMAGES[c.name]; img.alt = ""; img.loading = "lazy";
+        btn.appendChild(img);
+      }
+      const name = document.createElement("span"); name.className = "catalog-name"; name.textContent = displayName(c);
+      const sub = document.createElement("span"); sub.className = "catalog-sub"; sub.textContent = c.oneLine;
+      btn.append(name, sub);
+      btn.addEventListener("click", () => renderCatalogDetail(c));
+      grid.appendChild(btn);
+    });
+  }
+  function openCatalog(from) { catalogReturn = from; renderCatalog(); show("catalog"); }
+  $("#catalog-button-start").addEventListener("click", () => openCatalog("start"));
+  $("#catalog-button-result").addEventListener("click", () => openCatalog("result"));
+  $("#catalog-back").addEventListener("click", () => show(catalogReturn));
   $("#cast-count").textContent = AI_CAST.length;
   $("#question-count").textContent = AI_QUESTIONS.length;
 }
