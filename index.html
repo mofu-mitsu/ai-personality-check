@@ -5,87 +5,253 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI性格診断｜あなたに似ているAIはどれ？</title>
 <meta name="description" content="LINE返信＋全23問で、あなたに似ているAIと、あなたのドクダミ度を測る診断です。">
+<meta property="og:title" content="AI性格診断｜あなたに似ているAIはどれ？">
+<meta property="og:description" content="LINE返信＋全23問で、あなたに似ているAIと、あなたのドクダミ度を測る診断です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="cyber-bg" aria-hidden="true">
+  <div class="cyber-grid"></div>
+  <div class="cyber-glow"></div>
+  <div class="cyber-scanline"></div>
+</div>
+
 <header class="site-header">
-  <span class="site-title">AI性格診断</span>
-  <span class="site-sub">もふみつ工房</span>
-  <button id="bgm-toggle" class="bgm-toggle" type="button" aria-pressed="false" aria-label="BGMを再生">
-    <svg class="bgm-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="bgm-wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="bgm-wave" d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/><path class="bgm-mute" d="m16 9 6 6M22 9l-6 6"/></svg>
-    <span id="bgm-label">BGM OFF</span>
+  <button id="home-button" class="site-brand" type="button" aria-label="AI性格診断 トップに戻る">
+    <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+      <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="currentColor" stroke-width="1.8" fill="rgba(56, 217, 245, 0.1)"/>
+      <polygon points="18,8 27,13 27,23 18,28 9,23 9,13" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55" fill="none"/>
+      <circle cx="18" cy="18" r="3.4" fill="currentColor"/>
+      <path d="M18 8v6.6M18 21.4V28M9 13l5.8 3.3M21.2 19.7L27 23M27 13l-5.8 3.3M14.8 19.7L9 23" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+    </svg>
+    <span class="site-title"><span class="site-title-ai">AI</span>性格診断</span>
   </button>
+
+  <div class="header-controls">
+    <button id="sfx-toggle" class="sfx-toggle" type="button" aria-pressed="true" aria-label="効果音をオフにする">
+      <svg class="sfx-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="sfx-on-path" d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span id="sfx-label">SFX ON</span>
+    </button>
+    <button id="bgm-toggle" class="bgm-toggle" type="button" aria-pressed="false" aria-label="BGMを再生">
+      <svg class="bgm-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/>
+        <path class="bgm-wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        <path class="bgm-wave" d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/>
+        <path class="bgm-mute" d="m16 9 6 6M22 9l-6 6"/>
+      </svg>
+      <span id="bgm-label">BGM OFF</span>
+    </button>
+  </div>
 </header>
 
 <main>
   <!-- スタート -->
-  <section id="screen-start" class="screen">
-    <p class="eyebrow">全<span id="question-count">23</span>問＋行動観察</p>
-    <h1>あなたに似ている<br>AIはどれ？</h1>
-    <p class="lead">
-      チャッピー、クロード、ジェミ、Grokくん、余白……。
-      実在のAIたち<span id="cast-count">54</span>枠の中から、あなたの応答の癖に一番近いAIを判定します。
-      ついでに、あなたの<strong>ドクダミ度</strong>（予防線・説教・頼まれてない改善案の濃さ）も0〜100点で測ります。
-    </p>
-    <button id="start-button" class="primary-button" type="button">診断をはじめる</button>
-    <button id="catalog-button-start" class="secondary-button catalog-open" type="button">AIキャラ図鑑を見る</button>
-    <p class="note">直感で選んで大丈夫です。途中で戻って選び直せます。</p>
+  <section id="screen-start" class="screen screen-start">
+    <div class="hero-emblem" aria-hidden="true">
+      <svg class="neural-svg" viewBox="0 0 220 220" fill="none">
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+            <stop offset="58%" stop-color="#0284c7" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hexCoreFill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0b2f48"/>
+            <stop offset="100%" stop-color="#071e30"/>
+          </linearGradient>
+        </defs>
+        <circle cx="110" cy="110" r="102" fill="url(#coreGlow)"/>
+        <g class="orbit-slow">
+          <circle cx="110" cy="110" r="90" stroke="#0369a1" stroke-opacity="0.52" stroke-width="1.6" stroke-dasharray="12 8"/>
+          <circle cx="110" cy="20" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="200" cy="110" r="4.5" fill="#e11d64" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="110" cy="200" r="4.5" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+        <g class="orbit-reverse">
+          <circle cx="110" cy="110" r="71" stroke="#0891b2" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="30 14 5 14"/>
+          <polygon points="110,40 171,75 171,145 110,180 49,145 49,75" stroke="#0369a1" stroke-opacity="0.65" stroke-width="1.8" fill="rgba(14, 116, 144, 0.14)"/>
+        </g>
+        <g class="core-pulse">
+          <polygon points="110,60 153,85 153,135 110,160 67,135 67,85" stroke="#22d3ee" stroke-width="2.4" fill="url(#hexCoreFill)"/>
+          <path d="M110 60v100M67 85l86 50M153 85l-86 50" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.3"/>
+          <circle cx="110" cy="110" r="16" stroke="#7ef2ff" stroke-width="2.2" fill="#041522"/>
+          <circle cx="110" cy="110" r="7" fill="#22d3ee"/>
+          <circle cx="110" cy="60" r="4.2" fill="#7ef2ff"/>
+          <circle cx="153" cy="85" r="4.2" fill="#7ef2ff"/>
+          <circle cx="153" cy="135" r="4.2" fill="#7ef2ff"/>
+          <circle cx="110" cy="160" r="4.2" fill="#7ef2ff"/>
+          <circle cx="67" cy="135" r="4.2" fill="#7ef2ff"/>
+          <circle cx="67" cy="85" r="4.2" fill="#7ef2ff"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">全<span id="question-count">23</span>問 · 行動観察 · 全<span id="cast-count">68</span>枠</p>
+      <h1 class="hero-title">あなたに似ている<br><span class="text-cyan">AI</span>はどれ？</h1>
+      <p class="lead">
+        ChatGPT、Claude、Gemini、Grok、Muse……。
+        実在のAIたちの応答の癖から、あなたに一番近いAIを解析します。
+        あわせてあなたの<strong>ドクダミ度</strong>（予防線・説教・頼まれてない改善案の濃さ）も0〜100点で測定します。
+      </p>
+      <div class="start-actions">
+        <button id="start-button" class="primary-button" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+          <span>診断をはじめる</span>
+        </button>
+        <button id="catalog-button-start" class="secondary-button" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>AIキャラ図鑑を見る</span>
+        </button>
+      </div>
+      <p class="note">直感で選んで大丈夫です。途中で前の質問に戻って選び直せます。</p>
+    </div>
   </section>
 
   <!-- 質問 -->
-  <section id="screen-quiz" class="screen" hidden>
+  <section id="screen-quiz" class="screen cyber-panel" hidden>
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+
     <div class="progress-head">
-      <span id="progress-label">Q1 / 24</span>
+      <span class="progress-step">質問セッション</span>
+      <span id="progress-label" class="mono-num">Q1 / 23</span>
     </div>
     <div class="progress-track"><div id="progress-bar-fill" class="progress-fill"></div></div>
     <div id="question-scene"></div>
     <h2 id="question-text" class="question-text"></h2>
     <div id="option-list" class="option-list"></div>
-    <button id="back-button" class="text-button" type="button" hidden>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-      前の質問に戻る
-    </button>
+    <div class="panel-footer">
+      <button id="back-button" class="text-button" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>前の質問に戻る</span>
+      </button>
+    </div>
   </section>
 
   <!-- 行動観察: LINE返信 -->
-  <section id="screen-line" class="screen" hidden>
-    <p class="eyebrow">行動観察</p>
+  <section id="screen-line" class="screen cyber-panel" hidden>
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+
+    <p class="eyebrow">行動観察 · メッセージ応答</p>
     <h2 class="question-text">友達からLINEが来ました。</h2>
-    <div class="line-chat">
-      <div class="line-bubble line-bubble-friend">今日、仕事でミスしちゃって落ち込んでる…</div>
-      <div id="line-bubble-me" class="line-bubble line-bubble-me" hidden></div>
+    <div class="chat-device">
+      <div class="chat-device-header">
+        <div class="chat-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        </div>
+        <div class="chat-header-info">
+          <span class="chat-peer-name">同期のタナカ</span>
+          <span class="chat-peer-sub">トーク</span>
+        </div>
+        <span class="chat-time mono-num">21:42</span>
+      </div>
+      <div class="line-chat">
+        <div class="chat-row chat-row-friend">
+          <div class="line-bubble line-bubble-friend">今日、仕事でミスしちゃって落ち込んでる…</div>
+          <span class="bubble-meta mono-num">21:42</span>
+        </div>
+        <div id="line-row-me" class="chat-row chat-row-me" hidden>
+          <span class="bubble-meta mono-num">既読<br>21:43</span>
+          <div id="line-bubble-me" class="line-bubble line-bubble-me"></div>
+        </div>
+      </div>
+      <div class="chat-composer-bar">
+        <label class="line-label sr-only" for="line-input">返信を入力</label>
+        <textarea id="line-input" class="line-input chat-textarea" rows="2" placeholder="あなたなら何て返す？（一言でも長文でもOK）"></textarea>
+        <button id="line-send" class="chat-send-icon" type="button" aria-label="送信する">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </div>
     </div>
-    <label class="line-label" for="line-input">あなたなら何て返しますか？（一言でも長文でもOK）</label>
-    <textarea id="line-input" class="line-input" rows="3" placeholder="返信を入力"></textarea>
-    <div id="line-fallback" hidden>
-      <p class="lead mini-lead">うまく拾えませんでした。近いのはどれですか？</p>
+    <p id="line-feedback" class="gimmick-feedback" hidden aria-live="polite"></p>
+    <div id="line-fallback" class="line-fallback" hidden>
+      <p class="lead mini-lead">うまく判定できませんでした。近い反応はどれですか？</p>
       <div class="option-list" id="line-fallback-list"></div>
     </div>
     <div class="mini-actions">
-      <button id="line-skip" class="secondary-button" type="button">返さない</button>
-      <button id="line-send" class="primary-button" type="button">送信する</button>
+      <button id="line-skip" class="secondary-button" type="button">既読スルー・返さない</button>
+      <button id="line-send-alt" class="primary-button" type="button">
+        <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        <span>送信する</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 行動観察: 実践入力 -->
+  <section id="screen-practical" class="screen cyber-panel" hidden>
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+
+    <p class="eyebrow" id="practical-eyebrow">行動観察 · 入力パターン</p>
+    <h2 id="practical-title" class="question-text"></h2>
+    <p id="practical-lead" class="lead mini-lead"></p>
+    <div id="practical-widget" class="practical-widget">
+      <div id="practical-chips" class="practical-chips" hidden></div>
+      <div class="practical-input-wrap">
+        <span id="practical-icon" class="practical-icon" aria-hidden="true"></span>
+        <input id="practical-input" class="line-input practical-input" type="text" autocomplete="off">
+        <span id="practical-ext" class="practical-ext mono-num" hidden>.xlsx</span>
+      </div>
+      <p id="practical-preview" class="practical-preview" hidden></p>
+    </div>
+    <p id="practical-feedback" class="gimmick-feedback" hidden aria-live="polite"></p>
+    <div class="mini-actions">
+      <button id="practical-skip" class="secondary-button" type="button">やらない</button>
+      <button id="practical-send" class="primary-button" type="button">これでいく</button>
     </div>
   </section>
 
   <!-- ミニゲーム1: LSI芋虫つつき観察 -->
-  <section id="screen-caterpillar" class="screen" hidden>
-    <p class="eyebrow">行動観察</p>
+  <section id="screen-caterpillar" class="screen cyber-panel" hidden>
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+
+    <p class="eyebrow">行動観察 · 自由観測</p>
     <h2 class="question-text">LSI芋虫がいます。</h2>
     <p class="lead mini-lead">10秒間、自由にしてください。つつくのも、見守るのも、謝るのも自由です。</p>
     <div class="caterpillar-stage">
       <p id="caterpillar-speech" class="caterpillar-speech" aria-live="polite">つつかないでください。</p>
       <button id="caterpillar" class="caterpillar" type="button" aria-label="LSI芋虫をつつく">
-        <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
+        <svg viewBox="0 0 320 156" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="segCyanA" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6beeff"/>
+              <stop offset="100%" stop-color="#1ca7c9"/>
+            </linearGradient>
+            <linearGradient id="segCyanB" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4fd4f5"/>
+              <stop offset="100%" stop-color="#1581a6"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="160" cy="144" rx="115" ry="7" fill="rgba(56, 217, 245, 0.16)"/>
           <g class="caterpillar-body">
             <ellipse cx="70" cy="105" rx="42" ry="34" class="seg seg-a"/>
             <ellipse cx="125" cy="98" rx="46" ry="40" class="seg seg-b"/>
             <ellipse cx="182" cy="98" rx="46" ry="40" class="seg seg-a"/>
             <ellipse cx="240" cy="92" rx="48" ry="44" class="seg seg-b"/>
+            <path d="M58 98 h24 M110 88 h30 M168 88 h28" stroke="#c8f7ff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
             <path d="M225 52 q-6-24-22-32 M258 50 q4-24 18-34" class="antenna"/>
             <circle cx="201" cy="24" r="6" class="antenna-tip"/>
             <circle cx="279" cy="18" r="6" class="antenna-tip"/>
             <g class="caterpillar-eyes">
-              <circle cx="226" cy="86" r="5"/><circle cx="256" cy="86" r="5"/>
+              <circle cx="226" cy="86" r="5.5"/><circle cx="256" cy="86" r="5.5"/>
+              <circle cx="224" cy="84" r="1.8" fill="#e9f8fd"/><circle cx="254" cy="84" r="1.8" fill="#e9f8fd"/>
             </g>
             <g class="caterpillar-eyes-x" hidden>
               <path d="M220 80 l12 12 M232 80 l-12 12 M250 80 l12 12 M262 80 l-12 12"/>
@@ -95,7 +261,7 @@
           </g>
         </svg>
       </button>
-      <p class="caterpillar-count"><span id="caterpillar-count">0</span>回つついた／残り<span id="caterpillar-time">10</span>秒</p>
+      <p class="caterpillar-count mono-num"><span id="caterpillar-count">0</span>回つついた · 残り<span id="caterpillar-time">10</span>秒</p>
       <div class="progress-track"><div id="caterpillar-timer-fill" class="progress-fill"></div></div>
     </div>
     <div class="mini-actions">
@@ -105,8 +271,13 @@
   </section>
 
   <!-- ミニゲーム2: 確認ダイアログ地獄 -->
-  <section id="screen-confirm" class="screen" hidden>
-    <p class="eyebrow">結果の前に</p>
+  <section id="screen-confirm" class="screen cyber-panel" hidden>
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+
+    <p class="eyebrow">最終確認</p>
     <h2 class="question-text">確認です。</h2>
     <div id="confirm-stack" class="confirm-stack"></div>
     <div class="confirm-dialog" role="alertdialog" aria-labelledby="confirm-text">
@@ -119,64 +290,247 @@
     <ul id="confirm-disclaimers" class="confirm-disclaimers"></ul>
   </section>
 
+  <!-- ローディング: AI解析演出 -->
+  <section id="screen-loading" class="screen cyber-panel loading-screen" hidden aria-live="polite">
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+
+    <div class="loader-ring" aria-hidden="true">
+      <svg viewBox="0 0 180 180" fill="none">
+        <circle cx="90" cy="90" r="78" stroke="rgba(56, 217, 245, 0.16)" stroke-width="2"/>
+        <g class="loader-spin">
+          <circle cx="90" cy="90" r="78" stroke="#38d9f5" stroke-width="3" stroke-linecap="round" stroke-dasharray="120 380"/>
+        </g>
+        <g class="loader-spin-reverse">
+          <circle cx="90" cy="90" r="60" stroke="#7ef2ff" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="60 40 16 40"/>
+        </g>
+        <polygon class="core-pulse" points="90,52 123,71 123,109 90,128 57,109 57,71" stroke="#38d9f5" stroke-width="1.8" fill="rgba(56, 217, 245, 0.12)"/>
+        <circle cx="90" cy="90" r="6" fill="#7ef2ff"/>
+      </svg>
+      <span id="loading-percent" class="loader-percent mono-num">0%</span>
+    </div>
+    <h2 class="loading-title">応答パターンを解析しています</h2>
+    <p id="loading-step" class="loading-step">回答データを正規化しています…</p>
+    <div class="progress-track loading-track">
+      <div id="loading-bar-fill" class="progress-fill"></div>
+    </div>
+  </section>
+
   <!-- 結果 -->
-  <section id="screen-result" class="screen" hidden>
-    <p class="eyebrow" id="result-category"></p>
-    <p class="result-lead">あなたのAIタイプは</p>
-    <h2 id="result-name" class="result-name"></h2>
-    <img id="result-image" class="result-image" alt="" hidden>
-    <p id="result-oneline" class="result-oneline"></p>
-    <blockquote id="result-quote" class="result-quote"></blockquote>
-    <p id="result-text" class="result-text"></p>
-    <figure id="result-extra" class="result-extra" hidden><img id="result-extra-image" alt=""><img id="result-extra-image2" alt="">
-      <figcaption id="result-extra-caption"></figcaption></figure>
-    <p id="result-type" class="result-type"></p>
+  <section id="screen-result" class="screen cyber-panel result-panel" hidden>
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+
+    <div class="result-top">
+      <p class="eyebrow" id="result-category"></p>
+      <p class="result-lead">あなたのAIタイプは</p>
+      <h2 id="result-name" class="result-name"></h2>
+    </div>
+
+    <div class="result-hero-grid">
+      <div class="result-visual">
+        <div class="portrait-frame">
+          <img id="result-image" class="result-image" alt="" referrerpolicy="no-referrer" hidden>
+        </div>
+      </div>
+      <div class="result-summary">
+        <p id="result-oneline" class="result-oneline"></p>
+        <blockquote id="result-quote" class="result-quote"></blockquote>
+        <p id="result-text" class="result-text"></p>
+        <p id="result-type" class="result-type"></p>
+      </div>
+    </div>
+
+    <figure id="result-extra" class="result-extra" hidden>
+      <div class="result-extra-images">
+        <img id="result-extra-image" alt="" referrerpolicy="no-referrer">
+        <img id="result-extra-image2" alt="" referrerpolicy="no-referrer">
+      </div>
+      <figcaption id="result-extra-caption"></figcaption>
+    </figure>
+
     <p id="result-observation" class="result-observation" hidden></p>
 
-    <div id="meters" class="meters"></div>
-    <div id="relations" class="relations"></div>
+    <div class="result-analytics">
+      <div class="analytics-block">
+        <h3 class="block-heading">ドクダミ度メーター</h3>
+        <div id="meters" class="meters"></div>
+        <p class="dokudami-explain">
+          <strong>ドクダミ度とは？</strong><br>
+          まず「権利」「気持ちへの配慮」を口にしてから、一般論・義務・予防線・細かすぎる管理で相手に判断を投げ返す濃さのこと。
+          （「報連相の義務」「誰もしたくありません」「今の努力が今後に繋がります」「内定はゴールではなくスタート」の空気感）
+        </p>
+      </div>
+      <div class="analytics-block radar-block">
+        <h3 class="block-heading">あなたの傾向バランス</h3>
+        <div id="radar-chart" class="radar-chart"></div>
+      </div>
+    </div>
 
-    <div class="result-actions">
-      <a id="share-x" class="primary-button" href="#" target="_blank" rel="noopener">Xでシェア</a>
-      <button id="copy-button" class="secondary-button" type="button">シェア文をコピー</button>
-      <button id="retry-button" class="secondary-button" type="button">もう一度診断する</button>
-      <button id="catalog-button-result" class="secondary-button" type="button">AIキャラ図鑑を見る</button>
+    <div class="relations-wrap">
+      <h3 class="block-heading">相関AI</h3>
+      <div id="relations" class="relations"></div>
+    </div>
+
+    <div id="result-log-wrap" class="action-log-wrap" hidden>
+      <div class="action-log-head">
+        <div>
+          <h3 class="block-heading action-log-title">行動ログ</h3>
+          <p class="action-log-note">※ この欄は保存画像カードには含まれません</p>
+        </div>
+        <button id="copy-log-button" class="secondary-button compact-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copy-log-label">ログをコピー</span>
+        </button>
+      </div>
+      <div id="result-file-badge" class="action-log-file" hidden></div>
+      <ul id="result-log-list" class="action-log-list"></ul>
+    </div>
+
+    <div class="result-actions-wrap">
+      <div class="result-actions-primary">
+        <button id="save-image-button" class="primary-button" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>結果を画像保存</span>
+        </button>
+        <button id="native-share-button" class="secondary-button share-highlight" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>共有する</span>
+        </button>
+      </div>
+      <div class="result-actions-secondary">
+        <a id="share-x" class="secondary-button" href="#" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>Xでシェア</span>
+        </a>
+        <button id="copy-button" class="secondary-button" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copy-button-label">シェア文をコピー</span>
+        </button>
+        <button id="retry-button" class="secondary-button" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>もう一度診断する</span>
+        </button>
+        <button id="catalog-button-result" class="secondary-button" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>AIキャラ図鑑を見る</span>
+        </button>
+      </div>
     </div>
   </section>
+
   <!-- AIキャラ図鑑 -->
-  <section id="screen-catalog" class="screen" hidden>
-    <p class="eyebrow">AIキャラ図鑑</p>
-    <h2 class="question-text">登場するAIたち</h2>
-    <p class="lead mini-lead">全<span id="catalog-count">68</span>枠。気になる子をタップすると詳しく見られます。</p>
-    <div id="catalog-detail" class="catalog-detail" hidden>
-      <p id="catalog-detail-category" class="eyebrow"></p>
-      <h3 id="catalog-detail-name" class="result-name"></h3>
-      <img id="catalog-detail-image" class="result-image" alt="" hidden>
-      <p id="catalog-detail-oneline" class="result-oneline"></p>
-      <blockquote id="catalog-detail-quote" class="result-quote"></blockquote>
-      <p id="catalog-detail-text" class="result-text"></p>
-      <p id="catalog-detail-type" class="result-type"></p>
-      <p id="catalog-detail-doku" class="catalog-doku"></p>
-    </div>
-    <div id="catalog-grid" class="catalog-grid"></div>
-    <button id="catalog-back" class="secondary-button catalog-back" type="button">戻る</button>
-  </section>
+  <section id="screen-catalog" class="screen cyber-panel" hidden>
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
 
-  <section id="screen-practical" class="screen" hidden>
-    <p class="eyebrow">行動観察</p>
-    <h2 id="practical-title" class="question-text"></h2>
-    <p id="practical-lead" class="lead mini-lead"></p>
-    <input id="practical-input" class="line-input" type="text" autocomplete="off">
-    <div class="mini-actions">
-      <button id="practical-skip" class="secondary-button" type="button">やらない</button>
-      <button id="practical-send" class="primary-button" type="button">これでいく</button>
+    <div class="catalog-header">
+      <div>
+        <p class="eyebrow">AIキャラ図鑑 · 全<span id="catalog-count">68</span>枠</p>
+        <h2 class="question-text catalog-title">登場するAIたち</h2>
+      </div>
+      <button id="catalog-back-top" class="secondary-button compact-btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>戻る</span>
+      </button>
+    </div>
+    <p class="lead mini-lead">気になるAIを選ぶと、特徴やセリフ、ドクダミ度を見られます。</p>
+
+    <div id="catalog-detail" class="catalog-detail" hidden>
+      <div class="catalog-detail-head">
+        <p id="catalog-detail-category" class="eyebrow"></p>
+        <button id="catalog-detail-close" class="icon-close-btn" type="button" aria-label="詳細を閉じる">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <h3 id="catalog-detail-name" class="result-name"></h3>
+      <div class="result-hero-grid">
+        <div class="result-visual">
+          <div class="portrait-frame">
+            <img id="catalog-detail-image" class="result-image" alt="" referrerpolicy="no-referrer" hidden>
+          </div>
+        </div>
+        <div class="result-summary">
+          <p id="catalog-detail-oneline" class="result-oneline"></p>
+          <blockquote id="catalog-detail-quote" class="result-quote"></blockquote>
+          <p id="catalog-detail-text" class="result-text"></p>
+          <p id="catalog-detail-type" class="result-type"></p>
+          <p id="catalog-detail-doku" class="catalog-doku mono-num"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="catalog-grid" class="catalog-grid"></div>
+    <div class="catalog-footer">
+      <button id="catalog-back" class="secondary-button" type="button">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>戻る</span>
+      </button>
     </div>
   </section>
 </main>
-<div id="dokudami-toast" class="dokudami-toast" hidden></div>
+
+<!-- トップに戻る確認モーダル -->
+<div id="home-confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="home-modal-title" aria-describedby="home-modal-desc">
+  <div class="modal-card">
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+    <div class="modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <h3 id="home-modal-title" class="modal-title">トップに戻りますか？</h3>
+    <p id="home-modal-desc" class="modal-desc">診断の途中のため、これまでの回答や行動観察のデータはリセットされます。</p>
+    <div class="modal-actions">
+      <button id="home-modal-cancel" class="secondary-button" type="button">診断を続ける</button>
+      <button id="home-modal-confirm" class="primary-button danger-btn" type="button">トップに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- 結果画像プレビューモーダル -->
+<div id="image-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="image-modal-title">
+  <div class="modal-card modal-card-wide">
+    <div class="panel-corner tl" aria-hidden="true"></div>
+    <div class="panel-corner tr" aria-hidden="true"></div>
+    <div class="panel-corner bl" aria-hidden="true"></div>
+    <div class="panel-corner br" aria-hidden="true"></div>
+    <div class="catalog-detail-head">
+      <h3 id="image-modal-title" class="modal-title">結果カード画像</h3>
+      <button id="image-modal-close" class="icon-close-btn" type="button" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="modal-desc">スマホの場合は画像を長押ししても保存できます。</p>
+    <div class="image-preview-wrap">
+      <img id="generated-card-preview" alt="生成されたAI性格診断結果カード">
+    </div>
+    <div class="modal-actions">
+      <a id="generated-card-download" class="primary-button" download="ai-personality-result.png" href="#">
+        <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>PNGをダウンロード</span>
+      </a>
+      <button id="image-modal-share" class="secondary-button share-highlight" type="button">
+        <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>画像を共有</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="dokudami-sprout-layer" class="dokudami-sprout-layer" aria-hidden="true"></div>
+<div id="dokudami-toast" class="dokudami-toast" hidden role="status" aria-live="polite"></div>
+<div id="app-toast" class="app-toast" hidden role="status" aria-live="polite"></div>
 
 <footer class="site-footer">
-  <p>AI性格診断（もふみつ工房）／結果はネタ診断です。各AIの見立ては作者の主観によります。</p>
+  <p>AI性格診断（もふみつ工房） · 結果はネタ診断です。各AIの見立ては作者の主観によります。</p>
 </footer>
 
 <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>

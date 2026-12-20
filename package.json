@@ -1,0 +1,18 @@
+{
+  "name": "ai-personality-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LINE返信＋全23問で、あなたに似ているAIと、あなたのドクダミ度を測る診断です。",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check app.js && node --check data.js",
+    "lint": "node --check server.js && node --check app.js && node --check data.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
