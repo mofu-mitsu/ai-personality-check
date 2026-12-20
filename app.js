@@ -223,6 +223,10 @@ if (typeof document !== "undefined") {
     $("#progress-label").textContent = `Q${current + 1} / ${AI_QUESTIONS.length}`;
     $("#progress-bar-fill").style.width = `${(current / AI_QUESTIONS.length) * 100}%`;
     $("#question-text").textContent = q.text;
+    const scene = $("#question-scene");
+    if (q.text.includes("場が凍った")) {
+      scene.innerHTML = '<div class="line-chat"><div class="line-bubble line-bubble-friend">明日、誰か来る？</div><div class="line-bubble line-bubble-friend">……</div><p class="scene-note">既読 12　・　3分経過　・　誰も返さない</p></div>';
+    } else scene.innerHTML = "";
     const list = $("#option-list");
     list.innerHTML = "";
     q.options.forEach((opt, i) => {
