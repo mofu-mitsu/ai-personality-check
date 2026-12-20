@@ -422,6 +422,11 @@ if (typeof document !== "undefined") {
   function categoryLabel(c) {
     return [c.category, c.responseType].filter(Boolean).join("／");
   }
+  function cleanTypeNote(s) {
+    return s.replace(/（作者見立て[、，]?/g, "（").replace(/（余白見立て[、，]?/g, "（")
+      .replace(/作者見立て[、，]?/g, "").replace(/余白見立て[、，]?/g, "")
+      .replace(/（暫定・）/g, "（暫定）").replace(/（）/g, "").replace(/（、/g, "（");
+  }
   function displayName(c) {
     if (c.name === "ドクダミ支援員（人間）") return "ドクダミ支援員";
     return c.name; // 表示はAI名そのまま。愛称はシート側の管理用
@@ -450,7 +455,7 @@ if (typeof document !== "undefined") {
     row.className = "relation-row";
     const l = document.createElement("span"); l.className = "relation-label"; l.textContent = label;
     const body = document.createElement("span"); body.className = "relation-body";
-    const name = document.createElement("strong"); name.textContent = c.hidden ? "？？？" : displayName(c);
+    const name = document.createElement("strong"); name.textContent = displayName(c);
     body.appendChild(name);
     const sub = document.createElement("span"); sub.className = "relation-sub";
     sub.textContent = note || c.oneLine;
@@ -508,7 +513,7 @@ if (typeof document !== "undefined") {
     }
     $("#result-text").textContent = c.resultText;
     $("#result-quote").textContent = c.catchphrase;
-    $("#result-type").textContent = c.typeNote ? `類型見立て：${c.typeNote}` : "";
+    $("#result-type").textContent = c.typeNote ? `推定類型：${cleanTypeNote(c.typeNote)}` : "";
     const obs = $("#result-observation");
     obs.textContent = r.observation;
     obs.hidden = !r.observation;
@@ -567,7 +572,7 @@ if (typeof document !== "undefined") {
     $("#catalog-detail-oneline").textContent = c.hidden ? "診断で出会えたら分かる、秘密の枠。" : c.oneLine;
     $("#catalog-detail-quote").textContent = c.hidden ? "？？？" : c.catchphrase;
     $("#catalog-detail-text").textContent = c.hidden ? "正体は診断結果で確かめてください。" : c.resultText;
-    $("#catalog-detail-type").textContent = c.hidden ? "" : (c.typeNote ? `類型見立て：${c.typeNote}` : "");
+    $("#catalog-detail-type").textContent = c.hidden ? "" : (c.typeNote ? `推定類型：${cleanTypeNote(c.typeNote)}` : "");
     $("#catalog-detail-doku").textContent = c.hidden ? "ドクダミ度：？？？" : ((c.dokudami === null || c.dokudami === undefined) ? "ドクダミ度：未測定" : `ドクダミ度：${c.dokudami}点（${dokudamiBand(c.dokudami)}）`);
     detail.hidden = false;
     detail.scrollIntoView({ behavior: "smooth", block: "start" });
