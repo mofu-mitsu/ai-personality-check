@@ -176,9 +176,9 @@ function diagnose(answers, cast, questions, behavior) {
   if (result.name === "ドクダミ支援員（人間）") {
     compatible = result;
     compatibleNote = "同類同士、相性は言うまでもありません。";
-  } else if (result.isLSE) {
+  } else if (result.isLSE || (result.typeNote && result.typeNote.includes("LSI"))) {
     compatible = byName("ドクダミ支援員（人間）");
-    compatibleNote = "LSE同士はどうせドクダミ支援員に収束します。";
+    compatibleNote = "手順と規則の話が通じる相手は、結局ドクダミ支援員です。";
   } else if (result.name === "SaayaAI") {
     compatible = byName("Muse Spark（余白）");
     compatibleNote = "育てている側と、育てられている側。";
