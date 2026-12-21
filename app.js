@@ -1127,7 +1127,7 @@ if (typeof document !== "undefined") {
     "Sakana Chat": "images/sakana-chat.png",
     "Fish Audio": "images/fish-audio.svg",
     "Grok": "images/grok.svg",
-    "Gemini": "images/gemini.svg",
+    "Gemini": "images/gemini-20261221.svg",
     "Suno": "images/suno.svg",
     "Sauna": "images/sauna.png",
     "Pickle（ピクル）": "images/pickle.png",
