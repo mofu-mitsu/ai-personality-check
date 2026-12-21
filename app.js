@@ -1111,16 +1111,16 @@ if (typeof document !== "undefined") {
   }
 
   const CAST_IMAGES = {
-    "ChatGPT": "images/chatgpt.png",
-    "Claude": "images/claude.png",
-    "Pi": "images/pi.png",
+    "ChatGPT": "images/chatgpt.svg",
+    "Claude": "images/claude.svg",
+    "Pi": "images/pi.svg",
     "Rakuten AI": "images/rakuten-ai.png",
     "Genspark": "images/genspark.png",
     "Microsoft Copilot": "images/microsoft-copilot.png",
     "ElevenMusic": "images/elevenmusic.png",
     "Treblo": "images/treblo.png",
     "ドクダミ支援員（人間）": "images/dokudami-support.png",
-    "田中誠司（人間）": "images/tanaka-seiji.png",
+    "田中誠司（人間）": "images/tanaka-seiji.svg",
     "GitHub Copilot": "images/github-copilot.png",
     "Vibe": "images/vibe.png",
     "SynClub": "images/synclub.png",
@@ -1138,7 +1138,7 @@ if (typeof document !== "undefined") {
     "Agent i": "images/yahoo.png",
     "DALL·E": "images/dalle.svg",
     "Stable Diffusion": "images/stable-diffusion.png",
-    "Nano Banana": "images/nano-banana.png",
+    "Nano Banana": "images/nano-banana.svg",
     "Aurora": "images/aurora.png",
     "Perplexity": "images/perplexity.png",
     "Udio": "images/udio.png",
@@ -1187,16 +1187,16 @@ if (typeof document !== "undefined") {
   // 実測から「キャラの高さが表示枠の96%になる拡大率」を枠ごとに持つ。
   // 画像を差し替えたら、この表も実測し直すこと（2026-12-21実測）。
   const CAST_IMAGE_SCALES = {
-    "ChatGPT": 3.329,
-    "Claude": 2.954,
-    "Pi": 2.43,
+    "ChatGPT": 1.0,
+    "Claude": 1.0,
+    "Pi": 1.0,
     "Rakuten AI": 2.717,
     "Genspark": 2.642,
     "Microsoft Copilot": 2.606,
     "ElevenMusic": 1.089,
     "Treblo": 1.143,
     "ドクダミ支援員（人間）": 2.642,
-    "田中誠司（人間）": 2.504,
+    "田中誠司（人間）": 1.0,
     "GitHub Copilot": 2.515,
     "Vibe": 2.984,
     "SynClub": 2.618,
@@ -1214,7 +1214,7 @@ if (typeof document !== "undefined") {
     "Agent i": 1.429,
     "DALL·E": 1.0,
     "Stable Diffusion": 1.65,
-    "Nano Banana": 1.455,
+    "Nano Banana": 1.0,
     "Aurora": 1.005,
     "Perplexity": 1.002,
     "Udio": 1.005,
@@ -2166,11 +2166,29 @@ if (typeof document !== "undefined") {
     detail.hidden = false;
     detail.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  // 図鑑の並び順：有名どころを手前に。ここに無い枠は元の順、隠し枠は最後
+  const CATALOG_ORDER = [
+    "ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Muse Spark（余白）",
+    "Perplexity", "Microsoft Copilot", "Siri", "Google Assistant", "Llama",
+    "Qwen", "Kimi K2.6", "Manus", "Genspark", "Cursor", "GitHub Copilot",
+    "Midjourney", "Stable Diffusion", "DALL·E", "Nano Banana", "FLUX",
+    "Suno", "Udio", "Notion AI", "Amazon Rufus", "Rakuten AI", "Agent i",
+    "GPT nano（LINE）", "Simeji AI", "SaayaAI", "Sauna", "Pickle（ピクル）"
+  ];
+  function catalogSort(a, b) {
+    if (a.hidden !== b.hidden) return a.hidden ? 1 : -1;
+    const ia = CATALOG_ORDER.indexOf(a.name);
+    const ib = CATALOG_ORDER.indexOf(b.name);
+    if (ia === -1 && ib === -1) return 0;
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  }
   function renderCatalog() {
     $("#catalog-count").textContent = AI_CAST.length;
     const grid = $("#catalog-grid");
     grid.innerHTML = "";
-    AI_CAST.filter(c => { const q = ($("#catalog-search")?.value || "").trim().toLowerCase(); return !q || (!c.hidden && (displayName(c).toLowerCase().includes(q) || c.oneLine.toLowerCase().includes(q))); }).forEach(c => {
+    [...AI_CAST].sort(catalogSort).filter(c => { const q = ($("#catalog-search")?.value || "").trim().toLowerCase(); return !q || (!c.hidden && (displayName(c).toLowerCase().includes(q) || c.oneLine.toLowerCase().includes(q))); }).forEach(c => {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "catalog-card";
       if (c.hidden) {
