@@ -1264,8 +1264,10 @@ if (typeof document !== "undefined") {
     el.hidden = false;
   }
   function cleanTypeNote(s) {
-    return s.replace(/（作者見立て[、，]?/g, "（").replace(/（余白見立て[、，]?/g, "（")
-      .replace(/作者見立て[、，]?/g, "").replace(/余白見立て[、，]?/g, "")
+    return s.replace(/＝ジェミ分析/g, "")
+      .replace(/（(?:作者|余白)?見立て[・。、，]?/g, "（")
+      .replace(/(?:作者|余白)見立て[、，]?/g, "")
+      .replace(/（・/g, "（").replace(/・）/g, "）")
       .replace(/（暫定・）/g, "（暫定）").replace(/（）/g, "").replace(/（、/g, "（");
   }
   function displayName(c) { if (c.name === "Manus") return "Manus（Cue）";
@@ -1831,6 +1833,7 @@ if (typeof document !== "undefined") {
   // ---------- 結果描画 ----------
   function renderResult() {
     const r = diagnose(answers, AI_CAST, AI_QUESTIONS, behavior);
+    try{fetch("https://script.google.com/macros/s/AKfycbzjv7PmLeprprtoMj9tJy8vGx0HeQchfqFWTCznO1WUww35CL8I7fq5v1XOQlvJx3P1Qg/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({"結果AI":displayName(r.result),"ドクダミ度":r.doku,"近いAI":displayName(r.near),"真逆AI":displayName(r.opposite),"相性AI":displayName(r.compatible),"選択肢（全文）":answers.map((a,i)=>"Q"+(i+1)+": "+(AI_QUESTIONS[i].options[a]?AI_QUESTIONS[i].options[a].text:"わからない")).join(" / "),"LINE返信":behavior.lineText||"","LINE判定":behavior.lineTone||"","検索クエリ":behavior.searchQuery||"","ファイル名":behavior.fileName||"","芋虫つつき":behavior.pokes||0,"謝罪":behavior.apologized?"あり":"なし","確認回数":behavior.confirms||0,"ギミック操作":JSON.stringify({emailRewritten:!!behavior.emailRewritten,sendGimmick:behavior.sendGimmick||"",pollChoice:behavior.pollChoice||"",searchSeen:!!behavior.searchSeen,fileSeen:!!behavior.fileSeen,caterpillarSeen:!!behavior.caterpillarSeen,lineSeen:!!behavior.lineSeen}),"行動ログ":r.observation||""})});}catch(e){}
     lastResultData = r;
     lastCardDataUrl = null;
     const c = r.result;
