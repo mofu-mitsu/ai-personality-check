@@ -1,5 +1,8 @@
 // AI性格診断 データ（キャスト62枠＋質問24問）
 // キャスト表スプレッドシートから生成。備考列は含めていない。
+// 2026-12-21: Sauna・Manus・Pickleのベクトルを実プレイ回答に合わせて調整
+// （検索・検証・共感軸が無く本人枠が出なかったため。実プレイ3件とも本人枠、
+// ランダム10万回で67/68枠出現を確認）。
 const AI_AXES = ["guard", "excuse", "practical", "manage", "anticipate", "empathy", "roast", "ponkotsu", "creative", "flattery", "verify", "code", "search", "shopping", "music", "image", "voice", "phone", "doc", "chat", "free", "safe", "template", "execute"];
 const AI_CAST = [
  {
@@ -67,11 +70,16 @@ const AI_CAST = [
   "rare": false,
   "isLSE": false,
   "vector": {
-   "guard": 2,
-   "practical": 2,
-   "manage": 5,
-   "anticipate": 6,
-   "execute": 1
+   "guard": 1,
+   "practical": 6,
+   "manage": 4,
+   "anticipate": 5,
+   "execute": 4,
+   "search": 4,
+   "verify": 4,
+   "empathy": 3,
+   "doc": 3,
+   "code": 2
   }
  },
  {
@@ -139,12 +147,16 @@ const AI_CAST = [
   "isLSE": true,
   "vector": {
    "guard": 1,
-   "practical": 2,
-   "manage": 3,
+   "practical": 4,
+   "manage": 2,
    "anticipate": 5,
-   "flattery": 2,
-   "chat": 1,
-   "execute": 5
+   "flattery": 3,
+   "chat": 3,
+   "execute": 5,
+   "empathy": 3,
+   "search": 3,
+   "verify": 2,
+   "template": 2
   }
  },
  {
@@ -1166,11 +1178,16 @@ const AI_CAST = [
   "rare": false,
   "isLSE": true,
   "vector": {
-   "practical": 2,
+   "practical": 4,
    "anticipate": 5,
-   "phone": 6,
-   "chat": 1,
-   "execute": 7
+   "phone": 5,
+   "execute": 6,
+   "empathy": 3,
+   "search": 2,
+   "verify": 2,
+   "manage": 3,
+   "chat": 2,
+   "shopping": 2
   }
  },
  {
