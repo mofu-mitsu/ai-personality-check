@@ -1271,7 +1271,7 @@ if (typeof document !== "undefined") {
     "Muse Spark（余白）": "https://muse.ai/join",
     "Qwen": "https://chat.qwen.ai/",
     "Manus": "https://manus.im/invitation/RO65BA5ONU3M?utm_source=invitation&utm_medium=social&utm_campaign=system_share",
-    "Agent i": "https://ai.yahoo.co.jp/",
+    "Agent i": "https://search.yahoo.co.jp/chat?frtype=x-x-palette_promo-lnk",
     "Dola": "https://www.dola.com/",
     "DeepSeek": "https://chat.deepseek.com/",
     "Grok": "https://grok.com/",
