@@ -2224,3 +2224,11 @@ main {
 .result-link{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.result-link a{display:inline-flex;gap:5px;align-items:center}.ai-link-note{font-size:.85em;opacity:.8}
 
 html,body{touch-action:manipulation}
+
+/* 楽天アフィリエイト（PR） */
+.result-affiliate{max-width:420px;margin:18px auto 6px;padding:14px 16px;text-align:center;border:1px solid rgba(244,114,182,.45);border-radius:14px;background:rgba(255,249,251,.92);color:#831843}
+.affiliate-pr{margin:0 0 6px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#9d174d}
+.affiliate-title{margin:0 0 10px;font-size:.92em;font-weight:600}
+.affiliate-link{display:inline-flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none}
+.affiliate-link img{width:180px;height:180px;object-fit:cover;border-radius:10px}
+.affiliate-btn{display:inline-block;padding:8px 18px;border-radius:999px;background:#bf0000;color:#fff;font-weight:700;font-size:.9em}
