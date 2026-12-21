@@ -1297,6 +1297,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   padding: 14px;
   border-radius: var(--radius);
   background:
@@ -1313,6 +1314,8 @@ main {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
   border-radius: 6px;
 }
 .result-image[hidden] { display: none; }
@@ -1781,10 +1784,22 @@ main {
   box-shadow: 0 10px 22px rgba(6, 182, 212, 0.16);
 }
 
-.catalog-card img {
+/* 全枠で表示高さを固定し、透明余白の差は app.js の
+   CAST_IMAGE_SCALES（下端中心の拡大）で吸収する */
+.catalog-thumb {
+  display: block;
   width: 100%;
-  height: 156px;
+  height: 180px;
+  overflow: hidden;
+}
+
+.catalog-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
 }
 
 .catalog-question {
@@ -1792,7 +1807,7 @@ main {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 156px;
+  height: 180px;
   font-family: var(--font-display);
   font-size: 3.4rem;
   font-weight: 700;

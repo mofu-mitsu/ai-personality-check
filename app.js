@@ -1181,6 +1181,86 @@ if (typeof document !== "undefined") {
     "SaayaAI": "images/saayaai.png"
   };
 
+  // キャラ画像は全て480x600だが、透明余白の割合が枠ごとに大きく違う
+  // （キャラ占有高さ 約29%〜96%）。そのままobject-fit:containで出すと
+  // ChatGPT・Claude等が小さく下寄りに表示されるため、アルファ境界の
+  // 実測から「キャラの高さが表示枠の96%になる拡大率」を枠ごとに持つ。
+  // 画像を差し替えたら、この表も実測し直すこと（2026-12-21実測）。
+  const CAST_IMAGE_SCALES = {
+    "ChatGPT": 3.329,
+    "Claude": 2.954,
+    "Pi": 2.43,
+    "Rakuten AI": 2.717,
+    "Genspark": 2.642,
+    "Microsoft Copilot": 2.606,
+    "ElevenMusic": 1.089,
+    "Treblo": 1.143,
+    "ドクダミ支援員（人間）": 2.642,
+    "田中誠司（人間）": 2.504,
+    "GitHub Copilot": 2.515,
+    "Vibe": 2.984,
+    "SynClub": 2.618,
+    "Sakana Chat": 1.099,
+    "Fish Audio": 1.419,
+    "Grok": 2.4,
+    "Gemini": 2.198,
+    "Suno": 2.25,
+    "Sauna": 1.055,
+    "Pickle（ピクル）": 1.252,
+    "Manus": 1.087,
+    "Muse Spark（余白）": 1.218,
+    "GPT nano（LINE）": 1.087,
+    "DeepSeek": 1.21,
+    "Yahoo! AIアシスタント": 1.429,
+    "DALL·E": 1.604,
+    "Stable Diffusion": 1.65,
+    "Nano Banana": 1.455,
+    "Aurora": 1.005,
+    "Perplexity": 1.002,
+    "Udio": 1.005,
+    "SkyWork": 1.176,
+    "FLUX": 1.858,
+    "Siri": 1.067,
+    "Dola": 1.236,
+    "Llama": 1.043,
+    "Qwen": 2.05,
+    "Notion AI": 1.557,
+    "CHARLIE": 1.223,
+    "Eney": 1.286,
+    "Cursor": 1.466,
+    "Devin": 1.121,
+    "Qoder": 1.014,
+    "Replit AI": 1.294,
+    "Amazon Rufus": 1.005,
+    "Simeji AI": 1.112,
+    "MiniMax": 1.077,
+    "Midjourney": 1.063,
+    "superbot.gg": 1.252,
+    "Monday": 1.252,
+    "Google Assistant": 1.087,
+    "Tripo": 1.045,
+    "rinna": 1.346,
+    "OpenCalm": 1.21,
+    "Phi-2": 1.266,
+    "BERT": 1.561,
+    "Felo": 1.401,
+    "Kimi K2.6": 1.166,
+    "Spotwrite-1": 1.03,
+    "AIのべりすと": 2.504,
+    "AI作文くん": 3.032,
+    "PixAI": 1.099,
+    "Hermes": 1.123,
+    "ACE-Step": 1.205,
+    "Irodori-TTS": 1.005,
+    "Mureka": 1.516,
+    "Singify": 1.694,
+    "SaayaAI": 2.057
+  };
+  function applyCastImageScale(img, name) {
+    const scale = CAST_IMAGE_SCALES[name] || 1;
+    img.style.transform = scale === 1 ? "" : `scale(${scale})`;
+  }
+
   function categoryLabel(c) {
     return [c.category, c.responseType].filter(Boolean).join(" ／ ");
   }
@@ -1867,6 +1947,7 @@ if (typeof document !== "undefined") {
     const img = $("#result-image");
     if (CAST_IMAGES[c.name]) {
       img.src = CAST_IMAGES[c.name];
+      applyCastImageScale(img, c.name);
       img.alt = `${displayName(c)}の擬人化イラスト`;
       img.hidden = false;
     } else {
@@ -2068,6 +2149,7 @@ if (typeof document !== "undefined") {
     const img = $("#catalog-detail-image");
     if (!c.hidden && CAST_IMAGES[c.name]) {
       img.src = CAST_IMAGES[c.name];
+      applyCastImageScale(img, c.name);
       img.alt = `${displayName(c)}の擬人化イラスト`;
       img.hidden = false;
     } else {
@@ -2094,12 +2176,16 @@ if (typeof document !== "undefined") {
       if (c.hidden) {
         const q = document.createElement("span"); q.className = "catalog-question"; q.textContent = "？"; btn.appendChild(q);
       } else if (CAST_IMAGES[c.name]) {
+        const thumb = document.createElement("span");
+        thumb.className = "catalog-thumb";
         const img = document.createElement("img");
         img.src = CAST_IMAGES[c.name];
         img.alt = `${displayName(c)}`;
         img.loading = "lazy";
         img.referrerPolicy = "no-referrer";
-        btn.appendChild(img);
+        applyCastImageScale(img, c.name);
+        thumb.appendChild(img);
+        btn.appendChild(thumb);
       }
       const name = document.createElement("span"); name.className = "catalog-name"; name.textContent = c.hidden ? "？？？" : displayName(c);
       const sub = document.createElement("span"); sub.className = "catalog-sub"; sub.textContent = c.hidden ? "隠し枠" : c.oneLine;
