@@ -1291,7 +1291,7 @@ if (typeof document !== "undefined") {
     "Suno": "https://suno.com/",
     "ElevenMusic": "https://elevenlabs.io/music",
     "Treblo": "https://treblo.com/",
-    "Fish Audio": "https://fish.audio/",
+    "Fish Audio": "https://fish.audio/?aff=KBLICFHG46OSO",
     "Midjourney": "https://www.midjourney.com/",
     "Stable Diffusion": "https://stability.ai/",
     "DALL·E": "https://openai.com/index/dall-e-3/",
@@ -1333,6 +1333,28 @@ if (typeof document !== "undefined") {
     "Singify": "https://singify.fineshare.com/ja/"
   };
   const AI_LINK_NOTES = {"Muse Spark（余白）": "招待コード：I470J2（参加後48時間以内に設定で利用）", "Manus": "Cue招待コード：4NY6Y", "superbot.gg": "招待コード：S9G6-CXK5-R0TY-KGZB"};
+  function appendLinkedText(el, text) {
+    const parts = String(text || "").split(/(https?:\/\/[^\s）)]+)/g);
+    parts.forEach(part => {
+      if (/^https?:\/\//.test(part)) {
+        const a = document.createElement("a");
+        a.href = part; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = part; el.appendChild(a);
+      } else if (part) el.appendChild(document.createTextNode(part));
+    });
+  }
+  function renderBasicRoast(el, c) {
+    el.innerHTML = "";
+    const basicHead = document.createElement("h3");
+    basicHead.className = "basic-roast-head"; basicHead.textContent = "基本説明";
+    const basic = document.createElement("p");
+    basic.className = "basic-text"; appendLinkedText(basic, c.basicText || c.resultText || "");
+    const roastHead = document.createElement("h3");
+    roastHead.className = "basic-roast-head roast-head"; roastHead.textContent = "ドクダミロースト（おまけ）";
+    const roast = document.createElement("p");
+    roast.className = "roast-text"; appendLinkedText(roast, c.roastText || c.resultText || "");
+    el.append(basicHead, basic, roastHead, roast);
+  }
   function renderAiLinks(el, c) {
     if (!el || c.hidden || !AI_LINKS[c.name]) { if (el) el.hidden = true; return; }
     el.innerHTML = "";
@@ -1989,7 +2011,7 @@ if (typeof document !== "undefined") {
       $("#result-extra-image2").removeAttribute("src");
     }
 
-    $("#result-text").textContent = c.resultText;
+    renderBasicRoast($("#result-text"), c);
     $("#result-quote").textContent = c.catchphrase;
     $("#result-type").textContent = c.typeNote ? `推定類型：${cleanTypeNote(c.typeNote)}` : "";
     renderAiLinks($("#result-link"), c);
@@ -2159,7 +2181,7 @@ if (typeof document !== "undefined") {
     }
     $("#catalog-detail-oneline").textContent = c.hidden ? "診断で出会えたら分かる、秘密の枠。" : c.oneLine;
     $("#catalog-detail-quote").textContent = c.hidden ? "？？？" : c.catchphrase;
-    $("#catalog-detail-text").textContent = c.hidden ? "正体は診断結果で確かめてください。" : c.resultText;
+    if (c.hidden) { $("#catalog-detail-text").textContent = "正体は診断結果で確かめてください。"; } else { renderBasicRoast($("#catalog-detail-text"), c); }
     $("#catalog-detail-type").textContent = c.hidden ? "" : (c.typeNote ? `推定類型：${cleanTypeNote(c.typeNote)}` : "");
     renderAiLinks($("#catalog-detail-link"), c);
     $("#catalog-detail-doku").textContent = c.hidden ? "ドクダミ度：？？？" : ((c.dokudami === null || c.dokudami === undefined) ? "ドクダミ度：未測定" : `ドクダミ度：${c.dokudami}点（${dokudamiBand(c.dokudami)}）`);

@@ -1343,6 +1343,12 @@ main {
   color: #1f4156;
 }
 
+.basic-roast-head { margin: 14px 0 6px; font-size: 0.95rem; color: var(--cyan-bright); }
+.basic-roast-head:first-child { margin-top: 0; }
+.basic-text, .roast-text { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.roast-head { color: #7a5a12; }
+.roast-text { background: #fffaf0; border: 1px solid rgba(202, 138, 4, 0.25); border-radius: var(--radius-sm); padding: 12px 14px; }
+
 .result-type {
   margin: 0;
   font-size: 0.84rem;
