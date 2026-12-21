@@ -1319,7 +1319,7 @@ if (typeof document !== "undefined") {
     "MiniMax": "https://www.minimax.io/",
     "Google Assistant": "https://assistant.google.com/",
     "Tripo": "https://www.tripo3d.ai/",
-    "rinna": "https://rinna.co.jp/",
+    "rinna": "https://huggingface.co/rinna",
     "OpenCalm": "https://huggingface.co/cyberagent/open-calm-7b",
     "Phi-2": "https://huggingface.co/microsoft/phi-2",
     "BERT": "https://huggingface.co/cl-tohoku/bert-base-japanese-v2",
@@ -1330,7 +1330,7 @@ if (typeof document !== "undefined") {
     "ACE-Step": "https://github.com/ace-step/ACE-Step",
     "Irodori-TTS": "https://github.com/Aratako/Irodori-TTS",
     "Mureka": "https://www.mureka.ai/",
-    "Singify": "https://singify.ai/"
+    "Singify": "https://singify.fineshare.com/ja/"
   };
   const AI_LINK_NOTES = {"Muse Spark（余白）": "招待コード：I470J2（参加後48時間以内に設定で利用）", "Manus": "Cue招待コード：4NY6Y", "superbot.gg": "招待コード：S9G6-CXK5-R0TY-KGZB"};
   function renderAiLinks(el, c) {
