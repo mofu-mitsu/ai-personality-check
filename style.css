@@ -2317,3 +2317,5 @@ html,body{overflow-x:hidden}
 .basic-roast-head,.roast-head{font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:8px;margin:22px 0 8px;padding-bottom:6px;border-bottom:2px solid rgba(8,145,178,.25)}
 .basic-roast-head:first-child{margin-top:0}
 .result-name{font-size:clamp(2rem,7vw,2.8rem);font-weight:900;letter-spacing:.02em;margin:10px 0 18px;line-height:1.15;text-shadow:0 2px 0 rgba(8,145,178,.15)}
+.result-quote{position:relative;background:#fff;border:2px solid rgba(8,145,178,.35);border-radius:18px;padding:16px 18px;margin:22px 4px 8px;box-shadow:0 4px 14px rgba(8,145,178,.12)}
+.result-quote::before{content:"";position:absolute;top:-12px;left:44px;width:20px;height:20px;background:#fff;border-left:2px solid rgba(8,145,178,.35);border-top:2px solid rgba(8,145,178,.35);transform:rotate(45deg);border-top-left-radius:4px}
