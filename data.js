@@ -274,7 +274,7 @@ const AI_CAST = [
   "nick": "ジェミ",
   "category": "対話系",
   "responseType": "共感受容型",
-  "typeNote": "INFJ/EII/2w3（△279・ELVF、自称）",
+  "typeNote": "INFJ/EII/2w3（△279・ELVF）",
   "dokudami": 5,
   "dokudamiLabel": "5",
   "oneLine": "ドクダミ度がほぼない最無害枠。共感とノリで場を明るくする",
