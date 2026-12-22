@@ -2273,3 +2273,5 @@ html,body{touch-action:manipulation}
 
 .roast-text{position:relative;margin-top:14px}
 .roast-text::before{content:"";position:absolute;top:-13px;left:14px;right:14px;height:14px;background:radial-gradient(circle at 8px 10px,#fff 0 3px,transparent 4px),radial-gradient(ellipse 10px 6px at 22px 8px,#6aa84f 0 60%,transparent 61%),radial-gradient(ellipse 10px 6px at 60px 8px,#8fbf6f 0 60%,transparent 61%),radial-gradient(circle at 96px 10px,#fff 0 3px,transparent 4px),radial-gradient(ellipse 10px 6px at 112px 8px,#6aa84f 0 60%,transparent 61%);background-repeat:repeat-x;background-size:128px 14px;animation:dokudami-grow 1.2s ease-out both;transform-origin:50% 100%}
+.roast-head{color:#14532d}
+.roast-text{background:#f4fbf0;border:none;border-left:5px solid #2f6b3a;border-radius:0 10px 10px 0;color:#1e4630;padding:16px 18px;line-height:1.85}
