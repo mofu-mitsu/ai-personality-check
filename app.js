@@ -1277,7 +1277,7 @@ if (typeof document !== "undefined") {
     basic.className = "basic-text"; appendLinkedText(basic, c.basicText || c.resultText || "");
     const roastHead = document.createElement("h3");
     roastHead.className = "basic-roast-head roast-head";
-    roastHead.innerHTML = '<svg class="dokudami-sprout" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21v-8" stroke="#4a7c3a" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 13C12 9 9 6 4.5 6c0 4.5 3 7 7.5 7Z" fill="#6aa84f"/><path d="M12 11c0-4 3-7 7.5-7 0 4.5-3 7-7.5 7Z" fill="#8fbf6f"/><circle cx="12" cy="5" r="1.6" fill="#fff" stroke="#d9d9d9"/></svg>ドクダミロースト';
+    roastHead.innerHTML = '<svg class="dokudami-sprout" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 22v-7" stroke="#5b8a72" stroke-width="1.6" stroke-linecap="round" fill="none"/><ellipse cx="7" cy="12" rx="4.5" ry="2.2" fill="#fff" stroke="#d8e2d0"/><ellipse cx="17" cy="12" rx="4.5" ry="2.2" fill="#fff" stroke="#d8e2d0"/><ellipse cx="12" cy="14.5" rx="4.5" ry="2.2" fill="#fff" stroke="#d8e2d0"/><rect x="10.8" y="2" width="2.4" height="8" rx="1.2" fill="#f2d38a"/></svg>ドクダミロースト';
     const roast = document.createElement("p");
     roast.className = "roast-text"; appendLinkedText(roast, c.roastText || c.resultText || "");
     el.append(basicHead, basic, roastHead, roast);

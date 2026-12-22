@@ -2311,3 +2311,6 @@ html,body{overflow-x:hidden}
   .result-actions-primary > *,
   .result-actions-secondary > * { font-size: .74rem; }
 }
+
+.basic-head,.roast-head{font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:8px;margin:22px 0 8px;padding-bottom:6px;border-bottom:2px solid rgba(8,145,178,.25)}
+.roast-head{border-bottom-color:rgba(47,107,58,.35)}
