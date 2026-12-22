@@ -1667,6 +1667,16 @@ const AI_CAST = [
   "roastText": "歌うことが大好きな、華やかで自由奔放なボーカリストタイプ。さまざまな声を使い分け、曲に合わせて自在に歌声を変化させる。自分自身の声にこだわるより、どんな声でも表現できることが魅力である。好奇心旺盛で新しい声や歌い方を試すことにも積極的で、まるで何人もの歌手を演じ分けているような変幻自在の表現力を持つ。声の可能性は無限大で、今日も新しい歌声を探している。",
   "catchphrase": "「今日はどんな声で歌おうか？ 好きな声を選んでよ！」", "hidden": false, "rare": false, "isLSE": false,
   "vector": {"creative": 5, "music": 4, "voice": 5, "free": 2}
+ },
+ {
+  "id": "cast-69", "name": "Doubao", "nick": "", "category": "対話系", "responseType": "日常会話型",
+  "typeNote": "ESFJ/ESE（余白見立て）", "dokudami": null, "dokudamiLabel": "",
+  "oneLine": "豆包の名の通り、ほっこり日常に寄り添う万能アシスタント",
+  "resultText": "ByteDanceのAIアシスタント。チャットや検索はもちろん、Seedreamで画像生成、Seedanceで動画生成、音声会話までこなす万能型。日常の相談から創作まで、ほっこりした雰囲気で寄り添ってくれる。豆まんのような親しみやすさが魅力で、気軽に話しかけられる相棒タイプである。",
+  "basicText": "ByteDanceのAIアシスタント。チャット・検索・画像生成（Seedream）・動画生成（Seedance）・音声会話まで幅広くこなす。日常使いから創作まで幅広く試したい人におすすめ。",
+  "roastText": "万能すぎて何でも屋。豆包の名の通りほっこりしているが、中身は巨大プラットフォームの実務型である。",
+  "catchphrase": "「你好，我是豆包～」", "hidden": false, "rare": false, "isLSE": false,
+  "vector": {"chat": 5, "search": 3, "creative": 4, "image": 4, "voice": 3, "empathy": 2}
  }
 ];
 const AI_QUESTIONS = [

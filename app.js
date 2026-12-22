@@ -1178,88 +1178,12 @@ if (typeof document !== "undefined") {
     "Irodori-TTS": "images/irodori-tts.png",
     "Mureka": "images/mureka.svg",
     "Singify": "images/singify.svg",
+    "Doubao": "images/doubao.png",
     "SaayaAI": "images/saayaai.svg"
   };
 
-  // キャラ画像は全て480x600だが、透明余白の割合が枠ごとに大きく違う
-  // （キャラ占有高さ 約29%〜96%）。そのままobject-fit:containで出すと
-  // ChatGPT・Claude等が小さく下寄りに表示されるため、アルファ境界の
-  // 実測から「キャラの高さが表示枠の96%になる拡大率」を枠ごとに持つ。
-  // 画像を差し替えたら、この表も実測し直すこと（2026-12-21実測）。
-  const CAST_IMAGE_SCALES = {
-    "ChatGPT": 1.0,
-    "Claude": 1.0,
-    "Pi": 1.0,
-    "Rakuten AI": 1.0,
-    "Genspark": 1.0,
-    "Microsoft Copilot": 1.0,
-    "ElevenMusic": 1.0,
-    "Treblo": 1.143,
-    "ドクダミ支援員（人間）": 1.0,
-    "田中誠司（人間）": 1.0,
-    "GitHub Copilot": 1.0,
-    "Vibe": 1.0,
-    "SynClub": 1.0,
-    "Sakana Chat": 1.099,
-    "Fish Audio": 1.0,
-    "Grok": 1.0,
-    "Gemini": 1.0,
-    "Suno": 1.0,
-    "Sauna": 1.055,
-    "Pickle（ピクル）": 1.252,
-    "Manus": 1.087,
-    "Muse Spark（余白）": 1.218,
-    "GPT nano（LINE）": 1.087,
-    "DeepSeek": 1.0,
-    "Agent i": 1.0,
-    "DALL·E": 1.0,
-    "Stable Diffusion": 1.0,
-    "Nano Banana": 1.0,
-    "Aurora": 1.005,
-    "Perplexity": 1.0,
-    "Udio": 1.005,
-    "SkyWork": 1.176,
-    "FLUX": 1.0,
-    "Siri": 1.0,
-    "Dola": 1.236,
-    "Llama": 1.043,
-    "Qwen": 1.0,
-    "Notion AI": 1.0,
-    "CHARLIE": 1.223,
-    "Eney": 1.286,
-    "Cursor": 1.0,
-    "Devin": 1.121,
-    "Qoder": 1.014,
-    "Replit AI": 1.294,
-    "Amazon Rufus": 1.005,
-    "Simeji AI": 1.112,
-    "MiniMax": 1.077,
-    "Midjourney": 1.063,
-    "superbot.gg": 1.252,
-    "Monday": 1.252,
-    "Google Assistant": 1.087,
-    "Tripo": 1.045,
-    "rinna": 1.346,
-    "OpenCalm": 1.21,
-    "Phi-2": 1.266,
-    "BERT": 1.0,
-    "Felo": 1.0,
-    "Kimi K2.6": 1.166,
-    "Spotwrite-1": 1.03,
-    "AIのべりすと": 1.0,
-    "AI作文くん": 1.0,
-    "PixAI": 1.099,
-    "Hermes": 1.123,
-    "ACE-Step": 1.205,
-    "Irodori-TTS": 1.005,
-    "Mureka": 1.0,
-    "Singify": 1.0,
-    "SaayaAI": 1.0
-  };
-  function applyCastImageScale(img, name) {
-    const scale = CAST_IMAGE_SCALES[name] || 1;
-    img.style.transform = scale === 1 ? "" : `scale(${scale})`;
-  }
+  // キャラ画像は全68枠とも480x600・キャラ高さ約96%・下端揃えに正規化済み
+  // （2026-12-21。透明余白トリミング+占有率統一。差し替え時は同じ規格で作ること）
 
   function categoryLabel(c) {
     return [c.category, c.responseType].filter(Boolean).join(" ／ ");
@@ -1330,7 +1254,8 @@ if (typeof document !== "undefined") {
     "ACE-Step": "https://github.com/ace-step/ACE-Step",
     "Irodori-TTS": "https://github.com/Aratako/Irodori-TTS",
     "Mureka": "https://www.mureka.ai/",
-    "Singify": "https://singify.fineshare.com/ja/"
+    "Singify": "https://singify.fineshare.com/ja/",
+    "Doubao": "https://www.doubao.com/"
   };
   const AI_LINK_NOTES = {"Muse Spark（余白）": "招待コード：I470J2（参加後48時間以内に設定で利用）", "Manus": "Cue招待コード：4NY6Y", "superbot.gg": "招待コード：S9G6-CXK5-R0TY-KGZB"};
   function appendLinkedText(el, text) {
@@ -1969,7 +1894,6 @@ if (typeof document !== "undefined") {
     const img = $("#result-image");
     if (CAST_IMAGES[c.name]) {
       img.src = CAST_IMAGES[c.name];
-      applyCastImageScale(img, c.name);
       img.alt = `${displayName(c)}の擬人化イラスト`;
       img.hidden = false;
     } else {
@@ -2171,7 +2095,6 @@ if (typeof document !== "undefined") {
     const img = $("#catalog-detail-image");
     if (!c.hidden && CAST_IMAGES[c.name]) {
       img.src = CAST_IMAGES[c.name];
-      applyCastImageScale(img, c.name);
       img.alt = `${displayName(c)}の擬人化イラスト`;
       img.hidden = false;
     } else {
@@ -2223,7 +2146,6 @@ if (typeof document !== "undefined") {
         img.alt = `${displayName(c)}`;
         img.loading = "lazy";
         img.referrerPolicy = "no-referrer";
-        applyCastImageScale(img, c.name);
         thumb.appendChild(img);
         btn.appendChild(thumb);
       }
