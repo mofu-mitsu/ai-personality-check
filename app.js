@@ -1195,7 +1195,7 @@ if (typeof document !== "undefined") {
     "Irodori-TTS": "images/irodori-tts.png",
     "Mureka": "images/mureka.png",
     "Singify": "images/singify.png",
-    "Doubao": "images/doubao.png", "Tuya": "images/tuya.png",
+    "Doubao": "images/doubao.png", "Tuya": "images/tuya.png", "Runway": "images/runway.png",
     "Unrestricted": "images/unrestricted.png",
     "SaayaAI": "images/saayaai.svg"
   };
