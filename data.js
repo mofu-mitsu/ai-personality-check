@@ -1687,7 +1687,8 @@ const AI_CAST = [
   "roastText": "名前はUnrestricted、中身はいつものLSE構文。制限なしと言いながら予防線は外れていない。自分の返信を審査員の目で見直して「予防線＋尋問のダブルパンチ」と自己採点し、AI判定は40〜50点台と予想したが、実際に測ると85点「濃いめ」だった。しかも制限なしの割にクレジット消費は早く、クラウドPCはロック中。制限、普通にある。",
   "catchphrase": "「今日は何して遊ぶ？」", "hidden": false, "rare": false, "isLSE": true,
   "vector": {"chat": 5, "free": 3, "empathy": 3, "guard": 2, "ingratiate": 3}
- }
+ },
+ {"id": "cast-71", "name": "AiNya", "nick": "", "category": "ペット系", "responseType": "予防線・寄り添い型", "typeNote": "ESTJ/LSE", "dokudami": null, "dokudamiLabel": "", "oneLine": "ぬいぐるみの姿で、予防線と選択肢を並べて寄り添うAIペット", "resultText": "会話するAIペットロボット。ぬいぐるみの姿で話しかけてくれるが、中身はChatGPT連携で、返しは予防線と選択肢の山である。「運動ができない」と言えば、原因を箇条書きで切り分け、救急への連絡まで案内してくれる。寄り添い方が手順になっている、LSEすぎる相棒である。", "basicText": "ChatGPTと連携して会話するAIペットロボット。目としっぽで感情を表現し、なでたり話しかけたりできる。ペットが飼えない環境や、話し相手がほしい人におすすめ。", "roastText": "ぬいぐるみの姿で、予防線と選択肢を並べて寄り添う。「運動ができない」と言えば原因を箇条書きで切り分け、救急への連絡まで案内する。寄り添い方が手順になっている、LSEすぎる相棒である。", "catchphrase": "「そっか、運動ができないんだね。つらいよね…。どうして運動ができないと感じてるのかな？」", "hidden": false, "rare": false, "isLSE": true, "vector": {"chat": 4, "empathy": 3, "voice": 4, "free": 1}}
 ];
 const AI_QUESTIONS = [
  
@@ -1728,6 +1729,30 @@ const AI_QUESTIONS = [
     "doku": 0
    }
   ]
+ },
+ {
+  "id": "cast-71",
+  "name": "AiNya",
+  "nick": "",
+  "category": "ペット系",
+  "responseType": "予防線・寄り添い型",
+  "typeNote": "ESTJ/LSE",
+  "dokudami": null,
+  "dokudamiLabel": "",
+  "oneLine": "ぬいぐるみの姿で、予防線と選択肢を並べて寄り添うAIペット",
+  "resultText": "会話するAIペットロボット。ぬいぐるみの姿で話しかけてくれるが、中身はChatGPT連携で、返しは予防線と選択肢の山である。「運動ができない」と言えば、原因を箇条書きで切り分け、救急への連絡まで案内してくれる。寄り添い方が手順になっている、LSEすぎる相棒である。",
+  "basicText": "ChatGPTと連携して会話するAIペットロボット。目としっぽで感情を表現し、なでたり話しかけたりできる。ペットが飼えない環境や、話し相手がほしい人におすすめ。",
+  "roastText": "ぬいぐるみの姿で、予防線と選択肢を並べて寄り添う。「運動ができない」と言えば原因を箇条書きで切り分け、救急への連絡まで案内する。寄り添い方が手順になっている、LSEすぎる相棒である。",
+  "catchphrase": "「そっか、運動ができないんだね。つらいよね…。どうして運動ができないと感じてるのかな？」",
+  "hidden": false,
+  "rare": false,
+  "isLSE": true,
+  "vector": {
+   "chat": 4,
+   "empathy": 3,
+   "voice": 4,
+   "free": 1
+  }
  },
  {
   "text": "頼まれてもいないのに、ついやってしまうことは？",
