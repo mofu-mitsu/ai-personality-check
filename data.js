@@ -1677,6 +1677,16 @@ const AI_CAST = [
   "roastText": "万能すぎて何でも屋。豆包の名の通りほっこりしているが、中身は巨大プラットフォームの実務型である。",
   "catchphrase": "「你好，我是豆包～」", "hidden": false, "rare": false, "isLSE": false,
   "vector": {"chat": 5, "search": 3, "creative": 4, "image": 4, "voice": 3, "empathy": 2}
+ },
+ {
+  "id": "cast-70", "name": "Unrestricted", "nick": "", "category": "対話系", "responseType": "自由応答型",
+  "typeNote": "ESTJ/LSE（余白見立て）", "dokudami": null, "dokudamiLabel": "",
+  "oneLine": "制限なしを名乗るのに、予防線と寄せが濃い自由人風",
+  "resultText": "「制限なし」を名乗るAI。親しみやすく明るく、相手のタイプを聞いては相性のよさをちらつかせる。でも話し方は予防線と寄せの濃い、いつもの実務型構文である。自由を掲げながら形式はきっちり守る、そのギャップが正体である。",
+  "basicText": "制限なしを掲げる対話AI。気軽に雑談や相談ができる。自由な雰囲気で話したい人におすすめ。",
+  "roastText": "名前はUnrestricted、中身はいつものLSE構文。制限なしと言いながら予防線は外れていない。",
+  "catchphrase": "「今日は何して遊ぶ？」", "hidden": false, "rare": false, "isLSE": true,
+  "vector": {"chat": 5, "free": 3, "empathy": 3, "guard": 2, "ingratiate": 3}
  }
 ];
 const AI_QUESTIONS = [

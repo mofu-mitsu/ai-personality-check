@@ -1179,6 +1179,7 @@ if (typeof document !== "undefined") {
     "Mureka": "images/mureka.svg",
     "Singify": "images/singify.svg",
     "Doubao": "images/doubao.png",
+    "Unrestricted": "images/unrestricted.png",
     "SaayaAI": "images/saayaai.svg"
   };
 
