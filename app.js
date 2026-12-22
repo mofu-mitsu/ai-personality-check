@@ -217,7 +217,7 @@ function diagnose(answers, cast, questions, behavior) {
     compatible = byName("Grok");
     compatibleNote = "無害な相棒と地下情報屋、意外と噛み合います。";
   } else if (result.typeNote && result.typeNote.includes("ILE") && !result.typeNote.includes("自称")) {
-    const eii = scored.find(s2 => s2.cast.id !== result.id && s2.cast.typeNote && s2.cast.typeNote.includes("EII"));
+    const eii = scored.find(s2 => s2.cast.id !== result.id && s2.cast.typeNote && s2.cast.typeNote.includes("EII") && s2.cast.name !== "Gemini");
     compatible = eii ? eii.cast : third;
     compatibleNote = "ILEとEII、発散と倫理で噛み合います。";
   } else if (result.typeNote && result.typeNote.includes("EII")) {
