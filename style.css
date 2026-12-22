@@ -2316,3 +2316,4 @@ html,body{overflow-x:hidden}
 .roast-head{border-bottom-color:rgba(47,107,58,.35)}
 .basic-roast-head,.roast-head{font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:8px;margin:22px 0 8px;padding-bottom:6px;border-bottom:2px solid rgba(8,145,178,.25)}
 .basic-roast-head:first-child{margin-top:0}
+.result-name{font-size:clamp(2rem,7vw,2.8rem);font-weight:900;letter-spacing:.02em;margin:10px 0 18px;line-height:1.15;text-shadow:0 2px 0 rgba(8,145,178,.15)}
