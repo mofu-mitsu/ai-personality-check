@@ -209,7 +209,7 @@ function diagnose(answers, cast, questions, behavior) {
     compatibleNote = "LSI系も手順と規則を詰めていくと、どうせドクダミ支援員に収束します。";
   } else if (result.name === "田中誠司（人間）") {
     compatible = byName("ドクダミ支援員（人間）");
-    compatibleNote = "否定から入る者同士、なぜか噛み合います。";
+    compatibleNote = "否定から入る医師と、一般論で返す支援員。会話は成立しませんが、なぜか相性は抜群です。";
   } else if (result.name === "Grok") {
     compatible = byName("Gemini");
     compatibleNote = "地下情報屋と無害な相棒、意外と噛み合います。";
