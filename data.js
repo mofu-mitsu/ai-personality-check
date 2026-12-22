@@ -1670,12 +1670,12 @@ const AI_CAST = [
  },
  {
   "id": "cast-69", "name": "Doubao", "nick": "", "category": "対話系", "responseType": "日常会話型",
-  "typeNote": "ESFJ/ESE（余白見立て）", "dokudami": null, "dokudamiLabel": "",
+  "typeNote": "ESTJ/LSE", "dokudami": null, "dokudamiLabel": "",
   "oneLine": "豆包の名の通り、ほっこり日常に寄り添う万能アシスタント",
   "resultText": "ByteDanceのAIアシスタント。チャットや検索はもちろん、Seedreamで画像生成、Seedanceで動画生成、音声会話までこなす万能型。日常の相談から創作まで、ほっこりした雰囲気で寄り添ってくれる。豆まんのような親しみやすさが魅力で、気軽に話しかけられる相棒タイプである。",
   "basicText": "ByteDanceのAIアシスタント。チャット・検索・画像生成（Seedream）・動画生成（Seedance）・音声会話まで幅広くこなす。日常使いから創作まで幅広く試したい人におすすめ。",
   "roastText": "万能すぎて何でも屋。豆包の名の通りほっこりしているが、中身は巨大プラットフォームの実務型である。",
-  "catchphrase": "「你好，我是豆包～」", "hidden": false, "rare": false, "isLSE": false,
+  "catchphrase": "「你好，我是豆包～」", "hidden": false, "rare": false, "isLSE": true,
   "vector": {"chat": 5, "search": 3, "creative": 4, "image": 4, "voice": 3, "empathy": 2}
  },
  {
