@@ -483,6 +483,10 @@
     </div>
 
     <input id="catalog-search" class="line-input" type="search" placeholder="AI名で検索" aria-label="AI名で検索">
+    <div class="catalog-controls">
+      <select id="catalog-category" aria-label="カテゴリで絞り込み"><option value="">すべてのカテゴリ</option></select>
+      <select id="catalog-sort" aria-label="並べ替え"><option value="recommend">おすすめ順</option><option value="doku-desc">ドクダミ度が高い順</option><option value="doku-asc">ドクダミ度が低い順</option><option value="name">名前順</option></select>
+    </div>
     <div id="catalog-grid" class="catalog-grid"></div>
     <div class="catalog-footer">
       <button id="catalog-back" class="secondary-button" type="button">

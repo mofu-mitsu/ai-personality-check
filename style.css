@@ -2258,3 +2258,15 @@ html,body{touch-action:manipulation}
 .roast-head{display:flex;align-items:center;gap:6px}
 .dokudami-sprout{transform-origin:50% 100%;animation:dokudami-grow 1.2s ease-out both}
 @keyframes dokudami-grow{from{transform:scaleY(0) rotate(-8deg);opacity:0}to{transform:scaleY(1) rotate(0);opacity:1}}
+
+/* 図鑑サイバー感・ラベル・並べ替え */
+#screen-catalog{background-image:linear-gradient(rgba(8,145,178,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(8,145,178,.06) 1px,transparent 1px);background-size:28px 28px}
+.catalog-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.catalog-controls select{flex:1;min-width:150px;padding:10px;border:1px solid rgba(8,145,178,.35);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.catalog-card{border-top:3px solid var(--card-accent,#22d3ee)}
+.catalog-card:hover,.catalog-card:focus-visible{box-shadow:0 10px 24px color-mix(in srgb,var(--card-accent,#22d3ee) 35%,transparent)}
+.catalog-name{font-size:1.05rem}
+.catalog-labels{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.catalog-label{font-size:.68rem;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#075985}
+.doku-badge{background:#f1f5f9;color:#475569}.doku-high{background:#dcfce7;color:#166534;font-weight:700}.doku-mid{background:#fef9c3;color:#854d0e}.doku-low{background:#e0f2fe;color:#075985}
+.basic-roast-head{font-weight:800;letter-spacing:.02em;margin:16px 0 6px}

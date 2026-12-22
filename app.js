@@ -2135,7 +2135,15 @@ if (typeof document !== "undefined") {
     $("#catalog-count").textContent = AI_CAST.length;
     const grid = $("#catalog-grid");
     grid.innerHTML = "";
-    [...AI_CAST].sort(catalogSort).filter(c => { const q = ($("#catalog-search")?.value || "").trim().toLowerCase(); return !q || (!c.hidden && (displayName(c).toLowerCase().includes(q) || c.oneLine.toLowerCase().includes(q))); }).forEach(c => {
+    const catSel = $("#catalog-category");
+    if (catSel && catSel.options.length <= 1) [...new Set(AI_CAST.filter(c=>!c.hidden).map(c=>c.category).filter(Boolean))].forEach(cat=>{const o=document.createElement("option");o.value=cat;o.textContent=cat;catSel.appendChild(o);});
+    let list = [...AI_CAST].filter(c => { const q = ($("#catalog-search")?.value || "").trim().toLowerCase(); const cat = catSel?.value || ""; return (!cat || (!c.hidden && c.category===cat)) && (!q || (!c.hidden && (displayName(c).toLowerCase().includes(q) || c.oneLine.toLowerCase().includes(q)))); });
+    const sortMode = $("#catalog-sort")?.value || "recommend";
+    if (sortMode==="doku-desc") list.sort((a,b)=>(b.dokudami??-1)-(a.dokudami??-1));
+    else if (sortMode==="doku-asc") list.sort((a,b)=>(a.dokudami??999)-(b.dokudami??999));
+    else if (sortMode==="name") list.sort((a,b)=>displayName(a).localeCompare(displayName(b),"ja"));
+    else list.sort(catalogSort);
+    list.forEach((c,idx) => {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "catalog-card";
       if (c.hidden) {
@@ -2153,7 +2161,15 @@ if (typeof document !== "undefined") {
       }
       const name = document.createElement("span"); name.className = "catalog-name"; name.textContent = c.hidden ? "？？？" : displayName(c);
       const sub = document.createElement("span"); sub.className = "catalog-sub"; sub.textContent = c.hidden ? "隠し枠" : c.oneLine;
+      btn.style.setProperty("--card-accent", `hsl(${(idx*47)%360} 70% 55%)`);
       btn.append(name, sub);
+      if (!c.hidden) {
+        const labels=document.createElement("span"); labels.className="catalog-labels";
+        [c.category,c.responseType].filter(Boolean).forEach(t=>{const l=document.createElement("span");l.className="catalog-label";l.textContent=t;labels.appendChild(l);});
+        const d=document.createElement("span"); d.className="catalog-label doku-badge"+(c.dokudami==null?"":c.dokudami>=70?" doku-high":c.dokudami>=40?" doku-mid":" doku-low");
+        d.textContent=c.dokudami==null?"ドクダミ度 未測定":`ドクダミ度 ${c.dokudami}`; labels.appendChild(d);
+        btn.appendChild(labels);
+      }
       btn.addEventListener("click", () => renderCatalogDetail(c));
       grid.appendChild(btn);
     });
@@ -2165,6 +2181,8 @@ if (typeof document !== "undefined") {
     show("catalog");
   }
   $("#catalog-search").addEventListener("input", renderCatalog);
+  $("#catalog-category")?.addEventListener("change", renderCatalog);
+  $("#catalog-sort")?.addEventListener("change", renderCatalog);
   $("#catalog-button-start").addEventListener("click", () => { playSfx("click"); openCatalog("start"); });
   $("#catalog-button-result").addEventListener("click", () => { playSfx("click"); openCatalog("result"); });
   $("#catalog-back").addEventListener("click", () => { playSfx("click"); show(catalogReturn); });
