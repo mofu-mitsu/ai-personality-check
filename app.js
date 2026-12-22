@@ -1297,8 +1297,6 @@ if (typeof document !== "undefined") {
   const AFFILIATE_ITEMS = [
     { title: "おすすめ♡ あなたの推定類型の香り、16タイプ別MBTI香水", href: "https://hb.afl.rakuten.co.jp/ichiba/56c1fefb.14a86007.56c1fefc.48cd5628/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fapm24%2Fpinkof_mbti%2F&link_type=text", img: "https://image.rakuten.co.jp/apm24/cabinet/pinkof/mbti_perfume/mbti_th3.jpg?_ex=240x240", alt: "16タイプ別MBTI香水 PINK OF MBTI パフューム" },
     { title: "AIグラス Meta Adventurer クラシックブラック", href: "https://hb.afl.rakuten.co.jp/ichiba/56c1fefb.14a86007.56c1fefc.48cd5628/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F0815820028932%2F&link_type=text", img: "https://image.rakuten.co.jp/biccamera/cabinet/product/18849/00000015435269_a01.jpg?_ex=240x240", alt: "Meta Adventurer AIグラス" },
-    { title: "話せる・動く AIおしゃべり猫（ChatGPT搭載）", href: "https://hb.afl.rakuten.co.jp/ichiba/56c1fefb.14a86007.56c1fefc.48cd5628/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fstarfield01%2Fstar-xlmnbbi-018%2F&link_type=text", img: "", alt: "" },
-    { title: "AI音声アシスタント搭載スマートウォッチ 1.91インチ大画面", href: "https://hb.afl.rakuten.co.jp/ichiba/56c1fefb.14a86007.56c1fefc.48cd5628/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fseikatsuouenshop%2Fabc-0df7qtp6b%2F&link_type=text", img: "", alt: "" }
   ];
   function renderAffiliate() {
     const el = $("#result-affiliate");
