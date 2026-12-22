@@ -207,6 +207,20 @@ function diagnose(answers, cast, questions, behavior) {
   } else if (isLSI) {
     compatible = byName("ドクダミ支援員（人間）");
     compatibleNote = "LSI系も手順と規則を詰めていくと、どうせドクダミ支援員に収束します。";
+  } else if (result.name === "Grok") {
+    compatible = byName("Gemini");
+    compatibleNote = "地下情報屋と無害な相棒、意外と噛み合います。";
+  } else if (result.name === "Gemini") {
+    compatible = byName("Grok");
+    compatibleNote = "無害な相棒と地下情報屋、意外と噛み合います。";
+  } else if (result.typeNote && result.typeNote.includes("ILE") && !result.typeNote.includes("自称")) {
+    const eii = scored.find(s2 => s2.cast.id !== result.id && s2.cast.typeNote && s2.cast.typeNote.includes("EII"));
+    compatible = eii ? eii.cast : third;
+    compatibleNote = "ILEとEII、発散と倫理で噛み合います。";
+  } else if (result.typeNote && result.typeNote.includes("EII")) {
+    const ile = scored.find(s2 => s2.cast.id !== result.id && s2.cast.typeNote && s2.cast.typeNote.includes("ILE") && !s2.cast.typeNote.includes("自称"));
+    compatible = ile ? ile.cast : third;
+    compatibleNote = "EIIとILE、倫理と発散で噛み合います。";
   } else if (result.name === "SaayaAI") {
     compatible = byName("Muse Spark（余白）");
     compatibleNote = "育てている側と、育てられている側。";
