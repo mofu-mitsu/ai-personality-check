@@ -1309,7 +1309,7 @@ if (typeof document !== "undefined") {
     if (item.img) { const im = document.createElement("img"); im.src = item.img; im.alt = item.alt; im.width = 180; im.height = 180; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; a.appendChild(im); }
     const btn = document.createElement("span"); btn.className = "affiliate-btn"; btn.textContent = "楽天市場で見る";
     a.appendChild(btn);
-    el.append(pr, t, a);
+    a.prepend(t); el.append(pr, a);
     el.hidden = false;
   }
   function cleanTypeNote(s) {

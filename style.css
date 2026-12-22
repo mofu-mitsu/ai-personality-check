@@ -2280,3 +2280,6 @@ html,body{touch-action:manipulation}
 .result-workshop-link a{display:inline-flex;align-items:center;padding:10px 18px;border:1px solid rgba(8,145,178,.4);border-radius:999px;background:#f0fbff;color:#0369a1;font-weight:700;text-decoration:none}
 .result-affiliate{padding:12px}
 .affiliate-link img{width:140px;height:140px}
+
+.affiliate-title{color:#831843;text-decoration:none}
+.result-affiliate a{color:inherit}
