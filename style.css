@@ -1315,7 +1315,6 @@ main {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transform-origin: center bottom;
   border-radius: 6px;
 }
 .result-image[hidden] { display: none; }
@@ -1791,8 +1790,8 @@ main {
   box-shadow: 0 10px 22px rgba(6, 182, 212, 0.16);
 }
 
-/* 全枠で表示高さを固定し、透明余白の差は app.js の
-   CAST_IMAGE_SCALES（下端中心の拡大）で吸収する */
+/* 全枠で表示高さを固定。画像自体が480x600・キャラ高さ約96%・
+   下端揃えに正規化済みのため、枠ごとの拡大補正は不要 */
 .catalog-thumb {
   display: block;
   width: 100%;
@@ -1808,7 +1807,6 @@ main {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transform-origin: center bottom;
 }
 
 .catalog-question {
@@ -2256,3 +2254,7 @@ html,body{touch-action:manipulation}
 .affiliate-link{display:inline-flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none}
 .affiliate-link img{width:180px;height:180px;object-fit:cover;border-radius:10px}
 .affiliate-btn{display:inline-block;padding:8px 18px;border-radius:999px;background:#bf0000;color:#fff;font-weight:700;font-size:.9em}
+
+.roast-head{display:flex;align-items:center;gap:6px}
+.dokudami-sprout{transform-origin:50% 100%;animation:dokudami-grow 1.2s ease-out both}
+@keyframes dokudami-grow{from{transform:scaleY(0) rotate(-8deg);opacity:0}to{transform:scaleY(1) rotate(0);opacity:1}}
