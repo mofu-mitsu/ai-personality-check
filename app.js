@@ -1273,7 +1273,7 @@ if (typeof document !== "undefined") {
     "Irodori-TTS": "https://github.com/Aratako/Irodori-TTS",
     "Mureka": "https://www.mureka.ai/",
     "Singify": "https://singify.fineshare.com/ja/",
-    "Doubao": "https://www.doubao.com/", "Unrestricted": "https://unrestricted.gg/invite/1PC5-E7FC-KG54-NQ6J", "Tuya": "https://www.tuya.ai"
+    "Doubao": "https://www.doubao.com/", "Unrestricted": "https://unrestricted.gg/invite/1PC5-E7FC-KG54-NQ6J", "Tuya": "https://www.tuya.ai", "Runway": "https://runwayml.com"
   };
   const AI_LINK_NOTES = {"Muse Spark（余白）": "招待コード：I470J2（参加後48時間以内に設定で利用）", "Manus": "Cue招待コード：4NY6Y", "superbot": "招待コード：S9G6-CXK5-R0TY-KGZB", "Unrestricted": "招待コード：1PC5-E7FC-KG54-NQ6J（双方に5,000クレジット）"};
   function appendLinkedText(el, text) {
