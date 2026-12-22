@@ -1318,7 +1318,7 @@ const AI_CAST = [
  },
  {
   "id": "cast-53",
-  "name": "superbot.gg",
+  "name": "superbot",
   "nick": "ググ",
   "category": "実行型エージェント",
   "responseType": "予防線・弁明型",

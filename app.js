@@ -1159,7 +1159,7 @@ if (typeof document !== "undefined") {
     "Simeji AI": "images/simeji-ai.png",
     "MiniMax": "images/minimax.png",
     "Midjourney": "images/midjourney.png",
-    "superbot.gg": "images/superbot-gg.png",
+    "superbot": "images/superbot-gg.png",
     "Monday": "images/monday.png",
     "Google Assistant": "images/google-assistant.png",
     "Tripo": "images/tripo.png",
@@ -1240,7 +1240,7 @@ if (typeof document !== "undefined") {
     "Simeji AI": "https://simeji.me/",
     "Pickle（ピクル）": "https://pickle.com/i/DVQ9Z5YGKP8L",
     "SaayaAI": "https://mofu-mitsu.github.io/SaayaAI/",
-    "superbot.gg": "https://superbot.gg/invite/S9G6-CXK5-R0TY-KGZB",
+    "superbot": "https://superbot.gg/invite/S9G6-CXK5-R0TY-KGZB",
     "MiniMax": "https://www.minimax.io/",
     "Google Assistant": "https://assistant.google.com/",
     "Tripo": "https://www.tripo3d.ai/",
@@ -1256,9 +1256,9 @@ if (typeof document !== "undefined") {
     "Irodori-TTS": "https://github.com/Aratako/Irodori-TTS",
     "Mureka": "https://www.mureka.ai/",
     "Singify": "https://singify.fineshare.com/ja/",
-    "Doubao": "https://www.doubao.com/"
+    "Doubao": "https://www.doubao.com/", "Unrestricted": "https://unrestricted.gg/invite/1PC5-E7FC-KG54-NQ6J"
   };
-  const AI_LINK_NOTES = {"Muse Spark（余白）": "招待コード：I470J2（参加後48時間以内に設定で利用）", "Manus": "Cue招待コード：4NY6Y", "superbot.gg": "招待コード：S9G6-CXK5-R0TY-KGZB"};
+  const AI_LINK_NOTES = {"Muse Spark（余白）": "招待コード：I470J2（参加後48時間以内に設定で利用）", "Manus": "Cue招待コード：4NY6Y", "superbot": "招待コード：S9G6-CXK5-R0TY-KGZB", "Unrestricted": "招待コード：1PC5-E7FC-KG54-NQ6J（双方に5,000クレジット）"};
   function appendLinkedText(el, text) {
     const parts = String(text || "").split(/(https?:\/\/[^\s）)]+)/g);
     parts.forEach(part => {
