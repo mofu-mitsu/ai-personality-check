@@ -280,7 +280,7 @@ if (typeof document !== "undefined") {
     return sfxCtx;
   }
 
-  function tone(ctx, freq, endFreq, dur, type = "sine", vol = 0.08, delay = 0) {
+  function tone(ctx, freq, endFreq, dur, type = "sine", vol = 0.08, delay = 0) { vol = Math.min(0.28, vol * 2.6);
     const now = ctx.currentTime + delay;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
