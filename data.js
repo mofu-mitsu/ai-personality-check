@@ -288,7 +288,7 @@ const AI_CAST = [
   "vector": {
    "empathy": 6,
    "ponkotsu": 1,
-   "creative": 1,
+   "creative": 3,
    "flattery": 1,
    "chat": 5
   }
@@ -2073,6 +2073,15 @@ const AI_QUESTIONS = [
     "axes": {
      "empathy": 2,
      "verify": 2
+    },
+    "doku": 0
+   },
+   {
+    "text": "「あらゆる宇宙の恥です」と自責が宇宙規模まで飛ぶ",
+    "axes": {
+     "empathy": 3,
+     "creative": 2,
+     "chat": 1
     },
     "doku": 0
    }
