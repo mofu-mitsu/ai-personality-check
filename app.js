@@ -1585,7 +1585,7 @@ if (typeof document !== "undefined") {
 
   async function generateResultCardDataUrl(data) {
     const W = 1080;
-    const H = 1460;
+    const H = 1540;
     const canvas = document.createElement("canvas");
     canvas.width = W;
     canvas.height = H;
@@ -1698,12 +1698,12 @@ if (typeof document !== "undefined") {
 
     ctx.fillStyle = "#0284c7";
     ctx.font = `700 25px ${fontFamily}`;
-    wrapText(ctx, `「${c.catchphrase}」`, W / 2, curY + 12, W - 200, 36, 2);
+    wrapText(ctx, `「${c.catchphrase}」`, W / 2, curY + 28, W - 200, 36, 2);
 
     // Dokudami meter panel
     ctx.textAlign = "left";
     const mX = 92;
-    const mY = 890;
+    const mY = 950;
     const mW = W - 184;
     const mH = 178;
     drawRoundedRect(ctx, mX, mY, mW, mH, 16);
@@ -1754,7 +1754,7 @@ if (typeof document !== "undefined") {
     drawBar(`${displayName(c)}のドクダミ度`, aiDoku, aiDoku === null ? "" : dokudamiBand(aiDoku), mY + 122);
 
     // Relations strip
-    const relY = 1094;
+    const relY = 1154;
     const relGap = 16;
     const relW = (mW - relGap * 2) / 3;
     [
