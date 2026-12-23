@@ -1584,7 +1584,7 @@ if (typeof document !== "undefined") {
 
   async function generateResultCardDataUrl(data) {
     const W = 1080;
-    const H = 1350;
+    const H = 1460;
     const canvas = document.createElement("canvas");
     canvas.width = W;
     canvas.height = H;
@@ -1779,14 +1779,26 @@ if (typeof document !== "undefined") {
     });
 
     if (typeof behavior !== "undefined" && behavior && behavior.fileName) {
-      ctx.textAlign = "center"; ctx.fillStyle = "#5c7f94"; ctx.font = `600 22px ${fontFamily}`;
-      ctx.fillText(`最後に付けたファイル名：${behavior.fileName}.xlsx`, W / 2, H - 124);
+      const fY = relY + 132;
+      drawRoundedRect(ctx, mX, fY, mW, 84, 12);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(8, 145, 178, 0.24)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0891b2";
+      ctx.font = `700 18px ${fontFamily}`;
+      ctx.fillText("最後に付けたファイル名", mX + 28, fY + 34);
+      ctx.fillStyle = "#0b2436";
+      ctx.font = `800 26px ${fontFamily}`;
+      ctx.fillText(`${behavior.fileName}.xlsx`, mX + 28, fY + 68, mW - 56);
     }
     // Footer
     ctx.textAlign = "center";
     ctx.fillStyle = "#5c7f94";
     ctx.font = `600 22px ${fontFamily}`;
-    ctx.fillText("もふみつ工房 · #AI性格診断", W / 2, H - 84);
+    ctx.fillText("もふみつ工房 · #AI性格診断", W / 2, H - 72);
 
     return canvas.toDataURL("image/png");
   }
