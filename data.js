@@ -312,7 +312,7 @@ const AI_CAST = [
   "isLSE": false,
   "vector": {
    "empathy": 7,
-   "ponkotsu": 5,
+   "ponkotsu": 7,
    "flattery": 1,
    "verify": 1,
    "chat": 4
