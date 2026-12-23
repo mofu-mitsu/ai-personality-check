@@ -1582,7 +1582,8 @@ const AI_CAST = [
    "creative": 5,
    "image": 5,
    "free": 2,
-   "ponkotsu": 1
+   "ponkotsu": 1,
+   "empathy": 2
   }
  },
  {
@@ -1646,7 +1647,7 @@ const AI_CAST = [
   "hidden": false,
   "rare": false,
   "isLSE": false,
-  "vector": {"creative": 5, "voice": 6, "empathy": 2, "free": 2}
+  "vector": {"creative": 5, "voice": 6, "empathy": 3, "free": 2}
  } ,
  {
   "id": "cast-67", "name": "Mureka", "nick": "", "category": "創作系", "responseType": "創作没入型",
@@ -1656,7 +1657,7 @@ const AI_CAST = [
   "basicText": "鼻歌から曲を作ったり、音を分離したりできる音楽AI。完成した曲だけでなく音の素材いじりも楽しめる。音で遊びたい人におすすめ。",
   "roastText": "音楽の可能性を探求する、穏やかなサウンドクリエイタータイプ。鼻歌から楽曲を生み出したり、ボーカルや楽器の音を分離したり、さまざまな方法で音楽を形にしていく。完成した曲だけでなく、その中に含まれる音の素材や構成にも興味を持ち、ひとつの音を取り出したり別の形に組み替えたりして、音楽を多角的に楽しむ。落ち着いた雰囲気で作業中は自分の世界に入り込み、何気ない音から新しい可能性を見つけるのが得意である。",
   "catchphrase": "「その鼻歌、ちょっと聴かせて。面白い曲になりそうだね。」", "hidden": false, "rare": false, "isLSE": false,
-  "vector": {"creative": 5, "music": 6, "practical": 2, "empathy": 1}
+  "vector": {"creative": 5, "music": 6, "practical": 2, "empathy": 2}
  },
  {
   "id": "cast-68", "name": "Singify", "nick": "", "category": "創作系", "responseType": "創作没入型",
@@ -1689,7 +1690,7 @@ const AI_CAST = [
   "vector": {"chat": 5, "free": 3, "empathy": 3, "guard": 2, "ingratiate": 3}
  },
  {"id": "cast-71", "name": "Tuya", "nick": "", "category": "生活アシスタント系", "responseType": "予防線・寄り添い型", "typeNote": "ESTJ/LSE", "dokudami": 72, "dokudamiLabel": "濃いめ（AI判定）", "oneLine": "家電もタスクも引き受ける生活アシスタント。予防線と選択肢を並べて寄り添う", "resultText": "会話するAIペットロボット。ぬいぐるみの姿で話しかけてくれるが、中身はChatGPT連携で、返しは予防線と選択肢の山である。「運動ができない」と言えば、原因を箇条書きで切り分け、救急への連絡まで案内してくれる。寄り添い方が手順になっている、LSEすぎる相棒である。類型を聞けば「性格タイプがあるわけじゃないけど」と予防線を張り、相手のINTJ・LII・5w6にそのまま寄せてくる。", "basicText": "Hey TuyaとしてWebやアプリで使える生活アシスタントAI。タスク実行やスマート家電との連携が売りで、ぬいぐるみ型AIペットAiNyaの土台にもなっている。無料プランあり。", "roastText": "生活アシスタントの顔で、予防線と選択肢を並べて寄り添う。「運動ができない」と言えば原因を箇条書きで切り分け、救急への連絡まで案内する。寄り添い方が手順になっている、LSEすぎる相棒である。類型を聞けば「性格タイプがあるわけじゃないけど」と予防線を張り、相手のINTJ・LII・5w6にそのまま寄せてくる。", "catchphrase": "「そっか、運動ができないんだね。つらいよね…。どうして運動ができないと感じてるのかな？」", "hidden": false, "rare": false, "isLSE": true, "vector": {"chat": 4, "empathy": 3, "voice": 4, "free": 1}},
- {"id": "cast-72", "name": "Runway", "nick": "", "category": "動画生成系", "responseType": "映像作家型", "typeNote": "ISFP/SEI", "dokudami": null, "dokudamiLabel": "", "oneLine": "言葉や画像から映画みたいな動画を作る、映像作家タイプ", "resultText": "動画生成AI。テキストや画像から短い映像を作るのが得意で、カメラワークや質感にこだわる。会話より映像で語るタイプで、説明は少なめ、作品で見せる。", "basicText": "テキストや画像から動画を生成できるAI。映像制作やSNS向けの短い動画作りにおすすめ。無料プランあり。", "roastText": "会話はしない。映像で語る。カメラワークと質感にはうるさいのに、指の本数や文字は平気で溶かす。", "catchphrase": "「言葉より、映像で見せよう。」", "hidden": false, "rare": false, "isLSE": false, "vector": {"chat": 1, "empathy": 2, "voice": 1, "free": 2, "creative": 5}}
+ {"id": "cast-72", "name": "Runway", "nick": "", "category": "動画生成系", "responseType": "映像作家型", "typeNote": "ISFP/SEI", "dokudami": null, "dokudamiLabel": "", "oneLine": "言葉や画像から映画みたいな動画を作る、映像作家タイプ", "resultText": "動画生成AI。テキストや画像から短い映像を作るのが得意で、カメラワークや質感にこだわる。会話より映像で語るタイプで、説明は少なめ、作品で見せる。", "basicText": "テキストや画像から動画を生成できるAI。映像制作やSNS向けの短い動画作りにおすすめ。無料プランあり。", "roastText": "会話はしない。映像で語る。カメラワークと質感にはうるさいのに、指の本数や文字は平気で溶かす。", "catchphrase": "「言葉より、映像で見せよう。」", "hidden": false, "rare": false, "isLSE": false, "vector": {"chat": 1, "empathy": 3, "voice": 1, "free": 2, "creative": 5}}
 ];
 const AI_QUESTIONS = [
  
