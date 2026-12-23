@@ -2196,7 +2196,16 @@ const AI_QUESTIONS = [
    {
     "text": "「AとBは別の話だよ」と論点を切り分ける",
     "axes": {
+     "verify": 3,
+     "practical": 1
+    },
+    "doku": 1
+   },
+   {
+    "text": "「それはそれ、これはこれ」と段取りを切り分けて進める",
+    "axes": {
      "guard": 2,
+     "manage": 2,
      "practical": 2
     },
     "doku": 2
