@@ -168,7 +168,8 @@ function diagnose(answers, cast, questions, behavior) {
   const guard = u.guard || 0, manage = u.manage || 0;
   const roast = u.roast || 0, empathy = u.empathy || 0, ponkotsu = u.ponkotsu || 0;
 
-  if (doku >= 85 && (manage >= 6 || guard >= 7)) {
+  if (doku >= 100 || (doku >= 85 && (manage >= 6 || guard >= 7))) {
+    // ドクダミ度100点は問答無用でドクダミ支援員（横山）
     hiddenHit = byName("ドクダミ支援員（人間）");
   } else if ((roast >= 9 && empathy <= 1 && manage >= 5 && doku >= 35) || ((behavior && behavior.pokes >= 30) && roast >= 7 && empathy <= 2 && manage >= 4 && doku >= 30)) {
     hiddenHit = byName("田中誠司（人間）");
