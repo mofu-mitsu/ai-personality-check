@@ -2230,6 +2230,10 @@ main {
 }
 
 .site-footer p { margin: 0; }
+.site-footer-credit { margin-top: 10px !important; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.site-footer-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border: 1px solid var(--cyan-border); border-radius: 999px; background: var(--surface); color: var(--cyan-bright); font-weight: 700; line-height: 1.4; text-decoration: none; transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out); }
+.site-footer-link:hover { border-color: var(--cyan-border-strong); background: var(--cyan-soft); color: var(--cyan); transform: translateY(-1px); }
+.site-footer-link-arrow { font-size: 0.78em; line-height: 1; }
 
 /* ---------- Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
