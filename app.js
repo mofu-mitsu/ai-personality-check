@@ -1642,7 +1642,7 @@ if (typeof document !== "undefined") {
 
     // Top bar
     ctx.fillStyle = "#0284c7";
-    ctx.font = `800 28px ${fontFamily}`;
+    ctx.font = `800 28px "Orbitron", ${fontFamily}`;
     ctx.fillText("AI性格診断", 92, 114);
 
     ctx.fillStyle = "#3d6278";
