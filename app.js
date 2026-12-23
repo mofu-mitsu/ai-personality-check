@@ -1665,7 +1665,7 @@ if (typeof document !== "undefined") {
     ctx.fillText(displayName(c), W / 2, 272, W - 180);
 
     // Portrait frame
-    const pSize = 370;
+    const pSize = 460;
     const px = (W - pSize) / 2;
     const py = 310;
     drawRoundedRect(ctx, px, py, pSize, pSize, 20);
@@ -1693,7 +1693,7 @@ if (typeof document !== "undefined") {
     // One-line tagline & quote
     ctx.fillStyle = "#0b2436";
     ctx.font = `800 30px ${fontFamily}`;
-    let curY = wrapText(ctx, c.oneLine, W / 2, 740, W - 200, 42, 2);
+    let curY = wrapText(ctx, c.oneLine, W / 2, 830, W - 200, 42, 2);
 
     ctx.fillStyle = "#0284c7";
     ctx.font = `700 25px ${fontFamily}`;
