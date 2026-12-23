@@ -176,7 +176,7 @@ function diagnose(answers, cast, questions, behavior) {
     hiddenHit = byName("SaayaAI");
   } else if (ponkotsu >= 8 && (u.chat || 0) >= 5 && doku <= 25) {
     hiddenHit = byName("Phi-2");
-  } else if ((u.chat || 0) <= 1 && empathy <= 1 && doku <= 15 && (u.verify || 0) >= 3) {
+  } else if ((u.chat || 0) <= 1 && empathy <= 1 && doku <= 15 && ((u.verify || 0) >= 3 || answers.filter((ai, qi) => !questions[qi].options[ai]).length >= 20)) {
     hiddenHit = byName("BERT");
   }
   if (hiddenHit) result = hiddenHit;
