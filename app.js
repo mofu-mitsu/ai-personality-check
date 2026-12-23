@@ -646,7 +646,7 @@ if (typeof document !== "undefined") {
       btn.className = "option" + (answers[current] === i ? " selected" : "");
       const mark = document.createElement("span");
       mark.className = "option-mark";
-      mark.textContent = "ABCD"[i];
+      mark.textContent = String.fromCharCode(65 + i);
       const label = document.createElement("span");
       label.textContent = opt.text;
       btn.append(mark, label);
