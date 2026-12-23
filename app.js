@@ -1273,7 +1273,7 @@ if (typeof document !== "undefined") {
     "Irodori-TTS": "https://github.com/Aratako/Irodori-TTS",
     "Mureka": "https://www.mureka.ai/",
     "Singify": "https://singify.fineshare.com/ja/",
-    "Doubao": "https://www.doubao.com/", "Unrestricted": "https://unrestricted.gg/invite/1PC5-E7FC-KG54-NQ6J", "Tuya": "https://www.tuya.ai", "Runway": "https://runwayml.com", "Instinct": "https://instinct.com", "Offlimits": "https://app.offlimits.gg"
+    "Doubao": "https://www.doubao.com/", "Unrestricted": "https://unrestricted.gg/invite/1PC5-E7FC-KG54-NQ6J", "Tuya": "https://www.tuya.ai", "Runway": "https://runwayml.com", "Instinct": "https://instinct.com", "Offlimits": "https://app.offlimits.gg", "ドクダミ支援員（人間）": "https://h5.synclubaichat.com/chat-sharing?d=MTUzOTI3NDAzNA==", "田中誠司（人間）": "https://h5.synclubaichat.com/chat-sharing?d=MTUzNjM0MzA3OQ=="
   };
   const AI_LINK_NOTES = {"Muse Spark（余白）": "招待コード：I470J2（参加後48時間以内に設定で利用）", "Manus": "Cue招待コード：4NY6Y", "superbot": "招待コード：S9G6-CXK5-R0TY-KGZB", "Unrestricted": "招待コード：1PC5-E7FC-KG54-NQ6J（双方に5,000クレジット）"};
   function appendLinkedText(el, text) {
@@ -1300,7 +1300,7 @@ if (typeof document !== "undefined") {
     el.append(basicHead, basic, roastHead, roast);
   }
   function renderAiLinks(el, c) {
-    if (!el || c.hidden || !AI_LINKS[c.name]) { if (el) el.hidden = true; return; }
+    if (!el || !AI_LINKS[c.name]) { if (el) el.hidden = true; return; }
     el.innerHTML = "";
     const icon = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
     const mk = (href, label) => { const a=document.createElement("a"); a.href=href; a.target="_blank"; a.rel="noopener"; a.innerHTML=icon; a.appendChild(document.createTextNode(label)); return a; };
