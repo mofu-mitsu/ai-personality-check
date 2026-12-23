@@ -311,8 +311,8 @@ const AI_CAST = [
   "rare": false,
   "isLSE": false,
   "vector": {
-   "empathy": 6,
-   "ponkotsu": 3,
+   "empathy": 7,
+   "ponkotsu": 5,
    "flattery": 1,
    "verify": 1,
    "chat": 4
