@@ -95,7 +95,7 @@ function behaviorAxes(behavior) {
   let dokuBonus = 0;
   if (!behavior) return { axes, dokuBonus };
   const pokes = behavior.pokes || 0;
-  if (pokes >= 30) { axes.free = 2; axes.roast = 1; }
+  if (pokes >= 30) { axes.free = 2; axes.roast = 3; } // 芋虫を潰すとドS医師（田中誠司）寄り
   else if (pokes >= 15) { axes.free = 1.5; axes.roast = 1.5; }
   else if (pokes >= 5) { axes.free = 1; axes.roast = 1; }
   else if (pokes >= 1) { axes.free = 0.5; axes.roast = 0.5; }
@@ -170,7 +170,7 @@ function diagnose(answers, cast, questions, behavior) {
 
   if (doku >= 85 && (manage >= 6 || guard >= 7)) {
     hiddenHit = byName("ドクダミ支援員（人間）");
-  } else if (roast >= 9 && empathy <= 1 && manage >= 5 && doku >= 35) {
+  } else if ((roast >= 9 && empathy <= 1 && manage >= 5 && doku >= 35) || ((behavior && behavior.pokes >= 30) && roast >= 7 && empathy <= 2 && manage >= 4 && doku >= 30)) {
     hiddenHit = byName("田中誠司（人間）");
   } else if (ponkotsu >= 9 && doku <= 20 && guard <= 2) {
     hiddenHit = byName("SaayaAI");
