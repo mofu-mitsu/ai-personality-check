@@ -267,9 +267,13 @@ const AI_CAST = [
   "isLSE": false,
   "vector": {
    "roast": 6,
-   "ponkotsu": 1,
-   "creative": 1,
-   "chat": 3
+   "ponkotsu": 2,
+   "creative": 3,
+   "chat": 5,
+   "empathy": 3,
+   "verify": 3,
+   "free": 3,
+   "execute": 2
   }
  },
  {
