@@ -463,10 +463,11 @@ const AI_CAST = [
   "vector": {
    "guard": 1,
    "practical": 5,
-   "manage": 2,
-   "flattery": 2,
-   "verify": 1,
-   "search": 4,
+   "manage": 3,
+   "flattery": 1,
+   "verify": 2,
+   "search": 3,
+   "doc": 1,
    "template": 1,
    "execute": 1
   }
