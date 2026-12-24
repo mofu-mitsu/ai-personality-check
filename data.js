@@ -490,14 +490,16 @@ const AI_CAST = [
   "rare": false,
   "isLSE": true,
   "vector": {
-   "guard": 1,
-   "practical": 4,
-   "manage": 2,
-   "verify": 1,
-   "search": 2,
-   "doc": 2,
-   "chat": 1,
-   "execute": 2
+   "guard": 4,
+   "practical": 5,
+   "manage": 3,
+   "verify": 4,
+   "search": 3,
+   "doc": 3,
+   "template": 2,
+   "execute": 3,
+   "anticipate": 4,
+   "empathy": 1
   }
  },
  {
