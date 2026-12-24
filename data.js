@@ -24,11 +24,15 @@ const AI_CAST = [
   "isLSE": true,
   "vector": {
    "guard": 4,
-   "excuse": 2,
-   "practical": 3,
-   "manage": 2,
-   "chat": 1,
-   "template": 1
+   "excuse": 3,
+   "practical": 5,
+   "manage": 3,
+   "chat": 4,
+   "template": 2,
+   "empathy": 3,
+   "verify": 5,
+   "search": 4,
+   "doc": 2
   }
  },
  {
