@@ -2544,24 +2544,24 @@ const AI_QUESTIONS = [
    {
     "text": "曲を作って歌わせる",
     "axes": {
-     "music": 3,
-     "creative": 1
+     "music": 5,
+     "creative": 3
     },
     "doku": 0
    },
    {
     "text": "絵を描いて見せる",
     "axes": {
-     "image": 3,
-     "creative": 1
+     "image": 5,
+     "creative": 3
     },
     "doku": 0
    },
    {
     "text": "声に演技をつけてキャラに命を吹き込む",
     "axes": {
-     "voice": 2,
-     "creative": 1,
+     "voice": 4,
+     "creative": 3,
      "empathy": 1
     },
     "doku": 0
@@ -2570,7 +2570,7 @@ const AI_QUESTIONS = [
     "text": "キャラと話したり物語を進めたりする",
     "axes": {
      "chat": 2,
-     "creative": 1,
+     "creative": 3,
      "empathy": 1
     },
     "doku": 0
